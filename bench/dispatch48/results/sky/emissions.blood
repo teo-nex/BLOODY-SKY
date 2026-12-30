@@ -1,0 +1,21 @@
+namespace ported
+
+priv fn bsky_emissions(km: i64, kg: i64, green: i64) -> i64 {
+    let factor = (if green == 1 { 47 } else { 152 })
+    let load = (((kg * 23) + 49) / 50)
+    (km * (factor + load))
+}
+
+
+pub fn emissions(km: i64, kg: i64, green: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert green >= 0
+    assert green <= 1
+    let bsky_result = bsky_emissions(km, kg, green)
+    assert bsky_result >= 0
+    assert bsky_result <= 611200
+    bsky_result
+}

@@ -1,0 +1,19 @@
+namespace ported
+
+priv fn bsky_commission(amount: i64, share: i64) -> i64 {
+    let gross = (((amount * share) + 50) / 100)
+    let cap = (if amount > 150000 { 30000 } else { 15000 })
+    (if gross > cap { cap } else { gross })
+}
+
+
+pub fn commission(amount: i64, share: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert share >= 0
+    assert share <= 100
+    let bsky_result = bsky_commission(amount, share)
+    assert bsky_result >= 0
+    assert bsky_result <= 300000
+    bsky_result
+}

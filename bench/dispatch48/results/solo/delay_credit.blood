@@ -1,0 +1,35 @@
+namespace ported
+
+priv fn bsky_delay_credit(freight: i64, hours: i64, rush: i64, zone: i64) -> i64 {
+let grace: i64 = if rush == 1 { 1 } else { 7 }
+if zone == 2 && rush == 0 { grace = grace + 5 }
+let excess = hours - grace
+if excess <= 0 { return 0 }
+let rate: i64 = 8
+if excess >= 4 { rate = 15 }
+if excess >= 12 { rate = 28 }
+if excess >= 24 { rate = 45 }
+if excess >= 48 { rate = 65 }
+let credit = (freight * (rate + rush * 12) + 50) / 100
+let minimum = if rush == 1 { 180 } else { 75 }
+let cap = if zone == 2 { 4500 } else { 8000 }
+if credit < minimum { credit = minimum }
+if credit > cap { credit = cap }
+if credit > freight { freight } else { credit }
+}
+
+
+pub fn delay_credit(freight: i64, hours: i64, rush: i64, zone: i64) -> i64 {
+    assert freight >= 0
+    assert freight <= 100000
+    assert hours >= 0
+    assert hours <= 144
+    assert rush >= 0
+    assert rush <= 1
+    assert zone >= 0
+    assert zone <= 2
+    let bsky_result = bsky_delay_credit(freight, hours, rush, zone)
+    assert bsky_result >= 0
+    assert bsky_result <= 8000
+    bsky_result
+}

@@ -1,0 +1,30 @@
+namespace ported
+
+priv fn bsky_eco_quote(km: i64, kg: i64, remote: i64, rush: i64, index: i64, green: i64, price: i64) -> i64 {
+    let cost = fuel_quote(km, kg, remote, rush, index, green)
+    let grams = emissions(km, kg, green)
+    let offset = carbon_fee(grams, price)
+    (cost + offset)
+}
+
+
+pub fn eco_quote(km: i64, kg: i64, remote: i64, rush: i64, index: i64, green: i64, price: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert remote >= 0
+    assert remote <= 1
+    assert rush >= 0
+    assert rush <= 1
+    assert index >= 60
+    assert index <= 330
+    assert green >= 0
+    assert green <= 1
+    assert price >= 0
+    assert price <= 1800
+    let bsky_result = bsky_eco_quote(km, kg, remote, rush, index, green, price)
+    assert bsky_result >= 0
+    assert bsky_result <= 54545
+    bsky_result
+}

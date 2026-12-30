@@ -1,0 +1,20 @@
+namespace ported
+
+priv fn bsky_cashback(amount: i64, deposit: i64, refund: i64) -> i64 {
+let extra = deposit + refund - amount
+if extra < 0 { 0 } else { extra }
+}
+
+
+pub fn cashback(amount: i64, deposit: i64, refund: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert deposit >= 0
+    assert deposit <= 300000
+    assert refund >= 0
+    assert refund <= 300000
+    let bsky_result = bsky_cashback(amount, deposit, refund)
+    assert bsky_result >= -300000
+    assert bsky_result <= 600000
+    bsky_result
+}

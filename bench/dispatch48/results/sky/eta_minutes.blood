@@ -1,0 +1,28 @@
+namespace ported
+
+priv fn bsky_eta_minutes(km: i64, remote: i64, stops: i64, kg: i64, pieces: i64, fragile: i64) -> i64 {
+    let area = zone_for(km, remote)
+    let trip = road_minutes(km, area, stops)
+    let dock = dock_minutes(kg, pieces, fragile)
+    (trip + dock)
+}
+
+
+pub fn eta_minutes(km: i64, remote: i64, stops: i64, kg: i64, pieces: i64, fragile: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert remote >= 0
+    assert remote <= 1
+    assert stops >= 0
+    assert stops <= 12
+    assert kg >= 1
+    assert kg <= 500
+    assert pieces >= 1
+    assert pieces <= 100
+    assert fragile >= 0
+    assert fragile <= 1
+    let bsky_result = bsky_eta_minutes(km, remote, stops, kg, pieces, fragile)
+    assert bsky_result >= 27
+    assert bsky_result <= 2831
+    bsky_result
+}

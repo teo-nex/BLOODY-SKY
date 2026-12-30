@@ -1,0 +1,16 @@
+pub fn cover(value: i64, zone: i64, fragile: i64, tier: i64) -> i64 {
+    let deductible = if tier == 2 { 15000 } else { 4000 }
+    let insured = if value > deductible { value - deductible } else { 0 }
+    let rate = if zone == 2 {
+        if fragile == 1 { 83 } else { 57 }
+    } else {
+        if fragile == 1 { 64 } else { 38 }
+    }
+    let lower = if insured < 75000 { insured } else { 75000 }
+    let upper = insured - lower
+    let numerator = lower * rate + upper * (rate + 22)
+    let fee0 = (numerator + 9999) / 10000
+    let fee = if tier == 1 { fee0 * 95 / 100 } else if tier == 2 { fee0 * 85 / 100 } else { fee0 }
+    let minimum = if fragile == 1 { 125 } else { 60 }
+    if insured == 0 { 0 } else if fee < minimum { minimum } else if fee > 9600 { 9600 } else { fee }
+}

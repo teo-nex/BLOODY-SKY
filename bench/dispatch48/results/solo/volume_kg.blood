@@ -1,0 +1,19 @@
+namespace ported
+
+priv fn bsky_volume_kg(length: i64, width: i64, height: i64) -> i64 {
+(length * width * height + 4999) / 5000
+}
+
+
+pub fn volume_kg(length: i64, width: i64, height: i64) -> i64 {
+    assert length >= 1
+    assert length <= 120
+    assert width >= 1
+    assert width <= 110
+    assert height >= 1
+    assert height <= 100
+    let bsky_result = bsky_volume_kg(length, width, height)
+    assert bsky_result >= 1
+    assert bsky_result <= 264
+    bsky_result
+}

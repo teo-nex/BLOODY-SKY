@@ -1,0 +1,7 @@
+{
+  "jobs": [
+    {"id":"shift", "file":"shift.py", "args":{"x":[-1000,1000]}},
+    {"id":"clamp", "file":"clamp.py", "args":{"x":[-3007,2993]}},
+    {"id":"score", "file":"score.py", "args":{"x":[-1000,1000]}, "deps":["shift","clamp"]}
+  ]
+}

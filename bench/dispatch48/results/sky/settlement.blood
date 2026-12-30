@@ -1,0 +1,32 @@
+namespace ported
+
+priv fn bsky_settlement(km: i64, kg: i64, remote: i64, rush: i64, tier: i64, orders: i64, hours: i64, attempts: i64) -> i64 {
+    let billed = route_invoice(km, kg, remote, rush, 148, 0, tier, orders)
+    let credit = claim(km, kg, remote, rush, hours)
+    let retry = retry_quote(attempts, km, remote, 0)
+    ((billed + retry) - credit)
+}
+
+
+pub fn settlement(km: i64, kg: i64, remote: i64, rush: i64, tier: i64, orders: i64, hours: i64, attempts: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert remote >= 0
+    assert remote <= 1
+    assert rush >= 0
+    assert rush <= 1
+    assert tier >= 0
+    assert tier <= 2
+    assert orders >= 0
+    assert orders <= 450
+    assert hours >= 0
+    assert hours <= 144
+    assert attempts >= 1
+    assert attempts <= 7
+    let bsky_result = bsky_settlement(km, kg, remote, rush, tier, orders, hours, attempts)
+    assert bsky_result >= -18000
+    assert bsky_result <= 387119
+    bsky_result
+}

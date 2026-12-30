@@ -1,0 +1,27 @@
+namespace ported
+
+priv fn bsky_green_saving(km: i64, kg: i64, remote: i64, rush: i64, index: i64, price: i64) -> i64 {
+let diesel = eco_quote(km, kg, remote, rush, index, 0, price)
+let clean = eco_quote(km, kg, remote, rush, index, 1, price)
+diesel - clean
+}
+
+
+pub fn green_saving(km: i64, kg: i64, remote: i64, rush: i64, index: i64, price: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert remote >= 0
+    assert remote <= 1
+    assert rush >= 0
+    assert rush <= 1
+    assert index >= 60
+    assert index <= 330
+    assert price >= 0
+    assert price <= 1800
+    let bsky_result = bsky_green_saving(km, kg, remote, rush, index, price)
+    assert bsky_result >= -54545
+    assert bsky_result <= 54545
+    bsky_result
+}

@@ -1,0 +1,19 @@
+namespace ported
+
+priv fn bsky_pallets(kg: i64, pieces: i64) -> i64 {
+    let by_weight = ((kg + 119) / 120)
+    let by_count = ((pieces + 17) / 18)
+    (if by_weight > by_count { by_weight } else { by_count })
+}
+
+
+pub fn pallets(kg: i64, pieces: i64) -> i64 {
+    assert kg >= 1
+    assert kg <= 500
+    assert pieces >= 1
+    assert pieces <= 100
+    let bsky_result = bsky_pallets(kg, pieces)
+    assert bsky_result >= 1
+    assert bsky_result <= 6
+    bsky_result
+}

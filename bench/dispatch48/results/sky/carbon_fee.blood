@@ -1,0 +1,18 @@
+namespace ported
+
+priv fn bsky_carbon_fee(carbon: i64, price: i64) -> i64 {
+    let blocks = ((carbon + 999) / 1000)
+    (((blocks * price) + 99) / 100)
+}
+
+
+pub fn carbon_fee(carbon: i64, price: i64) -> i64 {
+    assert carbon >= 0
+    assert carbon <= 800000
+    assert price >= 0
+    assert price <= 1800
+    let bsky_result = bsky_carbon_fee(carbon, price)
+    assert bsky_result >= 0
+    assert bsky_result <= 14400
+    bsky_result
+}

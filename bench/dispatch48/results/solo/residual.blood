@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_residual(amount: i64, pieces: i64, returned: i64, deposit: i64) -> i64 {
+let credit = return_credit(amount, pieces, returned)
+open_amount(amount, deposit, credit) - cashback(amount, deposit, credit)
+}
+
+
+pub fn residual(amount: i64, pieces: i64, returned: i64, deposit: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert pieces >= 1
+    assert pieces <= 100
+    assert returned >= 0
+    assert returned <= 100
+    assert deposit >= 0
+    assert deposit <= 300000
+    let bsky_result = bsky_residual(amount, pieces, returned, deposit)
+    assert bsky_result >= -1200000
+    assert bsky_result <= 600000
+    bsky_result
+}

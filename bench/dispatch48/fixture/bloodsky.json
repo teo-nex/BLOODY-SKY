@@ -1,0 +1,1303 @@
+{
+  "jobs": [
+    {
+      "id": "linehaul",
+      "file": "linehaul.js",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "zone": [
+          0,
+          2
+        ],
+        "rush": [
+          0,
+          1
+        ]
+      },
+      "returns": [
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "sorting",
+      "file": "sorting.js",
+      "args": {
+        "pieces": [
+          1,
+          100
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "fragile": [
+          0,
+          1
+        ],
+        "hour": [
+          0,
+          23
+        ]
+      },
+      "returns": [
+        0,
+        12000
+      ]
+    },
+    {
+      "id": "cover",
+      "file": "cover.js",
+      "args": {
+        "value": [
+          0,
+          1000000
+        ],
+        "zone": [
+          0,
+          2
+        ],
+        "fragile": [
+          0,
+          1
+        ],
+        "tier": [
+          0,
+          2
+        ]
+      },
+      "returns": [
+        0,
+        9600
+      ]
+    },
+    {
+      "id": "storage",
+      "file": "storage.js",
+      "args": {
+        "days": [
+          0,
+          90
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "cold": [
+          0,
+          1
+        ]
+      },
+      "returns": [
+        0,
+        55000
+      ]
+    },
+    {
+      "id": "rebate",
+      "file": "rebate.js",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "orders": [
+          0,
+          450
+        ],
+        "rush": [
+          0,
+          1
+        ]
+      },
+      "returns": [
+        0,
+        10000
+      ]
+    },
+    {
+      "id": "delay_credit",
+      "file": "delay_credit.js",
+      "args": {
+        "freight": [
+          0,
+          100000
+        ],
+        "hours": [
+          0,
+          144
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "zone": [
+          0,
+          2
+        ]
+      },
+      "returns": [
+        0,
+        8000
+      ]
+    },
+    {
+      "id": "redelivery",
+      "file": "redelivery.js",
+      "args": {
+        "attempts": [
+          1,
+          7
+        ],
+        "km": [
+          0,
+          1600
+        ],
+        "zone": [
+          0,
+          2
+        ],
+        "locker": [
+          0,
+          1
+        ]
+      },
+      "returns": [
+        0,
+        3100
+      ]
+    },
+    {
+      "id": "fuel",
+      "file": "fuel.js",
+      "args": {
+        "index": [
+          60,
+          330
+        ],
+        "freight": [
+          0,
+          100000
+        ],
+        "km": [
+          0,
+          1600
+        ],
+        "green": [
+          0,
+          1
+        ]
+      },
+      "returns": [
+        0,
+        20000
+      ]
+    },
+    {
+      "id": "volume_kg",
+      "file": "volume_kg.py",
+      "args": {
+        "length": [
+          1,
+          120
+        ],
+        "width": [
+          1,
+          110
+        ],
+        "height": [
+          1,
+          100
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "billing_kg",
+      "file": "billing_kg.py",
+      "args": {
+        "length": [
+          1,
+          120
+        ],
+        "width": [
+          1,
+          110
+        ],
+        "height": [
+          1,
+          100
+        ],
+        "kg": [
+          1,
+          500
+        ]
+      },
+      "deps": [
+        "volume_kg"
+      ]
+    },
+    {
+      "id": "pallets",
+      "file": "pallets.py",
+      "args": {
+        "kg": [
+          1,
+          500
+        ],
+        "pieces": [
+          1,
+          100
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "zone_for",
+      "file": "zone_for.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "remote": [
+          0,
+          1
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "road_minutes",
+      "file": "road_minutes.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "zone": [
+          0,
+          2
+        ],
+        "stops": [
+          0,
+          12
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "dock_minutes",
+      "file": "dock_minutes.py",
+      "args": {
+        "kg": [
+          1,
+          500
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "fragile": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "pallets"
+      ]
+    },
+    {
+      "id": "eta_minutes",
+      "file": "eta_minutes.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "stops": [
+          0,
+          12
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "fragile": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "zone_for",
+        "road_minutes",
+        "dock_minutes"
+      ]
+    },
+    {
+      "id": "arrival_day",
+      "file": "arrival_day.py",
+      "args": {
+        "hour": [
+          0,
+          23
+        ],
+        "km": [
+          0,
+          1600
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "stops": [
+          0,
+          12
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "fragile": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "eta_minutes"
+      ]
+    },
+    {
+      "id": "arrival_hour",
+      "file": "arrival_hour.py",
+      "args": {
+        "hour": [
+          0,
+          23
+        ],
+        "km": [
+          0,
+          1600
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "stops": [
+          0,
+          12
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "fragile": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "eta_minutes"
+      ]
+    },
+    {
+      "id": "base_quote",
+      "file": "base_quote.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "zone_for",
+        "linehaul"
+      ]
+    },
+    {
+      "id": "size_quote",
+      "file": "size_quote.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "length": [
+          1,
+          120
+        ],
+        "width": [
+          1,
+          110
+        ],
+        "height": [
+          1,
+          100
+        ]
+      },
+      "deps": [
+        "billing_kg",
+        "base_quote"
+      ]
+    },
+    {
+      "id": "fuel_quote",
+      "file": "fuel_quote.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "green": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "base_quote",
+        "fuel"
+      ]
+    },
+    {
+      "id": "labor",
+      "file": "labor.py",
+      "args": {
+        "minutes": [
+          0,
+          8000
+        ],
+        "headcount": [
+          1,
+          20
+        ],
+        "rush": [
+          0,
+          1
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "handling",
+      "file": "handling.py",
+      "args": {
+        "pieces": [
+          1,
+          100
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "fragile": [
+          0,
+          1
+        ],
+        "hour": [
+          0,
+          23
+        ]
+      },
+      "deps": [
+        "sorting",
+        "dock_minutes",
+        "labor"
+      ]
+    },
+    {
+      "id": "cold_chain",
+      "file": "cold_chain.py",
+      "args": {
+        "days": [
+          0,
+          90
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "cold": [
+          0,
+          1
+        ],
+        "kg": [
+          1,
+          500
+        ]
+      },
+      "deps": [
+        "storage",
+        "pallets"
+      ]
+    },
+    {
+      "id": "hub_quote",
+      "file": "hub_quote.py",
+      "args": {
+        "pieces": [
+          1,
+          100
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "fragile": [
+          0,
+          1
+        ],
+        "hour": [
+          0,
+          23
+        ],
+        "days": [
+          0,
+          90
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "cold": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "handling",
+        "cold_chain"
+      ]
+    },
+    {
+      "id": "risk_quote",
+      "file": "risk_quote.py",
+      "args": {
+        "value": [
+          0,
+          1000000
+        ],
+        "km": [
+          0,
+          1600
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "fragile": [
+          0,
+          1
+        ],
+        "tier": [
+          0,
+          2
+        ]
+      },
+      "deps": [
+        "zone_for",
+        "cover"
+      ]
+    },
+    {
+      "id": "retry_quote",
+      "file": "retry_quote.py",
+      "args": {
+        "attempts": [
+          1,
+          7
+        ],
+        "km": [
+          0,
+          1600
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "locker": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "zone_for",
+        "redelivery"
+      ]
+    },
+    {
+      "id": "claim",
+      "file": "claim.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "hours": [
+          0,
+          144
+        ]
+      },
+      "deps": [
+        "zone_for",
+        "base_quote",
+        "delay_credit"
+      ]
+    },
+    {
+      "id": "service_total",
+      "file": "service_total.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "green": [
+          0,
+          1
+        ],
+        "hours": [
+          0,
+          144
+        ]
+      },
+      "deps": [
+        "fuel_quote",
+        "claim"
+      ]
+    },
+    {
+      "id": "clamp_amount",
+      "file": "clamp_amount.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "member_net",
+      "file": "member_net.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "orders": [
+          0,
+          450
+        ],
+        "rush": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "rebate"
+      ]
+    },
+    {
+      "id": "tax_due",
+      "file": "tax_due.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "tariff": [
+          0,
+          2800
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "invoiced",
+      "file": "invoiced.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "tariff": [
+          0,
+          2800
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "orders": [
+          0,
+          450
+        ],
+        "rush": [
+          0,
+          1
+        ]
+      },
+      "deps": [
+        "member_net",
+        "tax_due"
+      ]
+    },
+    {
+      "id": "route_invoice",
+      "file": "route_invoice.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "green": [
+          0,
+          1
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "orders": [
+          0,
+          450
+        ]
+      },
+      "deps": [
+        "fuel_quote",
+        "invoiced"
+      ]
+    },
+    {
+      "id": "hub_invoice",
+      "file": "hub_invoice.py",
+      "args": {
+        "pieces": [
+          1,
+          100
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "fragile": [
+          0,
+          1
+        ],
+        "hour": [
+          0,
+          23
+        ],
+        "days": [
+          0,
+          90
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "cold": [
+          0,
+          1
+        ],
+        "orders": [
+          0,
+          450
+        ]
+      },
+      "deps": [
+        "hub_quote",
+        "invoiced"
+      ]
+    },
+    {
+      "id": "cod_deposit",
+      "file": "cod_deposit.py",
+      "args": {
+        "value": [
+          0,
+          1000000
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "remote": [
+          0,
+          1
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "open_amount",
+      "file": "open_amount.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "deposit": [
+          0,
+          300000
+        ],
+        "refund": [
+          0,
+          300000
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "cashback",
+      "file": "cashback.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "deposit": [
+          0,
+          300000
+        ],
+        "refund": [
+          0,
+          300000
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "return_credit",
+      "file": "return_credit.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "returned": [
+          0,
+          100
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "residual",
+      "file": "residual.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "pieces": [
+          1,
+          100
+        ],
+        "returned": [
+          0,
+          100
+        ],
+        "deposit": [
+          0,
+          300000
+        ]
+      },
+      "deps": [
+        "return_credit",
+        "open_amount",
+        "cashback"
+      ]
+    },
+    {
+      "id": "split_bill",
+      "file": "split_bill.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "headcount": [
+          1,
+          20
+        ],
+        "slot": [
+          0,
+          19
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "commission",
+      "file": "commission.py",
+      "args": {
+        "amount": [
+          0,
+          300000
+        ],
+        "share": [
+          0,
+          100
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "driver_pay",
+      "file": "driver_pay.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "green": [
+          0,
+          1
+        ],
+        "share": [
+          0,
+          100
+        ]
+      },
+      "deps": [
+        "fuel_quote",
+        "commission"
+      ]
+    },
+    {
+      "id": "crew_pay",
+      "file": "crew_pay.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "green": [
+          0,
+          1
+        ],
+        "headcount": [
+          1,
+          20
+        ],
+        "slot": [
+          0,
+          19
+        ]
+      },
+      "deps": [
+        "driver_pay",
+        "split_bill"
+      ]
+    },
+    {
+      "id": "emissions",
+      "file": "emissions.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "green": [
+          0,
+          1
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "carbon_fee",
+      "file": "carbon_fee.py",
+      "args": {
+        "carbon": [
+          0,
+          800000
+        ],
+        "price": [
+          0,
+          1800
+        ]
+      },
+      "deps": []
+    },
+    {
+      "id": "eco_quote",
+      "file": "eco_quote.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "green": [
+          0,
+          1
+        ],
+        "price": [
+          0,
+          1800
+        ]
+      },
+      "deps": [
+        "fuel_quote",
+        "emissions",
+        "carbon_fee"
+      ]
+    },
+    {
+      "id": "green_saving",
+      "file": "green_saving.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "index": [
+          60,
+          330
+        ],
+        "price": [
+          0,
+          1800
+        ]
+      },
+      "deps": [
+        "eco_quote"
+      ]
+    },
+    {
+      "id": "settlement",
+      "file": "settlement.py",
+      "args": {
+        "km": [
+          0,
+          1600
+        ],
+        "kg": [
+          1,
+          500
+        ],
+        "remote": [
+          0,
+          1
+        ],
+        "rush": [
+          0,
+          1
+        ],
+        "tier": [
+          0,
+          2
+        ],
+        "orders": [
+          0,
+          450
+        ],
+        "hours": [
+          0,
+          144
+        ],
+        "attempts": [
+          1,
+          7
+        ]
+      },
+      "deps": [
+        "route_invoice",
+        "claim",
+        "retry_quote"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_base_quote(km: i64, kg: i64, remote: i64, rush: i64) -> i64 {
+let area = zone_for(km, remote)
+linehaul(km, kg, area, rush) + remote * 145
+}
+
+
+pub fn base_quote(km: i64, kg: i64, remote: i64, rush: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert remote >= 0
+    assert remote <= 1
+    assert rush >= 0
+    assert rush <= 1
+    let bsky_result = bsky_base_quote(km, kg, remote, rush)
+    assert bsky_result >= 0
+    assert bsky_result <= 20145
+    bsky_result
+}

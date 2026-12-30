@@ -1,0 +1,42 @@
+pub fn fuel(index: i64, freight: i64, km: i64, green: i64) -> i64 {
+    if index <= 95 {
+        return 0
+    }
+    let rise = index - 95
+    let band = if rise < 20 {
+        rise * 14
+    } else {
+        20 * 14
+    }
+    if rise > 20 {
+        let extra = if rise - 20 < 40 {
+            rise - 20
+        } else {
+            40
+        }
+        band += extra * 9
+    }
+    if rise > 60 {
+        band += (rise - 60) * 5
+    }
+    if band > 1450 {
+        band = 1450
+    }
+    let charge = (freight * band + 9999) / 10000
+    if km >= 250 {
+        charge += 22
+    }
+    if km >= 750 {
+        charge += 81
+    }
+    if green == 1 {
+        let raw_reduction = charge * 3 / 5
+        let reduction = if raw_reduction < 410 {
+            raw_reduction
+        } else {
+            410
+        }
+        charge -= reduction
+    }
+    charge
+}

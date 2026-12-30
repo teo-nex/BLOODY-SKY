@@ -1,0 +1,21 @@
+namespace ported
+
+priv fn bsky_labor(minutes: i64, headcount: i64, rush: i64) -> i64 {
+    let blocks = ((minutes + 14) / 15)
+    let rate = (if rush == 1 { 72 } else { 51 })
+    ((blocks * rate) * headcount)
+}
+
+
+pub fn labor(minutes: i64, headcount: i64, rush: i64) -> i64 {
+    assert minutes >= 0
+    assert minutes <= 8000
+    assert headcount >= 1
+    assert headcount <= 20
+    assert rush >= 0
+    assert rush <= 1
+    let bsky_result = bsky_labor(minutes, headcount, rush)
+    assert bsky_result >= 0
+    assert bsky_result <= 768960
+    bsky_result
+}

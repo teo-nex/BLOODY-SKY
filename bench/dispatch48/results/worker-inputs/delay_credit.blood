@@ -1,0 +1,16 @@
+pub fn delay_credit(freight: i64, hours: i64, rush: i64, zone: i64) -> i64 {
+    let grace = if rush == 1 { 1 } else { if zone == 2 { 12 } else { 7 } }
+    let excess = hours - grace
+    if excess <= 0 {
+        0
+    } else {
+        let rate = if excess >= 48 { 65 } else { if excess >= 24 { 45 } else { if excess >= 12 { 28 } else { if excess >= 4 { 15 } else { 8 } } } }
+        let rate_rush = if rush == 1 { rate + 12 } else { rate }
+        let credit = (freight * rate_rush + 50) / 100
+        let low = if rush == 1 { 180 } else { 75 }
+        let cap = if zone == 2 { 4500 } else { 8000 }
+        let at_least_low = if credit > low { credit } else { low }
+        let capped = if at_least_low < cap { at_least_low } else { cap }
+        if freight < capped { freight } else { capped }
+    }
+}

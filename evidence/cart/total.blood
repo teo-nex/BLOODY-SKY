@@ -1,0 +1,18 @@
+namespace ported
+
+priv fn bsky_total(subtotal: i64, saved: i64, fee: i64) -> i64 {
+    ((subtotal - saved) + fee)
+}
+
+pub fn total(subtotal: i64, saved: i64, fee: i64) -> i64 {
+    assert subtotal >= 0
+    assert subtotal <= 200000
+    assert saved >= 0
+    assert saved <= 24000
+    assert fee >= 0
+    assert fee <= 750
+    let bsky_result = bsky_total(subtotal, saved, fee)
+    assert bsky_result >= -24000
+    assert bsky_result <= 200750
+    bsky_result
+}

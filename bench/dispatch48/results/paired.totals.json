@@ -1,0 +1,68 @@
+{
+  "Dispatch48": {
+    "solo": {
+      "accepted": 1,
+      "attempts": 1,
+      "seconds": "127.496",
+      "by_model": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "input_tokens": 121174,
+          "cached_input_tokens": 108191,
+          "output_tokens": 4637,
+          "cache_hit_pct": "89.2857",
+          "usd_per_million": {
+            "input": 8,
+            "cached": "0.4",
+            "output": 40
+          },
+          "estimated_usd": "0.3326204"
+        }
+      ],
+      "estimated_usd": "0.3326204",
+      "usd_per_pass": "0.3326204",
+      "missing": []
+    },
+    "sky": {
+      "accepted": 1,
+      "attempts": 1,
+      "seconds": "109.613",
+      "by_model": [
+        {
+          "role": "parent",
+          "model": "gpt-6.3-astra",
+          "input_tokens": 62490,
+          "cached_input_tokens": 58470,
+          "output_tokens": 1076,
+          "cache_hit_pct": "93.5670",
+          "usd_per_million": {
+            "input": 8,
+            "cached": "0.4",
+            "output": 40
+          },
+          "estimated_usd": "0.0985880"
+        },
+        {
+          "role": "worker",
+          "model": "command-code/deepseek/deepseek-v4.1-flash",
+          "input_tokens": 39362,
+          "cached_input_tokens": 25344,
+          "output_tokens": 24018,
+          "cache_hit_pct": "64.3870",
+          "usd_per_million": {
+            "input": "0.15",
+            "cached": "0.003",
+            "output": "0.6"
+          },
+          "estimated_usd": "0.016589532"
+        }
+      ],
+      "estimated_usd": "0.115177532",
+      "usd_per_pass": "0.115177532",
+      "missing": []
+    },
+    "saved_usd": "0.217442868",
+    "savings_pct": "65.3727"
+  }
+}

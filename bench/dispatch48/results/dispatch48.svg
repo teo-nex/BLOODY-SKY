@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="826" viewBox="0 0 1040 826" font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0.00" y="0.00" width="1040.00" height="826" rx="0" fill="#101b2c"/>
+<text x="44" y="48" text-anchor="start" font-size="15" fill="#5de1b6" font-weight="700">DISPATCH48    /    BLOOD IT SKY</text>
+<text x="995" y="48" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">30.12.2026    ·    1 пара</text>
+<text x="44" y="91" text-anchor="start" font-size="32" fill="#ffffff" font-weight="700">Перенос расчётного ядра логистики на Blood</text>
+<text x="44" y="124" text-anchor="start" font-size="18" fill="#a9bdd3" font-weight="400">Codex CLI 0.180.0     •     48 функций     •     240 открытых и 3 072 скрытых примера</text>
+<text x="44" y="173" text-anchor="start" font-size="19" fill="#ffffff" font-weight="600">Время с финальной проверкой</text>
+<text x="44" y="210" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">Astra Persistent</text>
+<rect x="255.00" y="195.00" width="590.00" height="19" rx="4" fill="#22354c"/>
+<rect x="255.00" y="195.00" width="590.00" height="19" rx="4" fill="#ffc575"/>
+<text x="995" y="211" text-anchor="end" font-size="18" fill="#ffc575" font-weight="600">127,50 с</text>
+<text x="44" y="247" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">Astra Medium + 8 Sky</text>
+<rect x="255.00" y="232.00" width="590.00" height="19" rx="4" fill="#22354c"/>
+<rect x="255.00" y="232.00" width="507.24" height="19" rx="4" fill="#5de1b6"/>
+<text x="995" y="248" text-anchor="end" font-size="18" fill="#5de1b6" font-weight="600">109,61 с</text>
+<text x="44" y="309" text-anchor="start" font-size="19" fill="#ffffff" font-weight="600">Стоимость по тарифам API, USD</text>
+<text x="44" y="346" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">Astra Persistent</text>
+<rect x="255.00" y="331.00" width="590.00" height="19" rx="4" fill="#22354c"/>
+<rect x="255.00" y="331.00" width="590.00" height="19" rx="4" fill="#ffc575"/>
+<text x="995" y="347" text-anchor="end" font-size="18" fill="#ffc575" font-weight="600">$0,33262</text>
+<text x="44" y="383" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">Astra Medium + 8 Sky</text>
+<rect x="255.00" y="368.00" width="590.00" height="19" rx="4" fill="#22354c"/>
+<rect x="255.00" y="368.00" width="204.30" height="19" rx="4" fill="#5de1b6"/>
+<text x="995" y="384" text-anchor="end" font-size="18" fill="#5de1b6" font-weight="600">$0,11518</text>
+<text x="44" y="445" text-anchor="start" font-size="19" fill="#ffffff" font-weight="600">Запросы восьми воркеров</text>
+<text x="995" y="445" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">Секунды от запуска оркестратора</text>
+<text x="44" y="482" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">redelivery</text>
+<rect x="215.00" y="468.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.73" y="468.00" width="138.81" height="17" rx="4" fill="#315270"/>
+<rect x="352.19" y="468.00" width="135.45" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="482" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">27,3 с</text>
+<text x="44" y="513" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">fuel</text>
+<rect x="215.00" y="499.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.78" y="499.00" width="179.89" height="17" rx="4" fill="#315270"/>
+<rect x="352.23" y="499.00" width="176.47" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="513" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">31,4 с</text>
+<text x="44" y="544" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">storage</text>
+<rect x="215.00" y="530.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.70" y="530.00" width="196.16" height="17" rx="4" fill="#315270"/>
+<rect x="351.91" y="530.00" width="193.18" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="544" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">33,0 с</text>
+<text x="44" y="575" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">linehaul</text>
+<rect x="215.00" y="561.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.70" y="561.00" width="296.29" height="17" rx="4" fill="#315270"/>
+<rect x="351.96" y="561.00" width="293.17" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="575" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">43,0 с</text>
+<text x="44" y="606" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">cover</text>
+<rect x="215.00" y="592.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.78" y="592.00" width="320.44" height="17" rx="4" fill="#315270"/>
+<rect x="351.64" y="592.00" width="317.86" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="606" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">45,4 с</text>
+<text x="44" y="637" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">rebate</text>
+<rect x="215.00" y="623.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.90" y="623.00" width="356.88" height="17" rx="4" fill="#315270"/>
+<rect x="352.33" y="623.00" width="298.02" height="17" rx="2" fill="#77a6f5"/>
+<rect x="650.36" y="623.00" width="55.59" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="637" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">49,0 с</text>
+<text x="44" y="668" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">sorting</text>
+<rect x="215.00" y="654.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.73" y="654.00" width="454.43" height="17" rx="4" fill="#315270"/>
+<rect x="352.18" y="654.00" width="450.77" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="668" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">58,7 с</text>
+<text x="44" y="699" text-anchor="start" font-size="16" fill="#e8f1fa" font-weight="400">delay_credit</text>
+<rect x="215.00" y="685.00" width="700.00" height="17" rx="4" fill="#22354c"/>
+<rect x="349.90" y="685.00" width="565.10" height="17" rx="4" fill="#315270"/>
+<rect x="352.19" y="685.00" width="451.05" height="17" rx="2" fill="#77a6f5"/>
+<rect x="804.20" y="685.00" width="72.53" height="17" rx="2" fill="#77a6f5"/>
+<rect x="876.79" y="685.00" width="37.38" height="17" rx="2" fill="#77a6f5"/>
+<text x="995" y="699" text-anchor="end" font-size="15" fill="#a9bdd3" font-weight="400">69,8 с</text>
+<text x="44" y="750" text-anchor="start" font-size="17" fill="#77a6f5" font-weight="600">Восемь одновременных запросов к модели в течение 13,49 с.</text>
+<text x="44" y="791" text-anchor="start" font-size="15" fill="#a9bdd3" font-weight="400">Синтетический проект. Расход включает родителей и все попытки воркеров. Подготовка стенда отдельно.</text>
+</svg>

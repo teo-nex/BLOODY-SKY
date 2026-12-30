@@ -1,0 +1,19 @@
+namespace ported
+
+priv fn bsky_discount(subtotal: i64, member: i64) -> i64 {
+    let rate = if member == 1 { 5 } else { 0 }
+    let with_mid = if subtotal >= 5000 { rate + 3 } else { rate }
+    let with_high = if subtotal >= 15000 { with_mid + 4 } else { with_mid }
+    subtotal * with_high / 100
+}
+
+pub fn discount(subtotal: i64, member: i64) -> i64 {
+    assert subtotal >= 0
+    assert subtotal <= 200000
+    assert member >= 0
+    assert member <= 1
+    let bsky_result = bsky_discount(subtotal, member)
+    assert bsky_result >= 0
+    assert bsky_result <= 24000
+    bsky_result
+}

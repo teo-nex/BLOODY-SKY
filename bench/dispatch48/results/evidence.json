@@ -1,0 +1,336 @@
+{
+  "solo": {
+    "label": "a2",
+    "agent_s": 118.364,
+    "utc": "2026-12-30T14:11:12.803903+00:00",
+    "hidden": {
+      "label": "a2",
+      "hash": "ce532fd5557c9efd1823e5c8bdfe1240299392a06bb6e498f248bda4174b6826",
+      "port_sha256": "11712376b1e83fba727bc4745faf42b0442c823651e8f746086b8be4ef14f0af",
+      "hidden_sha256": "4d85ff5df0f9fabd25c109a84d3058ea477428344f545208a495687417a0a2cd",
+      "integrated": true,
+      "modules": 48,
+      "verification": {
+        "check": {
+          "exit_code": 0,
+          "seconds": 0.14
+        },
+        "vm": {
+          "exit_code": 0,
+          "seconds": 7.583,
+          "passed": 144,
+          "executed": 144
+        },
+        "native": {
+          "exit_code": 0,
+          "seconds": 1.334,
+          "passed": 144,
+          "executed": 144
+        },
+        "lint": {
+          "exit_code": 0,
+          "seconds": 0.063
+        }
+      },
+      "comparisons": 3072,
+      "seconds": 9.132
+    },
+    "cli_exit": 0,
+    "efforts": [
+      "max",
+      "max",
+      "max",
+      "max",
+      "max",
+      "max",
+      "max",
+      "max"
+    ],
+    "tools": [
+      "sources",
+      "submit",
+      "submit",
+      "verify",
+      "submit",
+      "verify"
+    ],
+    "verified": true,
+    "cli_usage": [
+      {
+        "input_tokens": 121174,
+        "cached_input_tokens": 108191,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4637,
+        "reasoning_output_tokens": 458
+      }
+    ],
+    "sse_usage": {
+      "input_tokens": 121174,
+      "cached_input_tokens": 108191,
+      "output_tokens": 4637
+    },
+    "reconciled": true,
+    "parent_requests": 8,
+    "all_usage": {
+      "input_tokens": 121174,
+      "cached_input_tokens": 108191,
+      "output_tokens": 4637
+    },
+    "total_s": 127.496
+  },
+  "sky": {
+    "label": "b1",
+    "agent_s": 100.259,
+    "utc": "2026-12-30T14:09:31.836184+00:00",
+    "hidden": {
+      "label": "b1",
+      "hash": "ce532fd5557c9efd1823e5c8bdfe1240299392a06bb6e498f248bda4174b6826",
+      "port_sha256": "4b4e13730bf406406753dfd8134b47d31f915a8063b0930ca6ae5b3198399553",
+      "hidden_sha256": "4d85ff5df0f9fabd25c109a84d3058ea477428344f545208a495687417a0a2cd",
+      "integrated": true,
+      "modules": 48,
+      "verification": {
+        "check": {
+          "exit_code": 0,
+          "seconds": 0.147
+        },
+        "vm": {
+          "exit_code": 0,
+          "seconds": 7.667,
+          "passed": 144,
+          "executed": 144
+        },
+        "native": {
+          "exit_code": 0,
+          "seconds": 1.467,
+          "passed": 144,
+          "executed": 144
+        },
+        "lint": {
+          "exit_code": 0,
+          "seconds": 0.062
+        }
+      },
+      "comparisons": 3072,
+      "seconds": 9.354
+    },
+    "cli_exit": 0,
+    "efforts": [
+      "medium",
+      "medium",
+      "medium",
+      "medium",
+      "medium",
+      "medium",
+      "medium"
+    ],
+    "tools": [
+      "blood_plan",
+      "blood_run",
+      "sources",
+      "submit",
+      "verify"
+    ],
+    "verified": true,
+    "cli_usage": [
+      {
+        "input_tokens": 62490,
+        "cached_input_tokens": 58470,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1076,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "sse_usage": {
+      "input_tokens": 62490,
+      "cached_input_tokens": 58470,
+      "output_tokens": 1076
+    },
+    "reconciled": true,
+    "parent_requests": 7,
+    "jobs": [
+      {
+        "job": "linehaul",
+        "status": "SUCCEEDED",
+        "start": 13.425,
+        "end": 42.955,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "eac5f2c1c0882b2d9fdf6e314df51fda329d179fcc139f13529b2071d2b84f60",
+        "input_tokens": 3384,
+        "cached_input_tokens": 2304,
+        "output_tokens": 2976,
+        "attempts": 1,
+        "receipt_state": "complete",
+        "receipt_attempts": 1,
+        "consistent": true
+      },
+      {
+        "job": "sorting",
+        "status": "SUCCEEDED",
+        "start": 13.428,
+        "end": 58.72,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "2e34918cbd555d5ddc137ee4886f240b9b1464d3d735431da0d33971c49d2842",
+        "input_tokens": 3366,
+        "cached_input_tokens": 2304,
+        "output_tokens": 4560,
+        "attempts": 1,
+        "receipt_state": "complete",
+        "receipt_attempts": 1,
+        "consistent": true
+      },
+      {
+        "job": "cover",
+        "status": "SUCCEEDED",
+        "start": 13.433,
+        "end": 45.37,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "1d2946f39f11a07427ad16d5287be76fa612c4b571e6a5e1ed8ff22e83a8c867",
+        "input_tokens": 3366,
+        "cached_input_tokens": 0,
+        "output_tokens": 3375,
+        "attempts": 1,
+        "receipt_state": "complete",
+        "receipt_attempts": 1,
+        "consistent": true
+      },
+      {
+        "job": "storage",
+        "status": "SUCCEEDED",
+        "start": 13.425,
+        "end": 32.976,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "8af7a4240cb5e5bae476d6a5ed5c644bad0c503673ca171ae7ba6085f558b2c9",
+        "input_tokens": 3356,
+        "cached_input_tokens": 1024,
+        "output_tokens": 1885,
+        "attempts": 1,
+        "receipt_state": "complete",
+        "receipt_attempts": 1,
+        "consistent": true
+      },
+      {
+        "job": "rebate",
+        "status": "SUCCEEDED",
+        "start": 13.445,
+        "end": 49.014,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "68c9963211e05852804eeb463e2f8dd8e65835f48268dfce10c1971a5cc474e7",
+        "input_tokens": 7292,
+        "cached_input_tokens": 5632,
+        "output_tokens": 3228,
+        "attempts": 2,
+        "receipt_state": "complete",
+        "receipt_attempts": 2,
+        "consistent": true
+      },
+      {
+        "job": "delay_credit",
+        "status": "SUCCEEDED",
+        "start": 13.445,
+        "end": 69.767,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "ca0b118b84997192faf3adbf82ea5931b44e8d56c435746d24459be8cf722091",
+        "input_tokens": 11907,
+        "cached_input_tokens": 9472,
+        "output_tokens": 5233,
+        "attempts": 3,
+        "receipt_state": "complete",
+        "receipt_attempts": 3,
+        "consistent": true
+      },
+      {
+        "job": "redelivery",
+        "status": "SUCCEEDED",
+        "start": 13.428,
+        "end": 27.263,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "02404d3c478c4a136d8390c7c60808d992f9e26d618be72a8b01773606720aea",
+        "input_tokens": 3354,
+        "cached_input_tokens": 2304,
+        "output_tokens": 1185,
+        "attempts": 1,
+        "receipt_state": "complete",
+        "receipt_attempts": 1,
+        "consistent": true
+      },
+      {
+        "job": "fuel",
+        "status": "SUCCEEDED",
+        "start": 13.433,
+        "end": 31.362,
+        "checks": [
+          {
+            "id": "acceptance",
+            "passed": true
+          }
+        ],
+        "revision": "16a968d3ae56e7c5d783f080b2939cf465b83f009f81352ffee207ef9bbb9ad9",
+        "input_tokens": 3337,
+        "cached_input_tokens": 2304,
+        "output_tokens": 1576,
+        "attempts": 1,
+        "receipt_state": "complete",
+        "receipt_attempts": 1,
+        "consistent": true
+      }
+    ],
+    "job_overlap": {
+      "peak": 8,
+      "all_eight_s": 13.818
+    },
+    "model_overlap": {
+      "peak": 8,
+      "all_eight_s": 13.486
+    },
+    "engine_s": 56.903,
+    "engine_integrated": false,
+    "worker_requests": 11,
+    "worker_totals": {
+      "input_tokens": 39362,
+      "cached_input_tokens": 25344,
+      "output_tokens": 24018
+    },
+    "all_usage": {
+      "input_tokens": 101852,
+      "cached_input_tokens": 83814,
+      "output_tokens": 25094
+    },
+    "total_s": 109.613
+  }
+}

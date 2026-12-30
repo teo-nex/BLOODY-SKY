@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_split_bill(amount: i64, headcount: i64, slot: i64) -> i64 {
+    let base = (amount / headcount)
+    let tail = (amount % headcount)
+    let bonus = (if slot < tail { 1 } else { 0 })
+    (if slot >= headcount { 0 } else { (base + bonus) })
+}
+
+
+pub fn split_bill(amount: i64, headcount: i64, slot: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert headcount >= 1
+    assert headcount <= 20
+    assert slot >= 0
+    assert slot <= 19
+    let bsky_result = bsky_split_bill(amount, headcount, slot)
+    assert bsky_result >= 0
+    assert bsky_result <= 300001
+    bsky_result
+}

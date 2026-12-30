@@ -1,0 +1,48 @@
+namespace ported
+
+priv fn bsky_sorting(pieces: i64, kg: i64, fragile: i64, hour: i64) -> i64 {
+    let small = if pieces < 4 { pieces } else { 4 }
+    let middle = if pieces > 20 { 16 } else { if pieces > 4 { pieces - 4 } else { 0 } }
+    let bulk = if pieces > 20 { pieces - 20 } else { 0 }
+    let cost = small * 58 + middle * 37 + bulk * 19
+    if kg > 32 {
+        cost = cost + ((kg - 32 + 3) / 4) * 13
+    }
+    if fragile == 1 {
+        let pads = (pieces + 2) / 3
+        cost = cost + pads * 81
+        if kg > 75 {
+            cost = cost + 260
+        }
+    }
+    if hour < 6 {
+        cost = cost + (cost + 4) / 5
+    } else {
+        if hour >= 22 {
+            cost = cost + (cost + 4) / 5
+        } else {
+            if hour >= 17 {
+                if hour < 20 {
+                    cost = cost + 76
+                }
+            }
+        }
+    }
+    if cost < 125 { 125 } else { cost }
+}
+
+
+pub fn sorting(pieces: i64, kg: i64, fragile: i64, hour: i64) -> i64 {
+    assert pieces >= 1
+    assert pieces <= 100
+    assert kg >= 1
+    assert kg <= 500
+    assert fragile >= 0
+    assert fragile <= 1
+    assert hour >= 0
+    assert hour <= 23
+    let bsky_result = bsky_sorting(pieces, kg, fragile, hour)
+    assert bsky_result >= 0
+    assert bsky_result <= 12000
+    bsky_result
+}

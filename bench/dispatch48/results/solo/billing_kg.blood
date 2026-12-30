@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_billing_kg(length: i64, width: i64, height: i64, kg: i64) -> i64 {
+let volume = volume_kg(length, width, height)
+if volume > kg { volume } else { kg }
+}
+
+
+pub fn billing_kg(length: i64, width: i64, height: i64, kg: i64) -> i64 {
+    assert length >= 1
+    assert length <= 120
+    assert width >= 1
+    assert width <= 110
+    assert height >= 1
+    assert height <= 100
+    assert kg >= 1
+    assert kg <= 500
+    let bsky_result = bsky_billing_kg(length, width, height, kg)
+    assert bsky_result >= 1
+    assert bsky_result <= 500
+    bsky_result
+}

@@ -1,0 +1,43 @@
+pub fn rebate(amount: i64, tier: i64, orders: i64, rush: i64) -> i64 {
+    if amount < 500 {
+        0
+    } else {
+        let points = 0
+        if orders >= 12 {
+            points = points + 150
+        }
+        if orders >= 50 {
+            points = points + 225
+        }
+        if orders >= 200 {
+            points = points + 175
+        }
+        if tier == 1 {
+            points = points + 200
+        }
+        if tier == 2 {
+            points = points + 450
+        }
+        if rush == 1 {
+            points = points / 2
+        }
+        let eligible = if amount < 80000 {
+            amount
+        } else {
+            80000
+        }
+        let deduction = eligible * points / 10000
+        if orders >= 100 && rush == 0 && tier != 0 {
+            if amount / 50 < 300 {
+                deduction = deduction + amount / 50
+            } else {
+                deduction = deduction + 300
+            }
+        }
+        if amount / 8 < deduction {
+            amount / 8
+        } else {
+            deduction
+        }
+    }
+}

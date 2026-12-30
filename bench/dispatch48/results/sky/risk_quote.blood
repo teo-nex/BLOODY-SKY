@@ -1,0 +1,26 @@
+namespace ported
+
+priv fn bsky_risk_quote(value: i64, km: i64, remote: i64, fragile: i64, tier: i64) -> i64 {
+    let area = zone_for(km, remote)
+    let premium = cover(value, area, fragile, tier)
+    let stamp = (if premium == 0 { 0 } else { 31 })
+    (premium + stamp)
+}
+
+
+pub fn risk_quote(value: i64, km: i64, remote: i64, fragile: i64, tier: i64) -> i64 {
+    assert value >= 0
+    assert value <= 1000000
+    assert km >= 0
+    assert km <= 1600
+    assert remote >= 0
+    assert remote <= 1
+    assert fragile >= 0
+    assert fragile <= 1
+    assert tier >= 0
+    assert tier <= 2
+    let bsky_result = bsky_risk_quote(value, km, remote, fragile, tier)
+    assert bsky_result >= 0
+    assert bsky_result <= 9631
+    bsky_result
+}

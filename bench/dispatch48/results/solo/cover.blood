@@ -1,0 +1,32 @@
+namespace ported
+
+priv fn bsky_cover(value: i64, zone: i64, fragile: i64, tier: i64) -> i64 {
+let deductible = if tier == 2 { 15000 } else { 4000 }
+if value <= deductible { return 0 }
+let insured = value - deductible
+let rate = 38 + fragile * 26
+if zone == 2 { rate = rate + 19 }
+let upper = if insured > 75000 { insured - 75000 } else { 0 }
+let fee = (insured * rate + upper * 22 + 9999) / 10000
+if tier == 1 { fee = fee * 95 / 100 }
+if tier == 2 { fee = fee * 85 / 100 }
+let minimum = if fragile == 1 { 125 } else { 60 }
+if fee < minimum { return minimum }
+if fee > 9600 { 9600 } else { fee }
+}
+
+
+pub fn cover(value: i64, zone: i64, fragile: i64, tier: i64) -> i64 {
+    assert value >= 0
+    assert value <= 1000000
+    assert zone >= 0
+    assert zone <= 2
+    assert fragile >= 0
+    assert fragile <= 1
+    assert tier >= 0
+    assert tier <= 2
+    let bsky_result = bsky_cover(value, zone, fragile, tier)
+    assert bsky_result >= 0
+    assert bsky_result <= 9600
+    bsky_result
+}

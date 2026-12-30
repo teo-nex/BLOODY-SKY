@@ -1,0 +1,28 @@
+namespace ported
+
+priv fn bsky_hub_quote(pieces: i64, kg: i64, fragile: i64, hour: i64, days: i64, tier: i64, cold: i64) -> i64 {
+let processing = handling(pieces, kg, fragile, hour)
+processing + cold_chain(days, pieces, tier, cold, kg)
+}
+
+
+pub fn hub_quote(pieces: i64, kg: i64, fragile: i64, hour: i64, days: i64, tier: i64, cold: i64) -> i64 {
+    assert pieces >= 1
+    assert pieces <= 100
+    assert kg >= 1
+    assert kg <= 500
+    assert fragile >= 0
+    assert fragile <= 1
+    assert hour >= 0
+    assert hour <= 23
+    assert days >= 0
+    assert days <= 90
+    assert tier >= 0
+    assert tier <= 2
+    assert cold >= 0
+    assert cold <= 1
+    let bsky_result = bsky_hub_quote(pieces, kg, fragile, hour, days, tier, cold)
+    assert bsky_result >= 0
+    assert bsky_result <= 837010
+    bsky_result
+}

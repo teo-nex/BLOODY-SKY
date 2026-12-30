@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_return_credit(amount: i64, pieces: i64, returned: i64) -> i64 {
+    let qty = (if returned > pieces { pieces } else { returned })
+    let share_due = ((amount * qty) / pieces)
+    let fee = (if qty > 0 { 75 } else { 0 })
+    (if share_due < fee { 0 } else { (share_due - fee) })
+}
+
+
+pub fn return_credit(amount: i64, pieces: i64, returned: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert pieces >= 1
+    assert pieces <= 100
+    assert returned >= 0
+    assert returned <= 100
+    let bsky_result = bsky_return_credit(amount, pieces, returned)
+    assert bsky_result >= -75
+    assert bsky_result <= 30000000
+    bsky_result
+}

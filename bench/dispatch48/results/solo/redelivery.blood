@@ -1,0 +1,29 @@
+namespace ported
+
+priv fn bsky_redelivery(attempts: i64, km: i64, zone: i64, locker: i64) -> i64 {
+if attempts == 1 { return 0 }
+let rate = if zone == 0 { 120 } else { if zone == 1 { 195 } else { 320 } }
+let distance = if km < 300 { km } else { 300 }
+let first = rate + (distance + 14) / 15 * 17
+let repeats = if attempts > 4 { 2 } else { attempts - 2 }
+let fee = first + repeats * ((first * 3 + 1) / 2)
+if attempts > 4 { fee = fee + 510 + (attempts - 4) * 95 }
+if locker == 1 { fee = (fee + 1) / 2 }
+if fee > 3100 { 3100 } else { fee }
+}
+
+
+pub fn redelivery(attempts: i64, km: i64, zone: i64, locker: i64) -> i64 {
+    assert attempts >= 1
+    assert attempts <= 7
+    assert km >= 0
+    assert km <= 1600
+    assert zone >= 0
+    assert zone <= 2
+    assert locker >= 0
+    assert locker <= 1
+    let bsky_result = bsky_redelivery(attempts, km, zone, locker)
+    assert bsky_result >= 0
+    assert bsky_result <= 3100
+    bsky_result
+}

@@ -1,0 +1,35 @@
+namespace ported
+
+priv fn bsky_linehaul(km: i64, kg: i64, zone: i64, rush: i64) -> i64 {
+    let base = if zone == 0 { 410 } else { if zone == 1 { 545 } else { 890 } }
+    let blocks = if km > 25 { (km - 16) / 10 } else { 0 }
+    let first = if blocks < 20 { blocks } else { 20 }
+    let rest = blocks - first
+    let road = first * 39 + rest * 23
+    let excess = if kg > 12 { kg - 12 } else { 0 }
+    let capped = if excess < 38 { excess } else { 38 }
+    let tail = if excess > 38 { (excess - 38) * 11 } else { 0 }
+    let weight = capped * 16 + tail
+    let raw = base + road + weight
+    let extra = (raw * 18 + 99) / 100
+    let rush_fee = if rush == 1 { if extra > 195 { extra } else { 195 } } else { 0 }
+    let haul = raw + rush_fee
+    let long_haul = if zone == 2 && km >= 600 { 415 } else { 0 }
+    haul + long_haul
+}
+
+
+pub fn linehaul(km: i64, kg: i64, zone: i64, rush: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert zone >= 0
+    assert zone <= 2
+    assert rush >= 0
+    assert rush <= 1
+    let bsky_result = bsky_linehaul(km, kg, zone, rush)
+    assert bsky_result >= 0
+    assert bsky_result <= 20000
+    bsky_result
+}

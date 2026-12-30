@@ -1,0 +1,33 @@
+namespace ported
+
+priv fn bsky_storage(days: i64, pieces: i64, tier: i64, cold: i64) -> i64 {
+let grace = 1 + tier * 2
+if cold == 1 && grace > 2 { grace = 2 }
+if days <= grace { return 0 }
+let billable = days - grace
+let low = if billable < 5 { billable } else { 5 }
+let high = if billable > 14 { billable - 14 } else { 0 }
+let daily = low * 14 + (billable - low - high) * 25 + high * 41
+let raw = (pieces + 3) / 4 * daily
+if cold == 1 {
+    raw = raw + billable * 97
+    raw = raw + (raw + 2) / 3
+}
+if raw > 55000 { 55000 } else { raw }
+}
+
+
+pub fn storage(days: i64, pieces: i64, tier: i64, cold: i64) -> i64 {
+    assert days >= 0
+    assert days <= 90
+    assert pieces >= 1
+    assert pieces <= 100
+    assert tier >= 0
+    assert tier <= 2
+    assert cold >= 0
+    assert cold <= 1
+    let bsky_result = bsky_storage(days, pieces, tier, cold)
+    assert bsky_result >= 0
+    assert bsky_result <= 55000
+    bsky_result
+}

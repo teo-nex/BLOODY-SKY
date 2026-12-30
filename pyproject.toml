@@ -1,0 +1,5 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+# This check is itself part of the signed Sky input. Changing its bytes invalidates old ports.
+extend-exclude = ["bloodsky/guard.py", ".tools", ".runs", "examples"]

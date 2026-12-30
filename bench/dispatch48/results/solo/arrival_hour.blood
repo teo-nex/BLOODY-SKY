@@ -1,0 +1,28 @@
+namespace ported
+
+priv fn bsky_arrival_hour(hour: i64, km: i64, remote: i64, stops: i64, kg: i64, pieces: i64, fragile: i64) -> i64 {
+let elapsed = eta_minutes(km, remote, stops, kg, pieces, fragile)
+((hour * 60 + elapsed) / 60) % 24
+}
+
+
+pub fn arrival_hour(hour: i64, km: i64, remote: i64, stops: i64, kg: i64, pieces: i64, fragile: i64) -> i64 {
+    assert hour >= 0
+    assert hour <= 23
+    assert km >= 0
+    assert km <= 1600
+    assert remote >= 0
+    assert remote <= 1
+    assert stops >= 0
+    assert stops <= 12
+    assert kg >= 1
+    assert kg <= 500
+    assert pieces >= 1
+    assert pieces <= 100
+    assert fragile >= 0
+    assert fragile <= 1
+    let bsky_result = bsky_arrival_hour(hour, km, remote, stops, kg, pieces, fragile)
+    assert bsky_result >= 0
+    assert bsky_result <= 23
+    bsky_result
+}

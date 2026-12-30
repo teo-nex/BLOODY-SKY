@@ -1,0 +1,35 @@
+namespace ported
+
+priv fn bsky_rebate(amount: i64, tier: i64, orders: i64, rush: i64) -> i64 {
+if amount < 500 { return 0 }
+let points: i64 = 0
+if orders >= 12 { points = points + 150 }
+if orders >= 50 { points = points + 225 }
+if orders >= 200 { points = points + 175 }
+if tier == 1 { points = points + 200 }
+if tier == 2 { points = points + 450 }
+if rush == 1 { points = points / 2 }
+let eligible = if amount < 80000 { amount } else { 80000 }
+let deduction = eligible * points / 10000
+if orders >= 100 && rush == 0 && tier != 0 {
+    let bonus = if amount / 50 < 300 { amount / 50 } else { 300 }
+    deduction = deduction + bonus
+}
+if deduction > amount / 8 { amount / 8 } else { deduction }
+}
+
+
+pub fn rebate(amount: i64, tier: i64, orders: i64, rush: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert tier >= 0
+    assert tier <= 2
+    assert orders >= 0
+    assert orders <= 450
+    assert rush >= 0
+    assert rush <= 1
+    let bsky_result = bsky_rebate(amount, tier, orders, rush)
+    assert bsky_result >= 0
+    assert bsky_result <= 10000
+    bsky_result
+}

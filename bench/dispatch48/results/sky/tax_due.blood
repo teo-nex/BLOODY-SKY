@@ -1,0 +1,18 @@
+namespace ported
+
+priv fn bsky_tax_due(amount: i64, tariff: i64) -> i64 {
+    let numerator = (amount * tariff)
+    ((numerator + 5000) / 10000)
+}
+
+
+pub fn tax_due(amount: i64, tariff: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    assert tariff >= 0
+    assert tariff <= 2800
+    let bsky_result = bsky_tax_due(amount, tariff)
+    assert bsky_result >= 0
+    assert bsky_result <= 84000
+    bsky_result
+}

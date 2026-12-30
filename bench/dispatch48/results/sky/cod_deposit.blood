@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_cod_deposit(value: i64, tier: i64, remote: i64) -> i64 {
+    let rate = (if tier == 2 { 12 } else { (if tier == 1 { 20 } else { 25 }) })
+    let percent = (rate + (remote * 5))
+    let required = (((value * percent) + 99) / 100)
+    (if required > 150000 { 150000 } else { required })
+}
+
+
+pub fn cod_deposit(value: i64, tier: i64, remote: i64) -> i64 {
+    assert value >= 0
+    assert value <= 1000000
+    assert tier >= 0
+    assert tier <= 2
+    assert remote >= 0
+    assert remote <= 1
+    let bsky_result = bsky_cod_deposit(value, tier, remote)
+    assert bsky_result >= 0
+    assert bsky_result <= 300000
+    bsky_result
+}

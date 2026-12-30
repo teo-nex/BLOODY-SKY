@@ -1,0 +1,35 @@
+namespace ported
+
+priv fn bsky_fuel(index: i64, freight: i64, km: i64, green: i64) -> i64 {
+if index <= 95 { return 0 }
+let rise = index - 95
+let low = if rise < 20 { rise } else { 20 }
+let high = if rise > 60 { rise - 60 } else { 0 }
+let band = low * 14 + (rise - low - high) * 9 + high * 5
+if band > 1450 { band = 1450 }
+let charge = (freight * band + 9999) / 10000
+if km >= 250 { charge = charge + 22 }
+if km >= 750 { charge = charge + 81 }
+if green == 1 {
+    let saving = charge * 3 / 5
+    let reduction = if saving < 410 { saving } else { 410 }
+    charge = charge - reduction
+}
+charge
+}
+
+
+pub fn fuel(index: i64, freight: i64, km: i64, green: i64) -> i64 {
+    assert index >= 60
+    assert index <= 330
+    assert freight >= 0
+    assert freight <= 100000
+    assert km >= 0
+    assert km <= 1600
+    assert green >= 0
+    assert green <= 1
+    let bsky_result = bsky_fuel(index, freight, km, green)
+    assert bsky_result >= 0
+    assert bsky_result <= 20000
+    bsky_result
+}

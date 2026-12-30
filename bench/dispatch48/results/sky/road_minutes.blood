@@ -1,0 +1,22 @@
+namespace ported
+
+priv fn bsky_road_minutes(km: i64, zone: i64, stops: i64) -> i64 {
+    let speed = (if zone == 0 { 48 } else { (if zone == 1 { 71 } else { 58 }) })
+    let driving = ((((km * 60) + speed) - 1) / speed)
+    let breaks = (driving / 270)
+    ((driving + (breaks * 45)) + (stops * 12))
+}
+
+
+pub fn road_minutes(km: i64, zone: i64, stops: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert zone >= 0
+    assert zone <= 2
+    assert stops >= 0
+    assert stops <= 12
+    let bsky_result = bsky_road_minutes(km, zone, stops)
+    assert bsky_result >= 0
+    assert bsky_result <= 2460
+    bsky_result
+}

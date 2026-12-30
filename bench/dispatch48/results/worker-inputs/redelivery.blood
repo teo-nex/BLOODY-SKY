@@ -1,0 +1,17 @@
+pub fn redelivery(attempts: i64, km: i64, zone: i64, locker: i64) -> i64 {
+    if attempts <= 1 {
+        0
+    } else {
+        let extras = attempts - 1
+        let rate = if zone == 0 { 120 } else { if zone == 1 { 195 } else { 320 } }
+        let distance = if km < 300 { km } else { 300 }
+        let travel = (distance + 14) / 15 * 17
+        let first = rate + travel
+        let next = (first * 3 + 1) / 2
+        let capped = if extras - 1 < 2 { extras - 1 } else { 2 }
+        let fee = first + capped * next
+        let fee = if extras > 3 { fee + 510 + (extras - 3) * 95 } else { fee }
+        let fee = if locker == 1 { (fee + 1) / 2 } else { fee }
+        if fee < 3100 { fee } else { 3100 }
+    }
+}

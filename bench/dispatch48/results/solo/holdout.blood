@@ -1,0 +1,3505 @@
+namespace ported
+
+test "linehaul cases 1 to 25" {
+    assert linehaul(1260, 35, 1, 1) == 4821
+    assert linehaul(11, 26, 1, 1) == 964
+    assert linehaul(20, 25, 2, 1) == 1296
+    assert linehaul(50, 100, 2, 1) == 2555
+    assert linehaul(797, 32, 1, 1) == 3516
+    assert linehaul(1130, 294, 0, 1) == 7759
+    assert linehaul(1265, 231, 2, 1) == 8275
+    assert linehaul(396, 280, 2, 0) == 5222
+    assert linehaul(6, 297, 2, 0) == 4215
+    assert linehaul(5, 353, 0, 1) == 5135
+    assert linehaul(33, 154, 1, 1) == 2757
+    assert linehaul(227, 251, 1, 1) == 4918
+    assert linehaul(362, 213, 2, 1) == 5184
+    assert linehaul(89, 33, 2, 1) == 1769
+    assert linehaul(959, 369, 2, 1) == 9253
+    assert linehaul(13, 200, 2, 1) == 3715
+    assert linehaul(31, 14, 2, 1) == 1156
+    assert linehaul(25, 414, 1, 1) == 6086
+    assert linehaul(570, 309, 1, 1) == 6593
+    assert linehaul(451, 11, 1, 0) == 1854
+    assert linehaul(1543, 378, 2, 0) == 9337
+    assert linehaul(3, 21, 1, 1) == 884
+    assert linehaul(13, 461, 2, 1) == 7103
+    assert linehaul(94, 95, 1, 1) == 2267
+    assert linehaul(522, 344, 1, 1) == 6912
+}
+
+test "linehaul cases 26 to 50" {
+    assert linehaul(500, 17, 2, 1) == 2825
+    assert linehaul(1064, 191, 2, 1) == 7213
+    assert linehaul(227, 458, 2, 1) == 8012
+    assert linehaul(330, 31, 2, 1) == 2628
+    assert linehaul(877, 115, 2, 0) == 4926
+    assert linehaul(654, 95, 0, 1) == 3873
+    assert linehaul(10, 146, 2, 1) == 3014
+    assert linehaul(50, 118, 1, 1) == 2382
+    assert linehaul(601, 325, 2, 1) == 7704
+    assert linehaul(75, 499, 2, 1) == 7826
+    assert linehaul(102, 251, 2, 1) == 4745
+    assert linehaul(408, 133, 2, 1) == 4282
+    assert linehaul(450, 102, 1, 0) == 3034
+    assert linehaul(549, 86, 2, 1) == 4051
+    assert linehaul(115, 20, 1, 0) == 1024
+    assert linehaul(596, 50, 2, 1) == 3720
+    assert linehaul(116, 7, 1, 1) == 1130
+    assert linehaul(993, 94, 1, 0) == 4188
+    assert linehaul(1105, 130, 1, 1) == 5708
+    assert linehaul(749, 38, 0, 0) == 2825
+    assert linehaul(96, 20, 2, 1) == 1570
+    assert linehaul(13, 31, 2, 1) == 1409
+    assert linehaul(38, 96, 2, 1) == 2457
+    assert linehaul(236, 48, 2, 1) == 2705
+    assert linehaul(473, 49, 0, 1) == 2782
+}
+
+test "linehaul cases 51 to 64" {
+    assert linehaul(15, 225, 1, 1) == 3633
+    assert linehaul(51, 113, 0, 1) == 2158
+    assert linehaul(49, 3, 2, 1) == 1202
+    assert linehaul(224, 500, 1, 1) == 8122
+    assert linehaul(329, 75, 2, 1) == 3312
+    assert linehaul(13, 320, 1, 0) == 4123
+    assert linehaul(1239, 452, 2, 1) == 11090
+    assert linehaul(1419, 152, 1, 1) == 6862
+    assert linehaul(101, 24, 2, 1) == 1645
+    assert linehaul(1591, 51, 1, 1) == 6013
+    assert linehaul(32, 92, 2, 1) == 2359
+    assert linehaul(1146, 198, 2, 0) == 6460
+    assert linehaul(303, 75, 1, 0) == 2392
+    assert linehaul(1238, 225, 1, 1) == 7321
+}
+
+test "sorting cases 1 to 25" {
+    assert sorting(33, 26, 1, 19) == 2038
+    assert sorting(60, 8, 1, 18) == 3280
+    assert sorting(23, 17, 0, 3) == 1058
+    assert sorting(99, 81, 1, 18) == 5503
+    assert sorting(68, 450, 0, 18) == 3177
+    assert sorting(28, 50, 1, 6) == 1851
+    assert sorting(50, 332, 1, 8) == 4006
+    assert sorting(48, 99, 1, 20) == 3133
+    assert sorting(98, 6, 1, 12) == 4979
+    assert sorting(80, 33, 1, 20) == 4164
+    assert sorting(8, 13, 1, 20) == 623
+    assert sorting(100, 2, 1, 9) == 5098
+    assert sorting(77, 347, 1, 10) == 5300
+    assert sorting(18, 249, 1, 20) == 2211
+    assert sorting(47, 170, 1, 21) == 3348
+    assert sorting(31, 5, 1, 11) == 1924
+    assert sorting(47, 3, 1, 11) == 2633
+    assert sorting(50, 293, 1, 17) == 3965
+    assert sorting(100, 49, 1, 20) == 5163
+    assert sorting(74, 200, 1, 3) == 5618
+    assert sorting(81, 200, 1, 13) == 4976
+    assert sorting(48, 21, 1, 4) == 3183
+    assert sorting(78, 38, 0, 14) == 1952
+    assert sorting(13, 166, 1, 14) == 1672
+    assert sorting(9, 21, 1, 7) == 660
+}
+
+test "sorting cases 26 to 50" {
+    assert sorting(7, 243, 0, 1) == 1239
+    assert sorting(47, 26, 1, 13) == 2633
+    assert sorting(36, 250, 0, 7) == 1843
+    assert sorting(72, 266, 1, 17) == 4859
+    assert sorting(3, 256, 1, 4) == 1492
+    assert sorting(95, 95, 1, 23) == 6371
+    assert sorting(8, 114, 1, 12) == 1156
+    assert sorting(23, 96, 1, 4) == 2397
+    assert sorting(100, 2, 0, 17) == 2420
+    assert sorting(17, 220, 1, 18) == 2146
+    assert sorting(16, 29, 1, 5) == 1395
+    assert sorting(22, 6, 0, 9) == 862
+    assert sorting(5, 48, 1, 12) == 483
+    assert sorting(76, 205, 0, 16) == 2460
+    assert sorting(100, 425, 1, 18) == 6721
+    assert sorting(17, 23, 0, 16) == 713
+    assert sorting(2, 5, 0, 21) == 125
+    assert sorting(3, 14, 0, 6) == 174
+    assert sorting(63, 299, 1, 3) == 5368
+    assert sorting(16, 25, 1, 23) == 1395
+    assert sorting(24, 12, 0, 21) == 900
+    assert sorting(17, 440, 1, 0) == 3342
+    assert sorting(98, 95, 1, 6) == 5447
+    assert sorting(17, 486, 1, 7) == 2941
+    assert sorting(34, 128, 1, 19) == 2710
+}
+
+test "sorting cases 51 to 64" {
+    assert sorting(76, 199, 0, 11) == 2434
+    assert sorting(18, 113, 1, 4) == 2123
+    assert sorting(17, 460, 1, 21) == 2850
+    assert sorting(77, 174, 1, 21) == 4741
+    assert sorting(32, 94, 1, 21) == 2411
+    assert sorting(87, 155, 1, 14) == 5109
+    assert sorting(57, 479, 1, 20) == 4782
+    assert sorting(67, 11, 0, 5) == 2061
+    assert sorting(96, 47, 1, 16) == 4912
+    assert sorting(14, 22, 1, 5) == 1209
+    assert sorting(15, 5, 0, 18) == 715
+    assert sorting(69, 94, 0, 21) == 1963
+    assert sorting(14, 145, 1, 12) == 1644
+    assert sorting(51, 131, 1, 16) == 3375
+}
+
+test "cover cases 1 to 25" {
+    assert cover(312930, 2, 1, 2) == 2519
+    assert cover(910383, 1, 1, 1) == 7248
+    assert cover(79999, 2, 1, 0) == 633
+    assert cover(449, 2, 1, 1) == 0
+    assert cover(495261, 1, 1, 1) == 3857
+    assert cover(118089, 1, 1, 0) == 817
+    assert cover(696988, 1, 1, 0) == 5795
+    assert cover(94, 1, 1, 1) == 0
+    assert cover(75, 1, 1, 2) == 0
+    assert cover(988606, 1, 1, 1) == 7887
+    assert cover(90000, 1, 1, 1) == 546
+    assert cover(14, 0, 1, 1) == 0
+    assert cover(234589, 2, 0, 2) == 1334
+    assert cover(237476, 1, 1, 2) == 1486
+    assert cover(200, 2, 1, 1) == 0
+    assert cover(601, 0, 1, 0) == 0
+    assert cover(201, 1, 1, 1) == 0
+    assert cover(421324, 1, 1, 1) == 3252
+    assert cover(50, 1, 1, 2) == 0
+    assert cover(783172, 2, 0, 1) == 5691
+    assert cover(737144, 1, 1, 1) == 5833
+    assert cover(749, 2, 1, 2) == 0
+    assert cover(12, 2, 1, 2) == 0
+    assert cover(79, 2, 1, 2) == 0
+    assert cover(998229, 1, 1, 1) == 7966
+}
+
+test "cover cases 26 to 50" {
+    assert cover(101, 1, 1, 2) == 0
+    assert cover(15, 1, 0, 1) == 0
+    assert cover(2, 2, 1, 2) == 0
+    assert cover(16, 1, 1, 2) == 0
+    assert cover(4001, 2, 0, 1) == 60
+    assert cover(224, 1, 0, 2) == 0
+    assert cover(6, 2, 1, 0) == 0
+    assert cover(358278, 2, 1, 1) == 3377
+    assert cover(225, 2, 1, 2) == 0
+    assert cover(100, 2, 1, 2) == 0
+    assert cover(700897, 2, 1, 2) == 5981
+    assert cover(89999, 2, 1, 1) == 701
+    assert cover(74999, 0, 1, 1) == 432
+    assert cover(379886, 2, 1, 1) == 3592
+    assert cover(751, 2, 0, 1) == 0
+    assert cover(750, 2, 0, 0) == 0
+    assert cover(871613, 2, 1, 1) == 8497
+    assert cover(632014, 0, 0, 1) == 3423
+    assert cover(644270, 2, 1, 2) == 5476
+    assert cover(14, 0, 1, 2) == 0
+    assert cover(156, 1, 1, 1) == 0
+    assert cover(985222, 1, 1, 2) == 6952
+    assert cover(959823, 0, 1, 1) == 7653
+    assert cover(8, 2, 0, 1) == 0
+    assert cover(74999, 2, 1, 0) == 590
+}
+
+test "cover cases 51 to 64" {
+    assert cover(250, 2, 1, 2) == 0
+    assert cover(552911, 1, 0, 1) == 2972
+    assert cover(541208, 1, 1, 2) == 3706
+    assert cover(461079, 2, 1, 1) == 4403
+    assert cover(608688, 2, 1, 2) == 5158
+    assert cover(47, 1, 1, 1) == 0
+    assert cover(885280, 1, 1, 1) == 7044
+    assert cover(19, 1, 1, 2) == 0
+    assert cover(75000, 2, 0, 1) == 384
+    assert cover(858158, 1, 1, 2) == 6023
+    assert cover(201, 1, 0, 1) == 0
+    assert cover(960377, 0, 0, 2) == 4681
+    assert cover(518256, 2, 1, 2) == 4352
+    assert cover(18, 0, 1, 2) == 0
+}
+
+test "storage cases 1 to 25" {
+    assert storage(6, 79, 0, 1) == 2514
+    assert storage(79, 81, 1, 1) == 55000
+    assert storage(17, 66, 2, 1) == 9556
+    assert storage(79, 59, 2, 1) == 55000
+    assert storage(51, 52, 1, 1) == 36324
+    assert storage(1, 95, 1, 0) == 0
+    assert storage(1, 100, 2, 1) == 0
+    assert storage(32, 6, 1, 1) == 6416
+    assert storage(17, 16, 0, 1) == 4080
+    assert storage(49, 22, 2, 1) == 19263
+    assert storage(51, 81, 1, 1) == 54778
+    assert storage(28, 84, 1, 1) == 25399
+    assert storage(16, 67, 0, 0) == 5712
+    assert storage(5, 11, 1, 1) == 556
+    assert storage(41, 5, 1, 1) == 8564
+    assert storage(58, 20, 2, 1) == 20690
+    assert storage(2, 24, 2, 1) == 0
+    assert storage(27, 14, 1, 1) == 7212
+    assert storage(54, 18, 2, 1) == 19079
+    assert storage(25, 43, 0, 1) == 13444
+    assert storage(7, 9, 0, 1) == 1156
+    assert storage(88, 86, 1, 1) == 55000
+    assert storage(6, 56, 2, 0) == 196
+    assert storage(74, 33, 2, 1) == 41388
+    assert storage(13, 66, 1, 0) == 3315
+}
+
+test "storage cases 26 to 50" {
+    assert storage(44, 97, 0, 1) == 55000
+    assert storage(29, 20, 2, 1) == 9012
+    assert storage(20, 26, 0, 1) == 7124
+    assert storage(49, 76, 2, 0) == 28975
+    assert storage(47, 20, 2, 1) == 16260
+    assert storage(5, 33, 1, 1) == 892
+    assert storage(68, 2, 0, 1) == 11956
+    assert storage(47, 26, 1, 0) == 10675
+    assert storage(87, 16, 2, 1) == 28092
+    assert storage(68, 81, 2, 1) == 55000
+    assert storage(21, 19, 2, 1) == 5791
+    assert storage(31, 57, 1, 0) == 13035
+    assert storage(21, 74, 1, 1) == 15124
+    assert storage(68, 44, 2, 1) == 44132
+    assert storage(21, 41, 2, 1) == 9791
+    assert storage(22, 21, 2, 1) == 6915
+    assert storage(81, 64, 2, 1) == 55000
+    assert storage(50, 44, 2, 1) == 30980
+    assert storage(5, 57, 2, 0) == 0
+    assert storage(48, 16, 2, 1) == 14520
+    assert storage(8, 75, 2, 1) == 3183
+    assert storage(3, 30, 0, 1) == 558
+    assert storage(74, 21, 2, 1) == 30696
+    assert storage(4, 60, 2, 1) == 819
+    assert storage(20, 50, 2, 1) == 10284
+}
+
+test "storage cases 51 to 64" {
+    assert storage(13, 5, 1, 0) == 390
+    assert storage(53, 54, 1, 1) == 40420
+    assert storage(60, 15, 2, 0) == 7904
+    assert storage(7, 76, 2, 1) == 2420
+    assert storage(18, 17, 0, 1) == 4986
+    assert storage(19, 94, 2, 1) == 15575
+    assert storage(2, 83, 1, 0) == 0
+    assert storage(79, 48, 1, 1) == 55000
+    assert storage(25, 58, 2, 1) == 16255
+    assert storage(61, 22, 0, 1) == 25208
+    assert storage(33, 76, 1, 1) == 29140
+    assert storage(38, 97, 0, 1) == 46052
+    assert storage(33, 7, 0, 1) == 6894
+    assert storage(16, 60, 1, 0) == 4050
+}
+
+test "rebate cases 1 to 25" {
+    assert rebate(6, 1, 208, 1) == 0
+    assert rebate(277518, 2, 396, 1) == 4000
+    assert rebate(195963, 2, 398, 1) == 4000
+    assert rebate(136968, 1, 113, 0) == 4900
+    assert rebate(3, 1, 405, 1) == 0
+    assert rebate(198507, 1, 76, 1) == 2296
+    assert rebate(32, 2, 96, 1) == 0
+    assert rebate(188438, 2, 47, 1) == 2400
+    assert rebate(4000, 2, 117, 1) == 164
+    assert rebate(4000, 2, 198, 1) == 164
+    assert rebate(50, 2, 240, 1) == 0
+    assert rebate(191369, 2, 74, 1) == 3296
+    assert rebate(156, 0, 93, 1) == 0
+    assert rebate(59767, 1, 64, 1) == 1715
+    assert rebate(269363, 1, 201, 1) == 3000
+    assert rebate(749, 2, 94, 0) == 61
+    assert rebate(115, 2, 49, 0) == 0
+    assert rebate(12, 2, 26, 1) == 0
+    assert rebate(197823, 1, 438, 1) == 3000
+    assert rebate(74, 2, 82, 0) == 0
+    assert rebate(118971, 2, 185, 1) == 3296
+    assert rebate(124931, 0, 2, 1) == 0
+    assert rebate(80, 0, 79, 1) == 0
+    assert rebate(185320, 1, 21, 1) == 1400
+    assert rebate(154, 0, 235, 0) == 0
+}
+
+test "rebate cases 26 to 50" {
+    assert rebate(100, 1, 389, 1) == 0
+    assert rebate(99, 2, 114, 0) == 0
+    assert rebate(23, 2, 33, 1) == 0
+    assert rebate(61100, 1, 76, 1) == 1753
+    assert rebate(154, 1, 16, 1) == 0
+    assert rebate(751, 2, 99, 0) == 61
+    assert rebate(4, 0, 411, 1) == 0
+    assert rebate(8, 1, 212, 1) == 0
+    assert rebate(601, 2, 226, 1) == 30
+    assert rebate(122150, 1, 33, 1) == 1400
+    assert rebate(450, 1, 155, 1) == 0
+    assert rebate(500, 2, 250, 0) == 60
+    assert rebate(199, 0, 345, 1) == 0
+    assert rebate(156345, 1, 161, 1) == 2296
+    assert rebate(184084, 2, 21, 1) == 2400
+    assert rebate(4, 0, 16, 1) == 0
+    assert rebate(75, 2, 26, 0) == 0
+    assert rebate(260257, 2, 191, 1) == 3296
+    assert rebate(180907, 1, 15, 1) == 1400
+    assert rebate(268307, 0, 80, 0) == 3000
+    assert rebate(115, 1, 154, 1) == 0
+    assert rebate(499, 2, 125, 1) == 0
+    assert rebate(22806, 1, 79, 0) == 1311
+    assert rebate(216933, 2, 278, 1) == 4000
+    assert rebate(80, 1, 250, 1) == 0
+}
+
+test "rebate cases 51 to 64" {
+    assert rebate(76, 1, 200, 0) == 0
+    assert rebate(26, 0, 375, 0) == 0
+    assert rebate(236610, 0, 154, 1) == 1496
+    assert rebate(133612, 1, 64, 1) == 2296
+    assert rebate(79, 0, 329, 1) == 0
+    assert rebate(174491, 1, 94, 1) == 2296
+    assert rebate(74, 2, 334, 1) == 0
+    assert rebate(99, 2, 87, 0) == 0
+    assert rebate(4000, 1, 18, 1) == 70
+    assert rebate(156, 1, 292, 1) == 0
+    assert rebate(116, 1, 14, 1) == 0
+    assert rebate(201, 1, 17, 1) == 0
+    assert rebate(219897, 2, 1, 1) == 1800
+    assert rebate(11, 1, 14, 1) == 0
+}
+
+test "delay_credit cases 1 to 25" {
+    assert delay_credit(13, 140, 1, 1) == 13
+    assert delay_credit(14999, 72, 1, 2) == 4500
+    assert delay_credit(4996, 84, 0, 0) == 3247
+    assert delay_credit(70918, 15, 1, 1) == 8000
+    assert delay_credit(7, 1, 1, 1) == 0
+    assert delay_credit(3999, 0, 0, 1) == 0
+    assert delay_credit(59853, 33, 1, 1) == 8000
+    assert delay_credit(15362, 76, 1, 1) == 8000
+    assert delay_credit(499, 8, 1, 1) == 180
+    assert delay_credit(75000, 116, 1, 2) == 4500
+    assert delay_credit(67675, 140, 1, 1) == 8000
+    assert delay_credit(16496, 20, 1, 1) == 6598
+    assert delay_credit(60641, 63, 1, 1) == 8000
+    assert delay_credit(11624, 114, 1, 1) == 8000
+    assert delay_credit(30597, 116, 1, 1) == 8000
+    assert delay_credit(14, 130, 0, 1) == 14
+    assert delay_credit(51306, 47, 0, 2) == 4500
+    assert delay_credit(18453, 115, 1, 0) == 8000
+    assert delay_credit(81, 125, 1, 0) == 81
+    assert delay_credit(84653, 103, 0, 1) == 8000
+    assert delay_credit(5, 33, 1, 1) == 5
+    assert delay_credit(96491, 26, 1, 1) == 8000
+    assert delay_credit(8406, 33, 1, 2) == 4500
+    assert delay_credit(79999, 6, 0, 2) == 0
+    assert delay_credit(20889, 29, 1, 0) == 8000
+}
+
+test "delay_credit cases 26 to 50" {
+    assert delay_credit(80001, 117, 1, 1) == 8000
+    assert delay_credit(225, 72, 1, 1) == 180
+    assert delay_credit(75000, 8, 0, 2) == 0
+    assert delay_credit(25, 70, 1, 0) == 25
+    assert delay_credit(4000, 74, 1, 2) == 3080
+    assert delay_credit(56970, 5, 1, 1) == 8000
+    assert delay_credit(226, 3, 1, 1) == 180
+    assert delay_credit(83025, 38, 1, 1) == 8000
+    assert delay_credit(72882, 47, 1, 2) == 4500
+    assert delay_credit(25140, 24, 1, 2) == 4500
+    assert delay_credit(201, 48, 0, 1) == 90
+    assert delay_credit(21678, 35, 0, 1) == 8000
+    assert delay_credit(87583, 62, 0, 2) == 4500
+    assert delay_credit(451, 136, 0, 1) == 293
+    assert delay_credit(751, 59, 0, 1) == 488
+    assert delay_credit(19, 24, 1, 2) == 19
+    assert delay_credit(69070, 12, 0, 1) == 8000
+    assert delay_credit(8, 25, 1, 0) == 8
+    assert delay_credit(93859, 74, 1, 2) == 4500
+    assert delay_credit(37348, 81, 0, 1) == 8000
+    assert delay_credit(449, 50, 1, 0) == 346
+    assert delay_credit(95, 126, 1, 2) == 95
+    assert delay_credit(79999, 87, 1, 1) == 8000
+    assert delay_credit(200, 68, 0, 2) == 130
+    assert delay_credit(115, 80, 0, 0) == 75
+}
+
+test "delay_credit cases 51 to 64" {
+    assert delay_credit(156, 63, 1, 2) == 156
+    assert delay_credit(18, 11, 1, 1) == 18
+    assert delay_credit(63085, 81, 1, 1) == 8000
+    assert delay_credit(250, 17, 1, 1) == 180
+    assert delay_credit(226, 103, 1, 0) == 180
+    assert delay_credit(44738, 24, 1, 1) == 8000
+    assert delay_credit(451, 81, 1, 2) == 347
+    assert delay_credit(94, 73, 1, 2) == 94
+    assert delay_credit(4523, 115, 0, 2) == 2940
+    assert delay_credit(750, 3, 1, 1) == 180
+    assert delay_credit(499, 35, 1, 2) == 284
+    assert delay_credit(96184, 117, 1, 2) == 4500
+    assert delay_credit(601, 37, 1, 2) == 343
+    assert delay_credit(33, 33, 1, 2) == 33
+}
+
+test "redelivery cases 1 to 25" {
+    assert redelivery(1, 68, 1, 1) == 0
+    assert redelivery(1, 569, 1, 1) == 0
+    assert redelivery(1, 306, 0, 1) == 0
+    assert redelivery(1, 1560, 2, 0) == 0
+    assert redelivery(6, 521, 2, 0) == 3100
+    assert redelivery(5, 16, 1, 1) == 761
+    assert redelivery(6, 224, 2, 1) == 1501
+    assert redelivery(5, 100, 1, 1) == 931
+    assert redelivery(5, 747, 2, 0) == 3100
+    assert redelivery(2, 430, 1, 1) == 268
+    assert redelivery(2, 1107, 2, 1) == 330
+    assert redelivery(5, 866, 2, 1) == 1623
+    assert redelivery(4, 1053, 1, 1) == 1071
+    assert redelivery(4, 905, 2, 0) == 2640
+    assert redelivery(1, 116, 0, 1) == 0
+    assert redelivery(4, 115, 1, 1) == 663
+    assert redelivery(4, 1530, 2, 0) == 2640
+    assert redelivery(4, 1233, 1, 1) == 1071
+    assert redelivery(3, 408, 2, 0) == 1650
+    assert redelivery(6, 866, 0, 1) == 1270
+    assert redelivery(7, 200, 1, 1) == 1264
+    assert redelivery(5, 51, 1, 1) == 829
+    assert redelivery(2, 225, 2, 1) == 288
+    assert redelivery(5, 68, 2, 1) == 1113
+    assert redelivery(3, 588, 2, 1) == 825
+}
+
+test "redelivery cases 26 to 50" {
+    assert redelivery(7, 1593, 2, 1) == 1718
+    assert redelivery(2, 8, 2, 1) == 169
+    assert redelivery(4, 8, 1, 1) == 424
+    assert redelivery(7, 17, 0, 0) == 1411
+    assert redelivery(1, 31, 2, 1) == 0
+    assert redelivery(2, 17, 0, 0) == 154
+    assert redelivery(2, 87, 2, 1) == 211
+    assert redelivery(3, 333, 1, 0) == 1338
+    assert redelivery(3, 789, 1, 1) == 669
+    assert redelivery(1, 749, 2, 0) == 0
+    assert redelivery(6, 1182, 1, 0) == 2841
+    assert redelivery(2, 1572, 2, 1) == 330
+    assert redelivery(3, 565, 2, 1) == 825
+    assert redelivery(5, 1100, 1, 1) == 1373
+    assert redelivery(4, 500, 2, 1) == 1320
+    assert redelivery(4, 776, 1, 1) == 1071
+    assert redelivery(2, 1384, 0, 0) == 460
+    assert redelivery(5, 273, 1, 1) == 1339
+    assert redelivery(3, 776, 2, 1) == 825
+    assert redelivery(4, 1224, 2, 1) == 1320
+    assert redelivery(1, 20, 0, 1) == 0
+    assert redelivery(1, 3, 1, 1) == 0
+    assert redelivery(3, 601, 1, 1) == 669
+    assert redelivery(1, 251, 2, 1) == 0
+    assert redelivery(7, 173, 2, 1) == 1446
+}
+
+test "redelivery cases 51 to 64" {
+    assert redelivery(1, 534, 0, 1) == 0
+    assert redelivery(4, 17, 1, 0) == 917
+    assert redelivery(3, 1206, 2, 0) == 1650
+    assert redelivery(5, 1373, 2, 1) == 1623
+    assert redelivery(7, 283, 2, 0) == 3100
+    assert redelivery(1, 25, 1, 1) == 0
+    assert redelivery(7, 17, 1, 0) == 1712
+    assert redelivery(6, 1095, 2, 1) == 1670
+    assert redelivery(1, 23, 0, 1) == 0
+    assert redelivery(4, 25, 2, 1) == 708
+    assert redelivery(5, 79, 1, 0) == 1794
+    assert redelivery(3, 796, 2, 1) == 825
+    assert redelivery(3, 19, 2, 1) == 443
+    assert redelivery(1, 199, 2, 1) == 0
+}
+
+test "fuel cases 1 to 25" {
+    assert fuel(60, 79999, 31, 1) == 0
+    assert fuel(285, 96121, 250, 1) == 12012
+    assert fuel(201, 92855, 115, 1) == 7669
+    assert fuel(114, 17383, 31, 1) == 186
+    assert fuel(76, 29521, 599, 1) == 0
+    assert fuel(155, 6830, 1310, 1) == 217
+    assert fuel(154, 48910, 497, 1) == 2699
+    assert fuel(306, 199, 131, 1) == 12
+    assert fuel(115, 31323, 499, 0) == 900
+    assert fuel(277, 100, 1291, 1) == 47
+    assert fuel(310, 49047, 499, 1) == 6553
+    assert fuel(251, 449, 439, 1) == 30
+    assert fuel(96, 85163, 5, 1) == 48
+    assert fuel(255, 25, 26, 0) == 3
+    assert fuel(80, 599, 1, 1) == 0
+    assert fuel(155, 70924, 1337, 0) == 4643
+    assert fuel(225, 91981, 13, 1) == 8697
+    assert fuel(283, 92278, 672, 1) == 11424
+    assert fuel(79, 16540, 155, 0) == 0
+    assert fuel(80, 49107, 1461, 1) == 0
+    assert fuel(249, 85534, 20, 1) == 9085
+    assert fuel(81, 10272, 1575, 1) == 0
+    assert fuel(253, 3999, 95, 1) == 181
+    assert fuel(80, 225, 101, 1) == 0
+    assert fuel(79, 80001, 749, 0) == 0
+}
+
+test "fuel cases 26 to 50" {
+    assert fuel(201, 73283, 249, 0) == 6376
+    assert fuel(114, 501, 12, 1) == 6
+    assert fuel(129, 99361, 75, 1) == 3625
+    assert fuel(116, 499, 651, 1) == 15
+    assert fuel(101, 51191, 201, 0) == 431
+    assert fuel(80, 22, 1326, 1) == 0
+    assert fuel(114, 101, 7, 1) == 2
+    assert fuel(71, 5, 1296, 1) == 0
+    assert fuel(94, 19632, 120, 1) == 0
+    assert fuel(245, 200, 1075, 0) == 125
+    assert fuel(116, 33, 19, 1) == 1
+    assert fuel(155, 81, 998, 0) == 109
+    assert fuel(65, 21, 79, 1) == 0
+    assert fuel(222, 23, 114, 1) == 2
+    assert fuel(80, 2, 81, 1) == 0
+    assert fuel(156, 35979, 201, 1) == 1911
+    assert fuel(154, 24579, 18, 1) == 1141
+    assert fuel(154, 74999, 1183, 1) == 4426
+    assert fuel(257, 81004, 1363, 1) == 9009
+    assert fuel(302, 5, 3, 0) == 1
+    assert fuel(79, 38924, 38, 1) == 0
+    assert fuel(81, 79, 1243, 1) == 0
+    assert fuel(81, 50, 81, 0) == 0
+    assert fuel(156, 15, 11, 1) == 1
+    assert fuel(169, 79051, 32, 1) == 5203
+}
+
+test "fuel cases 51 to 64" {
+    assert fuel(270, 18, 1263, 1) == 43
+    assert fuel(242, 47397, 101, 1) == 4686
+    assert fuel(95, 36476, 82, 1) == 0
+    assert fuel(196, 75, 1470, 1) == 44
+    assert fuel(225, 80, 100, 1) == 4
+    assert fuel(74, 44252, 874, 1) == 0
+    assert fuel(249, 201, 1520, 1) == 51
+    assert fuel(101, 99, 33, 1) == 1
+    assert fuel(226, 65480, 1001, 1) == 6209
+    assert fuel(175, 54067, 698, 1) == 3613
+    assert fuel(66, 60670, 26, 1) == 0
+    assert fuel(171, 80, 1290, 1) == 44
+    assert fuel(225, 80000, 38, 1) == 7510
+    assert fuel(96, 15001, 20, 1) == 9
+}
+
+test "volume_kg cases 1 to 25" {
+    assert volume_kg(6, 12, 15) == 1
+    assert volume_kg(75, 88, 96) == 127
+    assert volume_kg(95, 48, 12) == 11
+    assert volume_kg(23, 16, 22) == 2
+    assert volume_kg(84, 51, 83) == 72
+    assert volume_kg(55, 4, 85) == 4
+    assert volume_kg(38, 49, 74) == 28
+    assert volume_kg(101, 23, 92) == 43
+    assert volume_kg(110, 89, 100) == 196
+    assert volume_kg(75, 20, 17) == 6
+    assert volume_kg(48, 100, 79) == 76
+    assert volume_kg(14, 3, 81) == 1
+    assert volume_kg(108, 48, 15) == 16
+    assert volume_kg(81, 60, 17) == 17
+    assert volume_kg(73, 97, 8) == 12
+    assert volume_kg(33, 71, 26) == 13
+    assert volume_kg(23, 108, 58) == 29
+    assert volume_kg(116, 31, 73) == 53
+    assert volume_kg(6, 20, 50) == 2
+    assert volume_kg(116, 74, 68) == 117
+    assert volume_kg(47, 11, 22) == 3
+    assert volume_kg(96, 9, 15) == 3
+    assert volume_kg(37, 33, 75) == 19
+    assert volume_kg(15, 54, 79) == 13
+    assert volume_kg(17, 16, 47) == 3
+}
+
+test "volume_kg cases 26 to 50" {
+    assert volume_kg(25, 26, 45) == 6
+    assert volume_kg(14, 50, 14) == 2
+    assert volume_kg(5, 71, 32) == 3
+    assert volume_kg(61, 22, 40) == 11
+    assert volume_kg(53, 57, 98) == 60
+    assert volume_kg(23, 95, 81) == 36
+    assert volume_kg(115, 62, 75) == 107
+    assert volume_kg(18, 32, 48) == 6
+    assert volume_kg(20, 51, 21) == 5
+    assert volume_kg(75, 14, 5) == 2
+    assert volume_kg(24, 81, 76) == 30
+    assert volume_kg(80, 53, 3) == 3
+    assert volume_kg(7, 16, 99) == 3
+    assert volume_kg(5, 77, 49) == 4
+    assert volume_kg(59, 41, 98) == 48
+    assert volume_kg(25, 2, 78) == 1
+    assert volume_kg(23, 23, 18) == 2
+    assert volume_kg(7, 6, 17) == 1
+    assert volume_kg(16, 92, 40) == 12
+    assert volume_kg(10, 35, 50) == 4
+    assert volume_kg(29, 32, 77) == 15
+    assert volume_kg(91, 83, 8) == 13
+    assert volume_kg(33, 21, 19) == 3
+    assert volume_kg(38, 94, 94) == 68
+    assert volume_kg(8, 47, 21) == 2
+}
+
+test "volume_kg cases 51 to 64" {
+    assert volume_kg(63, 49, 5) == 4
+    assert volume_kg(79, 102, 96) == 155
+    assert volume_kg(81, 101, 92) == 151
+    assert volume_kg(96, 19, 60) == 22
+    assert volume_kg(89, 39, 76) == 53
+    assert volume_kg(21, 7, 44) == 2
+    assert volume_kg(76, 47, 30) == 22
+    assert volume_kg(94, 73, 31) == 43
+    assert volume_kg(19, 8, 31) == 1
+    assert volume_kg(38, 24, 18) == 4
+    assert volume_kg(42, 51, 72) == 31
+    assert volume_kg(19, 43, 32) == 6
+    assert volume_kg(69, 45, 38) == 24
+    assert volume_kg(8, 97, 63) == 10
+}
+
+test "billing_kg cases 1 to 25" {
+    assert billing_kg(40, 94, 14, 31) == 31
+    assert billing_kg(115, 24, 36, 462) == 462
+    assert billing_kg(49, 13, 35, 23) == 23
+    assert billing_kg(115, 8, 59, 51) == 51
+    assert billing_kg(80, 81, 49, 13) == 64
+    assert billing_kg(17, 25, 13, 99) == 99
+    assert billing_kg(53, 94, 94, 488) == 488
+    assert billing_kg(2, 12, 34, 132) == 132
+    assert billing_kg(2, 33, 13, 31) == 31
+    assert billing_kg(100, 75, 76, 226) == 226
+    assert billing_kg(49, 58, 13, 80) == 80
+    assert billing_kg(30, 20, 49, 21) == 21
+    assert billing_kg(33, 101, 1, 76) == 76
+    assert billing_kg(19, 11, 91, 6) == 6
+    assert billing_kg(42, 95, 51, 101) == 101
+    assert billing_kg(6, 18, 96, 65) == 65
+    assert billing_kg(87, 74, 22, 320) == 320
+    assert billing_kg(81, 51, 20, 2) == 17
+    assert billing_kg(51, 14, 20, 449) == 449
+    assert billing_kg(32, 31, 6, 47) == 47
+    assert billing_kg(83, 31, 30, 1) == 16
+    assert billing_kg(96, 18, 1, 321) == 321
+    assert billing_kg(9, 87, 16, 200) == 200
+    assert billing_kg(93, 66, 48, 450) == 450
+    assert billing_kg(113, 49, 47, 173) == 173
+}
+
+test "billing_kg cases 26 to 50" {
+    assert billing_kg(20, 85, 19, 421) == 421
+    assert billing_kg(18, 76, 100, 8) == 28
+    assert billing_kg(101, 23, 90, 116) == 116
+    assert billing_kg(47, 94, 15, 8) == 14
+    assert billing_kg(61, 68, 51, 100) == 100
+    assert billing_kg(8, 14, 60, 291) == 291
+    assert billing_kg(116, 38, 13, 2) == 12
+    assert billing_kg(38, 27, 2, 18) == 18
+    assert billing_kg(5, 94, 80, 3) == 8
+    assert billing_kg(20, 100, 95, 9) == 38
+    assert billing_kg(33, 21, 75, 99) == 99
+    assert billing_kg(28, 76, 63, 451) == 451
+    assert billing_kg(24, 18, 31, 119) == 119
+    assert billing_kg(98, 8, 6, 6) == 6
+    assert billing_kg(116, 7, 49, 81) == 81
+    assert billing_kg(6, 67, 18, 310) == 310
+    assert billing_kg(12, 110, 96, 80) == 80
+    assert billing_kg(47, 26, 66, 16) == 17
+    assert billing_kg(106, 51, 55, 167) == 167
+    assert billing_kg(1, 80, 75, 72) == 72
+    assert billing_kg(115, 32, 64, 226) == 226
+    assert billing_kg(81, 5, 61, 32) == 32
+    assert billing_kg(96, 17, 95, 451) == 451
+    assert billing_kg(26, 8, 15, 225) == 225
+    assert billing_kg(20, 22, 69, 206) == 206
+}
+
+test "billing_kg cases 51 to 64" {
+    assert billing_kg(98, 74, 17, 306) == 306
+    assert billing_kg(3, 26, 5, 154) == 154
+    assert billing_kg(107, 36, 68, 38) == 53
+    assert billing_kg(17, 2, 38, 99) == 99
+    assert billing_kg(65, 58, 96, 33) == 73
+    assert billing_kg(27, 80, 24, 20) == 20
+    assert billing_kg(104, 92, 38, 18) == 73
+    assert billing_kg(49, 74, 38, 154) == 154
+    assert billing_kg(49, 66, 74, 2) == 48
+    assert billing_kg(7, 19, 34, 19) == 19
+    assert billing_kg(106, 43, 37, 155) == 155
+    assert billing_kg(32, 85, 21, 155) == 155
+    assert billing_kg(1, 1, 11, 48) == 48
+    assert billing_kg(94, 50, 21, 250) == 250
+}
+
+test "pallets cases 1 to 25" {
+    assert pallets(16, 61) == 4
+    assert pallets(38, 19) == 2
+    assert pallets(33, 12) == 1
+    assert pallets(346, 21) == 3
+    assert pallets(24, 3) == 1
+    assert pallets(22, 51) == 3
+    assert pallets(20, 11) == 1
+    assert pallets(396, 16) == 4
+    assert pallets(155, 49) == 3
+    assert pallets(290, 22) == 3
+    assert pallets(451, 61) == 4
+    assert pallets(76, 85) == 5
+    assert pallets(229, 38) == 3
+    assert pallets(159, 38) == 3
+    assert pallets(64, 75) == 5
+    assert pallets(277, 14) == 3
+    assert pallets(280, 24) == 3
+    assert pallets(499, 50) == 5
+    assert pallets(319, 24) == 3
+    assert pallets(122, 81) == 5
+    assert pallets(8, 80) == 5
+    assert pallets(201, 58) == 4
+    assert pallets(79, 99) == 6
+    assert pallets(20, 17) == 1
+    assert pallets(496, 47) == 5
+}
+
+test "pallets cases 26 to 50" {
+    assert pallets(200, 48) == 3
+    assert pallets(51, 58) == 4
+    assert pallets(226, 37) == 3
+    assert pallets(14, 20) == 2
+    assert pallets(2, 20) == 2
+    assert pallets(201, 24) == 2
+    assert pallets(294, 15) == 3
+    assert pallets(23, 25) == 2
+    assert pallets(199, 99) == 6
+    assert pallets(21, 89) == 5
+    assert pallets(74, 26) == 2
+    assert pallets(281, 94) == 6
+    assert pallets(482, 95) == 6
+    assert pallets(60, 18) == 1
+    assert pallets(7, 8) == 1
+    assert pallets(449, 23) == 4
+    assert pallets(493, 98) == 6
+    assert pallets(156, 84) == 5
+    assert pallets(13, 8) == 1
+    assert pallets(76, 24) == 2
+    assert pallets(5, 17) == 1
+    assert pallets(250, 70) == 4
+    assert pallets(100, 3) == 1
+    assert pallets(251, 88) == 5
+    assert pallets(51, 2) == 1
+}
+
+test "pallets cases 51 to 64" {
+    assert pallets(80, 7) == 1
+    assert pallets(22, 78) == 5
+    assert pallets(82, 69) == 4
+    assert pallets(105, 4) == 1
+    assert pallets(427, 8) == 4
+    assert pallets(74, 48) == 3
+    assert pallets(219, 26) == 2
+    assert pallets(375, 95) == 6
+    assert pallets(8, 74) == 5
+    assert pallets(171, 11) == 2
+    assert pallets(351, 5) == 3
+    assert pallets(47, 34) == 2
+    assert pallets(451, 51) == 4
+    assert pallets(451, 12) == 4
+}
+
+test "zone_for cases 1 to 25" {
+    assert zone_for(17, 0) == 0
+    assert zone_for(1076, 0) == 2
+    assert zone_for(47, 1) == 2
+    assert zone_for(576, 1) == 2
+    assert zone_for(23, 1) == 2
+    assert zone_for(451, 0) == 2
+    assert zone_for(1206, 0) == 2
+    assert zone_for(1231, 1) == 2
+    assert zone_for(3, 0) == 0
+    assert zone_for(31, 1) == 2
+    assert zone_for(13, 1) == 2
+    assert zone_for(1188, 1) == 2
+    assert zone_for(449, 1) == 2
+    assert zone_for(500, 1) == 2
+    assert zone_for(50, 1) == 2
+    assert zone_for(249, 1) == 2
+    assert zone_for(158, 1) == 2
+    assert zone_for(749, 1) == 2
+    assert zone_for(26, 0) == 0
+    assert zone_for(116, 1) == 2
+    assert zone_for(25, 1) == 2
+    assert zone_for(1572, 1) == 2
+    assert zone_for(1255, 1) == 2
+    assert zone_for(592, 0) == 2
+    assert zone_for(1207, 0) == 2
+}
+
+test "zone_for cases 26 to 50" {
+    assert zone_for(601, 1) == 2
+    assert zone_for(48, 1) == 2
+    assert zone_for(20, 1) == 2
+    assert zone_for(282, 1) == 2
+    assert zone_for(257, 1) == 2
+    assert zone_for(38, 1) == 2
+    assert zone_for(295, 1) == 2
+    assert zone_for(1411, 1) == 2
+    assert zone_for(1591, 0) == 2
+    assert zone_for(723, 1) == 2
+    assert zone_for(1050, 1) == 2
+    assert zone_for(612, 1) == 2
+    assert zone_for(1084, 1) == 2
+    assert zone_for(129, 1) == 2
+    assert zone_for(601, 0) == 2
+    assert zone_for(116, 0) == 1
+    assert zone_for(1010, 1) == 2
+    assert zone_for(220, 1) == 2
+    assert zone_for(7, 1) == 2
+    assert zone_for(114, 0) == 1
+    assert zone_for(18, 1) == 2
+    assert zone_for(226, 0) == 1
+    assert zone_for(1176, 1) == 2
+    assert zone_for(331, 1) == 2
+    assert zone_for(154, 0) == 1
+}
+
+test "zone_for cases 51 to 64" {
+    assert zone_for(482, 1) == 2
+    assert zone_for(600, 1) == 2
+    assert zone_for(32, 1) == 2
+    assert zone_for(1545, 1) == 2
+    assert zone_for(369, 0) == 1
+    assert zone_for(11, 1) == 2
+    assert zone_for(1057, 1) == 2
+    assert zone_for(1052, 1) == 2
+    assert zone_for(374, 1) == 2
+    assert zone_for(204, 1) == 2
+    assert zone_for(94, 0) == 1
+    assert zone_for(363, 1) == 2
+    assert zone_for(101, 1) == 2
+    assert zone_for(1019, 1) == 2
+}
+
+test "road_minutes cases 1 to 25" {
+    assert road_minutes(1510, 1, 8) == 1553
+    assert road_minutes(3, 2, 11) == 136
+    assert road_minutes(115, 2, 12) == 263
+    assert road_minutes(1332, 1, 4) == 1354
+    assert road_minutes(21, 2, 1) == 34
+    assert road_minutes(118, 2, 5) == 183
+    assert road_minutes(1283, 2, 8) == 1604
+    assert road_minutes(4, 2, 8) == 101
+    assert road_minutes(24, 1, 1) == 33
+    assert road_minutes(819, 2, 10) == 1103
+    assert road_minutes(226, 2, 2) == 258
+    assert road_minutes(25, 2, 5) == 86
+    assert road_minutes(709, 1, 12) == 834
+    assert road_minutes(440, 2, 1) == 513
+    assert road_minutes(450, 0, 11) == 785
+    assert road_minutes(1251, 2, 5) == 1535
+    assert road_minutes(1537, 2, 1) == 1827
+    assert road_minutes(3, 1, 4) == 51
+    assert road_minutes(682, 1, 9) == 775
+    assert road_minutes(11, 1, 12) == 154
+    assert road_minutes(1142, 2, 4) == 1410
+    assert road_minutes(250, 1, 12) == 356
+    assert road_minutes(14, 2, 7) == 99
+    assert road_minutes(43, 1, 2) == 61
+    assert road_minutes(301, 1, 5) == 315
+}
+
+test "road_minutes cases 26 to 50" {
+    assert road_minutes(167, 1, 1) == 154
+    assert road_minutes(249, 2, 3) == 294
+    assert road_minutes(1051, 0, 4) == 1542
+    assert road_minutes(450, 1, 3) == 462
+    assert road_minutes(114, 1, 4) == 145
+    assert road_minutes(449, 0, 2) == 676
+    assert road_minutes(750, 1, 7) == 808
+    assert road_minutes(175, 1, 6) == 220
+    assert road_minutes(32, 2, 12) == 178
+    assert road_minutes(513, 1, 2) == 503
+    assert road_minutes(600, 2, 8) == 807
+    assert road_minutes(20, 2, 6) == 93
+    assert road_minutes(450, 2, 4) == 559
+    assert road_minutes(188, 0, 2) == 259
+    assert road_minutes(80, 0, 5) == 160
+    assert road_minutes(749, 1, 2) == 747
+    assert road_minutes(1333, 2, 12) == 1748
+    assert road_minutes(1418, 2, 2) == 1716
+    assert road_minutes(146, 2, 3) == 188
+    assert road_minutes(1206, 1, 8) == 1251
+    assert road_minutes(500, 2, 2) == 587
+    assert road_minutes(74, 0, 5) == 153
+    assert road_minutes(141, 1, 1) == 132
+    assert road_minutes(311, 0, 0) == 434
+    assert road_minutes(15, 2, 2) == 40
+}
+
+test "road_minutes cases 51 to 64" {
+    assert road_minutes(51, 2, 8) == 149
+    assert road_minutes(1384, 2, 9) == 1765
+    assert road_minutes(1496, 2, 3) == 1809
+    assert road_minutes(225, 2, 2) == 257
+    assert road_minutes(449, 2, 11) == 642
+    assert road_minutes(329, 1, 3) == 360
+    assert road_minutes(249, 2, 12) == 402
+    assert road_minutes(500, 2, 5) == 623
+    assert road_minutes(95, 2, 6) == 171
+    assert road_minutes(509, 2, 1) == 584
+    assert road_minutes(19, 0, 4) == 72
+    assert road_minutes(155, 0, 10) == 314
+    assert road_minutes(986, 2, 9) == 1263
+    assert road_minutes(1524, 2, 12) == 1946
+}
+
+test "dock_minutes cases 1 to 25" {
+    assert dock_minutes(38, 67, 1) == 254
+    assert dock_minutes(95, 60, 0) == 113
+    assert dock_minutes(4, 44, 0) == 88
+    assert dock_minutes(3, 80, 1) == 302
+    assert dock_minutes(210, 85, 1) == 317
+    assert dock_minutes(133, 48, 1) == 188
+    assert dock_minutes(252, 11, 1) == 77
+    assert dock_minutes(7, 64, 1) == 245
+    assert dock_minutes(224, 53, 1) == 203
+    assert dock_minutes(88, 17, 1) == 77
+    assert dock_minutes(14, 78, 1) == 296
+    assert dock_minutes(12, 76, 1) == 290
+    assert dock_minutes(243, 49, 1) == 191
+    assert dock_minutes(197, 4, 1) == 47
+    assert dock_minutes(451, 49, 0) == 102
+    assert dock_minutes(275, 2, 1) == 50
+    assert dock_minutes(207, 14, 1) == 77
+    assert dock_minutes(22, 44, 1) == 176
+    assert dock_minutes(304, 85, 1) == 317
+    assert dock_minutes(121, 4, 0) == 39
+    assert dock_minutes(103, 75, 1) == 287
+    assert dock_minutes(31, 19, 1) == 92
+    assert dock_minutes(276, 24, 1) == 116
+    assert dock_minutes(3, 94, 1) == 353
+    assert dock_minutes(365, 14, 1) == 95
+}
+
+test "dock_minutes cases 26 to 50" {
+    assert dock_minutes(206, 59, 1) == 230
+    assert dock_minutes(77, 21, 1) == 98
+    assert dock_minutes(311, 86, 1) == 320
+    assert dock_minutes(40, 34, 1) == 137
+    assert dock_minutes(452, 79, 1) == 299
+    assert dock_minutes(247, 83, 1) == 311
+    assert dock_minutes(377, 29, 1) == 140
+    assert dock_minutes(49, 2, 1) == 32
+    assert dock_minutes(47, 51, 1) == 197
+    assert dock_minutes(315, 72, 1) == 269
+    assert dock_minutes(59, 13, 1) == 65
+    assert dock_minutes(153, 72, 1) == 269
+    assert dock_minutes(33, 96, 1) == 359
+    assert dock_minutes(360, 94, 1) == 353
+    assert dock_minutes(253, 2, 1) == 50
+    assert dock_minutes(116, 18, 1) == 80
+    assert dock_minutes(317, 84, 0) == 146
+    assert dock_minutes(115, 3, 1) == 35
+    assert dock_minutes(36, 13, 0) == 39
+    assert dock_minutes(376, 13, 1) == 92
+    assert dock_minutes(79, 55, 1) == 218
+    assert dock_minutes(20, 91, 1) == 344
+    assert dock_minutes(143, 7, 0) == 42
+    assert dock_minutes(294, 20, 1) == 104
+    assert dock_minutes(451, 14, 1) == 95
+}
+
+test "dock_minutes cases 51 to 64" {
+    assert dock_minutes(23, 72, 1) == 269
+    assert dock_minutes(126, 93, 1) == 350
+    assert dock_minutes(50, 51, 1) == 197
+    assert dock_minutes(114, 50, 1) == 194
+    assert dock_minutes(74, 6, 1) == 44
+    assert dock_minutes(498, 53, 1) == 221
+    assert dock_minutes(34, 6, 0) == 32
+    assert dock_minutes(7, 38, 1) == 158
+    assert dock_minutes(48, 49, 1) == 191
+    assert dock_minutes(450, 38, 1) == 167
+    assert dock_minutes(50, 14, 1) == 68
+    assert dock_minutes(53, 70, 0) == 123
+    assert dock_minutes(27, 32, 1) == 131
+    assert dock_minutes(6, 21, 0) == 56
+}
+
+test "eta_minutes cases 1 to 25" {
+    assert eta_minutes(154, 1, 7, 287, 94, 1) == 597
+    assert eta_minutes(419, 1, 3, 369, 5, 1) == 583
+    assert eta_minutes(224, 1, 10, 313, 26, 1) == 474
+    assert eta_minutes(1567, 1, 3, 49, 13, 1) == 1993
+    assert eta_minutes(51, 1, 8, 4, 100, 1) == 520
+    assert eta_minutes(501, 0, 8, 51, 18, 1) == 740
+    assert eta_minutes(614, 1, 11, 108, 79, 1) == 1157
+    assert eta_minutes(12, 1, 3, 12, 50, 1) == 243
+    assert eta_minutes(156, 1, 8, 251, 9, 1) == 329
+    assert eta_minutes(500, 1, 3, 101, 15, 1) == 670
+    assert eta_minutes(7, 1, 4, 71, 36, 1) == 199
+    assert eta_minutes(805, 1, 9, 33, 18, 1) == 1156
+    assert eta_minutes(250, 0, 1, 500, 13, 1) == 325
+    assert eta_minutes(699, 1, 10, 97, 76, 1) == 1224
+    assert eta_minutes(1063, 0, 6, 449, 14, 1) == 1447
+    assert eta_minutes(23, 1, 5, 224, 96, 1) == 443
+    assert eta_minutes(38, 1, 11, 260, 22, 1) == 282
+    assert eta_minutes(49, 1, 8, 115, 14, 1) == 215
+    assert eta_minutes(1, 1, 5, 357, 15, 1) == 151
+    assert eta_minutes(74, 0, 3, 297, 87, 1) == 452
+    assert eta_minutes(186, 0, 6, 32, 47, 1) == 415
+    assert eta_minutes(525, 1, 2, 405, 10, 1) == 741
+    assert eta_minutes(1188, 1, 2, 95, 58, 1) == 1660
+    assert eta_minutes(804, 1, 11, 63, 3, 1) == 1134
+    assert eta_minutes(94, 1, 2, 76, 92, 1) == 469
+}
+
+test "eta_minutes cases 26 to 50" {
+    assert eta_minutes(233, 1, 1, 336, 8, 0) == 306
+    assert eta_minutes(118, 0, 3, 153, 17, 1) == 222
+    assert eta_minutes(1577, 1, 5, 249, 5, 0) == 2011
+    assert eta_minutes(75, 1, 0, 101, 66, 1) == 329
+    assert eta_minutes(898, 0, 4, 25, 75, 1) == 1399
+    assert eta_minutes(1349, 1, 1, 428, 33, 1) == 1785
+    assert eta_minutes(1529, 0, 4, 73, 50, 1) == 2049
+    assert eta_minutes(251, 1, 4, 33, 78, 1) == 604
+    assert eta_minutes(47, 0, 9, 481, 16, 1) == 277
+    assert eta_minutes(1365, 1, 11, 32, 51, 1) == 1967
+    assert eta_minutes(81, 1, 2, 418, 21, 1) == 224
+    assert eta_minutes(579, 1, 6, 19, 93, 1) == 1111
+    assert eta_minutes(208, 1, 6, 224, 49, 1) == 479
+    assert eta_minutes(33, 1, 11, 118, 46, 1) == 349
+    assert eta_minutes(525, 1, 8, 198, 51, 1) == 927
+    assert eta_minutes(834, 0, 7, 74, 76, 1) == 1372
+    assert eta_minutes(991, 1, 3, 80, 96, 1) == 1556
+    assert eta_minutes(102, 1, 2, 265, 4, 0) == 178
+    assert eta_minutes(25, 0, 1, 201, 15, 1) == 124
+    assert eta_minutes(2, 1, 11, 249, 1, 1) == 182
+    assert eta_minutes(94, 1, 12, 15, 10, 1) == 298
+    assert eta_minutes(365, 1, 4, 224, 76, 1) == 761
+    assert eta_minutes(1191, 0, 11, 292, 25, 1) == 1664
+    assert eta_minutes(860, 1, 6, 219, 11, 1) == 1165
+    assert eta_minutes(1140, 1, 4, 473, 7, 1) == 1482
+}
+
+test "eta_minutes cases 51 to 64" {
+    assert eta_minutes(526, 1, 3, 30, 20, 0) == 726
+    assert eta_minutes(149, 0, 8, 1, 32, 1) == 353
+    assert eta_minutes(76, 1, 9, 498, 48, 0) == 297
+    assert eta_minutes(6, 1, 1, 48, 76, 1) == 309
+    assert eta_minutes(13, 1, 5, 65, 43, 1) == 247
+    assert eta_minutes(751, 1, 11, 184, 7, 1) == 1055
+    assert eta_minutes(449, 1, 3, 500, 40, 1) == 728
+    assert eta_minutes(85, 0, 6, 53, 6, 0) == 176
+    assert eta_minutes(406, 0, 5, 251, 80, 1) == 751
+    assert eta_minutes(1082, 1, 2, 178, 16, 1) == 1407
+    assert eta_minutes(610, 1, 6, 201, 2, 1) == 835
+    assert eta_minutes(96, 0, 6, 4, 13, 1) == 219
+    assert eta_minutes(833, 0, 5, 226, 72, 0) == 1182
+    assert eta_minutes(501, 1, 9, 33, 47, 1) == 857
+}
+
+test "arrival_day cases 1 to 25" {
+    assert arrival_day(21, 143, 1, 8, 480, 26, 1) == 1
+    assert arrival_day(1, 80, 1, 8, 77, 43, 1) == 0
+    assert arrival_day(19, 1023, 1, 8, 272, 95, 0) == 1
+    assert arrival_day(2, 360, 1, 5, 18, 5, 1) == 0
+    assert arrival_day(22, 5, 0, 2, 303, 7, 1) == 0
+    assert arrival_day(5, 864, 1, 6, 414, 26, 0) == 1
+    assert arrival_day(17, 185, 1, 6, 302, 73, 0) == 0
+    assert arrival_day(6, 155, 1, 11, 99, 7, 1) == 0
+    assert arrival_day(16, 1195, 1, 0, 128, 25, 0) == 1
+    assert arrival_day(4, 23, 0, 4, 6, 21, 1) == 0
+    assert arrival_day(20, 786, 1, 9, 500, 18, 1) == 1
+    assert arrival_day(18, 1077, 1, 4, 207, 20, 0) == 1
+    assert arrival_day(8, 35, 1, 7, 406, 18, 0) == 0
+    assert arrival_day(2, 973, 0, 6, 451, 71, 1) == 1
+    assert arrival_day(15, 992, 1, 6, 225, 24, 1) == 1
+    assert arrival_day(15, 33, 0, 7, 363, 2, 0) == 0
+    assert arrival_day(4, 404, 0, 7, 425, 81, 1) == 0
+    assert arrival_day(13, 51, 0, 12, 20, 14, 1) == 0
+    assert arrival_day(1, 156, 1, 6, 414, 93, 0) == 0
+    assert arrival_day(16, 33, 1, 7, 114, 7, 1) == 0
+    assert arrival_day(12, 508, 1, 11, 450, 16, 1) == 1
+    assert arrival_day(17, 1271, 1, 5, 356, 2, 1) == 1
+    assert arrival_day(6, 614, 1, 4, 6, 49, 1) == 0
+    assert arrival_day(20, 156, 0, 0, 363, 46, 0) == 0
+    assert arrival_day(4, 14, 1, 8, 131, 2, 1) == 0
+}
+
+test "arrival_day cases 26 to 50" {
+    assert arrival_day(5, 713, 1, 0, 429, 80, 0) == 0
+    assert arrival_day(3, 1133, 1, 4, 400, 91, 1) == 1
+    assert arrival_day(21, 599, 1, 2, 16, 75, 0) == 1
+    assert arrival_day(11, 1353, 1, 11, 18, 33, 1) == 1
+    assert arrival_day(2, 450, 1, 7, 7, 32, 1) == 0
+    assert arrival_day(19, 7, 1, 5, 64, 89, 1) == 1
+    assert arrival_day(2, 74, 1, 5, 4, 14, 0) == 0
+    assert arrival_day(4, 250, 1, 1, 201, 22, 0) == 0
+    assert arrival_day(5, 22, 1, 1, 18, 49, 1) == 0
+    assert arrival_day(3, 249, 0, 0, 415, 42, 1) == 0
+    assert arrival_day(23, 5, 1, 3, 350, 51, 1) == 1
+    assert arrival_day(21, 450, 1, 1, 241, 47, 1) == 1
+    assert arrival_day(21, 152, 1, 4, 445, 31, 0) == 1
+    assert arrival_day(9, 14, 1, 12, 116, 20, 0) == 0
+    assert arrival_day(23, 100, 1, 7, 437, 33, 1) == 1
+    assert arrival_day(20, 1064, 0, 4, 6, 74, 1) == 1
+    assert arrival_day(19, 20, 1, 7, 51, 11, 1) == 0
+    assert arrival_day(7, 1056, 1, 5, 251, 80, 1) == 1
+    assert arrival_day(3, 449, 1, 0, 12, 7, 1) == 0
+    assert arrival_day(21, 53, 1, 7, 245, 54, 1) == 1
+    assert arrival_day(12, 50, 0, 6, 500, 33, 1) == 0
+    assert arrival_day(17, 377, 1, 4, 48, 2, 0) == 1
+    assert arrival_day(2, 601, 1, 0, 314, 76, 1) == 0
+    assert arrival_day(6, 531, 1, 6, 22, 12, 1) == 0
+    assert arrival_day(17, 81, 1, 5, 49, 6, 1) == 0
+}
+
+test "arrival_day cases 51 to 64" {
+    assert arrival_day(1, 908, 0, 8, 256, 54, 1) == 0
+    assert arrival_day(23, 79, 1, 3, 312, 98, 1) == 1
+    assert arrival_day(20, 19, 0, 2, 329, 29, 1) == 0
+    assert arrival_day(9, 22, 1, 3, 119, 22, 0) == 0
+    assert arrival_day(3, 31, 1, 12, 156, 34, 1) == 0
+    assert arrival_day(12, 750, 1, 0, 70, 100, 0) == 1
+    assert arrival_day(23, 499, 1, 6, 23, 57, 1) == 1
+    assert arrival_day(17, 499, 0, 6, 50, 27, 1) == 1
+    assert arrival_day(14, 19, 1, 12, 102, 68, 1) == 0
+    assert arrival_day(3, 96, 1, 11, 326, 89, 1) == 0
+    assert arrival_day(2, 1277, 0, 12, 48, 99, 0) == 1
+    assert arrival_day(1, 74, 1, 1, 8, 33, 1) == 0
+    assert arrival_day(18, 778, 1, 11, 6, 20, 1) == 1
+    assert arrival_day(7, 819, 1, 1, 451, 4, 1) == 1
+}
+
+test "arrival_hour cases 1 to 25" {
+    assert arrival_hour(22, 79, 1, 4, 377, 23, 0) == 1
+    assert arrival_hour(1, 200, 1, 4, 449, 21, 1) == 7
+    assert arrival_hour(8, 16, 1, 6, 420, 87, 1) == 14
+    assert arrival_hour(22, 224, 1, 3, 191, 18, 1) == 3
+    assert arrival_hour(15, 1483, 0, 1, 100, 74, 0) == 22
+    assert arrival_hour(18, 1009, 1, 11, 334, 5, 1) == 16
+    assert arrival_hour(1, 716, 1, 3, 154, 95, 1) == 21
+    assert arrival_hour(6, 20, 1, 11, 361, 31, 1) == 10
+    assert arrival_hour(23, 24, 1, 8, 76, 2, 1) == 1
+    assert arrival_hour(3, 902, 1, 1, 57, 99, 1) == 3
+    assert arrival_hour(23, 1567, 1, 12, 41, 14, 0) == 9
+    assert arrival_hour(20, 7, 1, 1, 267, 75, 1) == 1
+    assert arrival_hour(4, 200, 1, 8, 22, 54, 0) == 10
+    assert arrival_hour(22, 528, 1, 6, 152, 6, 1) == 10
+    assert arrival_hour(9, 922, 1, 9, 225, 99, 0) == 7
+    assert arrival_hour(22, 1221, 1, 7, 33, 79, 1) == 4
+    assert arrival_hour(4, 75, 1, 2, 13, 80, 1) == 10
+    assert arrival_hour(19, 1292, 1, 3, 1, 51, 1) == 0
+    assert arrival_hour(3, 1537, 1, 2, 186, 49, 1) == 12
+    assert arrival_hour(5, 250, 1, 12, 32, 13, 1) == 12
+    assert arrival_hour(12, 51, 1, 9, 23, 63, 1) == 18
+    assert arrival_hour(14, 21, 1, 7, 47, 50, 1) == 19
+    assert arrival_hour(3, 1368, 1, 7, 105, 44, 1) == 10
+    assert arrival_hour(6, 199, 0, 2, 4, 21, 1) == 10
+    assert arrival_hour(5, 751, 1, 6, 18, 7, 1) == 21
+}
+
+test "arrival_hour cases 26 to 50" {
+    assert arrival_hour(21, 1515, 1, 8, 116, 71, 1) == 8
+    assert arrival_hour(13, 145, 0, 11, 257, 80, 0) == 19
+    assert arrival_hour(13, 24, 1, 8, 76, 23, 1) == 16
+    assert arrival_hour(23, 96, 1, 7, 249, 23, 0) == 3
+    assert arrival_hour(1, 76, 1, 6, 498, 100, 1) == 9
+    assert arrival_hour(5, 75, 1, 7, 100, 74, 0) == 9
+    assert arrival_hour(3, 501, 1, 11, 250, 49, 1) == 17
+    assert arrival_hour(18, 81, 1, 6, 392, 49, 0) == 22
+    assert arrival_hour(20, 1190, 1, 4, 8, 96, 1) == 2
+    assert arrival_hour(12, 47, 1, 12, 47, 82, 0) == 17
+    assert arrival_hour(14, 566, 1, 5, 264, 33, 0) == 3
+    assert arrival_hour(19, 856, 1, 11, 13, 12, 0) == 14
+    assert arrival_hour(15, 6, 1, 7, 8, 14, 1) == 17
+    assert arrival_hour(17, 732, 1, 1, 26, 96, 1) == 13
+    assert arrival_hour(21, 75, 1, 3, 92, 19, 1) == 0
+    assert arrival_hour(15, 644, 1, 2, 156, 37, 1) == 6
+    assert arrival_hour(18, 270, 1, 8, 81, 28, 0) == 2
+    assert arrival_hour(5, 600, 1, 7, 74, 33, 1) == 20
+    assert arrival_hour(23, 24, 1, 1, 474, 96, 0) == 2
+    assert arrival_hour(1, 600, 1, 4, 345, 5, 1) == 14
+    assert arrival_hour(1, 17, 1, 9, 267, 2, 1) == 3
+    assert arrival_hour(16, 601, 0, 2, 250, 57, 1) == 8
+    assert arrival_hour(13, 449, 0, 6, 11, 68, 1) == 1
+    assert arrival_hour(14, 146, 0, 12, 95, 25, 1) == 20
+    assert arrival_hour(23, 706, 1, 11, 31, 80, 0) == 17
+}
+
+test "arrival_hour cases 51 to 64" {
+    assert arrival_hour(4, 15, 0, 2, 473, 9, 0) == 5
+    assert arrival_hour(19, 1465, 0, 4, 275, 82, 1) == 5
+    assert arrival_hour(7, 637, 1, 3, 7, 79, 0) == 22
+    assert arrival_hour(21, 1092, 1, 1, 493, 86, 0) == 21
+    assert arrival_hour(14, 601, 1, 4, 12, 72, 1) == 7
+    assert arrival_hour(23, 115, 1, 5, 268, 13, 1) == 3
+    assert arrival_hour(13, 54, 1, 3, 4, 76, 1) == 19
+    assert arrival_hour(15, 251, 1, 6, 201, 74, 1) == 1
+    assert arrival_hour(6, 99, 1, 1, 460, 25, 1) == 10
+    assert arrival_hour(17, 251, 1, 4, 21, 20, 1) == 23
+    assert arrival_hour(15, 33, 1, 2, 297, 59, 1) == 19
+    assert arrival_hour(1, 1179, 1, 12, 402, 20, 1) == 4
+    assert arrival_hour(6, 4, 1, 11, 388, 12, 1) == 9
+    assert arrival_hour(22, 75, 0, 2, 51, 51, 1) == 3
+}
+
+test "base_quote cases 1 to 25" {
+    assert base_quote(1125, 455, 1, 1) == 10948
+    assert base_quote(501, 450, 1, 0) == 7467
+    assert base_quote(749, 213, 1, 0) == 5850
+    assert base_quote(224, 143, 1, 1) == 4041
+    assert base_quote(16, 310, 1, 0) == 4503
+    assert base_quote(776, 81, 1, 1) == 5171
+    assert base_quote(95, 155, 0, 1) == 3046
+    assert base_quote(155, 140, 0, 1) == 3127
+    assert base_quote(764, 1, 1, 0) == 3472
+    assert base_quote(749, 115, 1, 0) == 4772
+    assert base_quote(281, 16, 1, 0) == 2017
+    assert base_quote(48, 2, 1, 1) == 1347
+    assert base_quote(1416, 499, 1, 1) == 12333
+    assert base_quote(399, 13, 1, 1) == 2623
+    assert base_quote(38, 15, 1, 1) == 1356
+    assert base_quote(260, 19, 1, 1) == 2357
+    assert base_quote(154, 499, 0, 1) == 7787
+    assert base_quote(96, 2, 1, 1) == 1564
+    assert base_quote(991, 309, 1, 0) == 7458
+    assert base_quote(114, 250, 1, 1) == 4923
+    assert base_quote(1210, 236, 0, 1) == 8205
+    assert base_quote(33, 449, 1, 0) == 6071
+    assert base_quote(50, 96, 1, 1) == 2648
+    assert base_quote(1112, 225, 0, 1) == 7790
+    assert base_quote(449, 499, 1, 0) == 7891
+}
+
+test "base_quote cases 26 to 50" {
+    assert base_quote(1405, 33, 1, 0) == 5280
+    assert base_quote(432, 109, 1, 1) == 4169
+    assert base_quote(1277, 95, 1, 1) == 6709
+    assert base_quote(2, 114, 1, 1) == 2744
+    assert base_quote(1, 438, 1, 0) == 5911
+    assert base_quote(390, 78, 1, 1) == 3658
+    assert base_quote(33, 101, 1, 1) == 2621
+    assert base_quote(1305, 15, 1, 1) == 5519
+    assert base_quote(99, 48, 0, 1) == 1691
+    assert base_quote(1298, 131, 1, 1) == 7231
+    assert base_quote(15, 101, 1, 1) == 2575
+    assert base_quote(25, 12, 1, 0) == 1035
+    assert base_quote(1289, 346, 1, 1) == 9995
+    assert base_quote(40, 451, 1, 1) == 7210
+    assert base_quote(79, 12, 1, 1) == 1472
+    assert base_quote(76, 466, 1, 0) == 6453
+    assert base_quote(79, 5, 1, 1) == 1472
+    assert base_quote(527, 49, 1, 1) == 3656
+    assert base_quote(80, 186, 1, 0) == 3373
+    assert base_quote(94, 313, 0, 1) == 5097
+    assert base_quote(1080, 14, 1, 1) == 4903
+    assert base_quote(76, 24, 0, 1) == 1031
+    assert base_quote(115, 4, 1, 1) == 1610
+    assert base_quote(416, 298, 1, 1) == 6595
+    assert base_quote(1228, 21, 1, 0) == 4697
+}
+
+test "base_quote cases 51 to 64" {
+    assert base_quote(116, 223, 1, 1) == 4619
+    assert base_quote(1018, 24, 0, 0) == 4117
+    assert base_quote(422, 432, 1, 1) == 8335
+    assert base_quote(824, 171, 1, 1) == 6448
+    assert base_quote(1443, 18, 1, 1) == 5955
+    assert base_quote(1384, 204, 1, 1) == 8396
+    assert base_quote(374, 21, 0, 0) == 1814
+    assert base_quote(595, 94, 1, 0) == 3758
+    assert base_quote(164, 14, 0, 1) == 1326
+    assert base_quote(501, 466, 1, 1) == 8993
+    assert base_quote(313, 224, 1, 1) == 5336
+    assert base_quote(33, 6, 1, 1) == 1269
+    assert base_quote(58, 32, 1, 1) == 1757
+    assert base_quote(449, 249, 1, 0) == 5141
+}
+
+test "size_quote cases 1 to 25" {
+    assert size_quote(95, 314, 1, 1, 38, 73, 18) == 5662
+    assert size_quote(76, 228, 1, 1, 14, 2, 7) == 4500
+    assert size_quote(20, 154, 1, 1, 7, 2, 18) == 3263
+    assert size_quote(1162, 269, 1, 1, 85, 79, 25) == 8642
+    assert size_quote(48, 6, 0, 1, 76, 21, 12) == 722
+    assert size_quote(451, 11, 1, 1, 63, 20, 66) == 2835
+    assert size_quote(74, 79, 1, 1, 5, 3, 22) == 2520
+    assert size_quote(751, 67, 1, 1, 63, 48, 1) == 4908
+    assert size_quote(615, 226, 1, 0, 50, 102, 62) == 5671
+    assert size_quote(1160, 19, 1, 0, 46, 23, 90) == 4520
+    assert size_quote(750, 225, 0, 0, 12, 14, 6) == 5837
+    assert size_quote(95, 13, 1, 1, 91, 19, 17) == 1537
+    assert size_quote(916, 250, 1, 1, 74, 42, 85) == 7744
+    assert size_quote(657, 404, 1, 1, 79, 81, 51) == 9038
+    assert size_quote(1001, 1, 1, 0, 52, 106, 23) == 4248
+    assert size_quote(1502, 22, 1, 1, 95, 17, 31) == 6194
+    assert size_quote(861, 421, 1, 1, 75, 50, 38) == 9801
+    assert size_quote(156, 307, 1, 1, 11, 46, 42) == 5893
+    assert size_quote(601, 224, 1, 0, 112, 58, 19) == 5841
+    assert size_quote(488, 13, 0, 0, 20, 35, 55) == 2307
+    assert size_quote(1167, 153, 1, 1, 8, 99, 6) == 7164
+    assert size_quote(843, 451, 1, 0, 29, 65, 73) == 8675
+    assert size_quote(601, 200, 1, 1, 114, 8, 15) == 6442
+    assert size_quote(198, 22, 1, 1, 93, 12, 96) == 2213
+    assert size_quote(26, 269, 1, 1, 21, 95, 76) == 4802
+}
+
+test "size_quote cases 26 to 50" {
+    assert size_quote(1596, 448, 1, 1, 18, 85, 3) == 12160
+    assert size_quote(156, 117, 1, 0, 94, 50, 87) == 2926
+    assert size_quote(224, 16, 0, 1, 75, 26, 12) == 1640
+    assert size_quote(586, 79, 0, 1, 11, 7, 78) == 4069
+    assert size_quote(385, 3, 0, 0, 33, 25, 16) == 1693
+    assert size_quote(773, 19, 1, 1, 50, 84, 16) == 4156
+    assert size_quote(1286, 15, 0, 1, 93, 105, 19) == 5781
+    assert size_quote(5, 499, 1, 0, 114, 2, 94) == 6797
+    assert size_quote(300, 101, 1, 1, 15, 38, 76) == 3713
+    assert size_quote(449, 226, 1, 1, 32, 100, 1) == 5742
+    assert size_quote(793, 155, 1, 1, 23, 20, 83) == 6158
+    assert size_quote(94, 99, 0, 0, 104, 30, 97) == 2180
+    assert size_quote(31, 42, 0, 0, 102, 27, 16) == 1144
+    assert size_quote(57, 431, 0, 1, 50, 13, 23) == 6331
+    assert size_quote(1406, 12, 1, 1, 37, 100, 76) == 6569
+    assert size_quote(127, 349, 1, 1, 7, 1, 28) == 6300
+    assert size_quote(249, 31, 1, 1, 50, 8, 53) == 2556
+    assert size_quote(205, 199, 1, 0, 76, 48, 41) == 3984
+    assert size_quote(753, 250, 1, 1, 99, 74, 50) == 7283
+    assert size_quote(515, 485, 1, 1, 16, 12, 2) == 9267
+    assert size_quote(154, 363, 1, 0, 74, 56, 68) == 5593
+    assert size_quote(47, 61, 1, 1, 51, 51, 6) == 2194
+    assert size_quote(1452, 101, 1, 1, 39, 38, 4) == 7249
+    assert size_quote(33, 251, 1, 1, 87, 80, 95) == 4568
+    assert size_quote(1021, 20, 1, 1, 24, 41, 31) == 4853
+}
+
+test "size_quote cases 51 to 64" {
+    assert size_quote(156, 157, 1, 1, 2, 12, 94) == 3946
+    assert size_quote(21, 95, 1, 1, 16, 7, 7) == 2497
+    assert size_quote(225, 100, 1, 1, 26, 76, 17) == 3483
+    assert size_quote(116, 23, 1, 1, 17, 15, 59) == 1864
+    assert size_quote(1278, 449, 1, 1, 14, 3, 81) == 11304
+    assert size_quote(24, 138, 0, 1, 22, 70, 81) == 2344
+    assert size_quote(1553, 99, 1, 1, 16, 96, 94) == 7494
+    assert size_quote(4, 322, 0, 1, 7, 19, 48) == 4732
+    assert size_quote(8, 26, 1, 1, 25, 86, 95) == 1743
+    assert size_quote(115, 453, 0, 1, 85, 95, 67) == 7006
+    assert size_quote(116, 75, 1, 0, 31, 70, 74) == 2308
+    assert size_quote(1213, 96, 1, 0, 19, 92, 100) == 5621
+    assert size_quote(51, 47, 1, 1, 108, 96, 25) == 2292
+    assert size_quote(663, 200, 0, 0, 100, 74, 6) == 5355
+}
+
+test "fuel_quote cases 1 to 25" {
+    assert fuel_quote(1025, 449, 1, 0, 83, 1) == 9067
+    assert fuel_quote(20, 224, 1, 1, 252, 0) == 4642
+    assert fuel_quote(1511, 13, 0, 1, 237, 1) == 6220
+    assert fuel_quote(48, 125, 1, 1, 154, 0) == 3216
+    assert fuel_quote(1289, 98, 1, 1, 111, 0) == 7031
+    assert fuel_quote(1363, 450, 0, 1, 94, 1) == 11389
+    assert fuel_quote(451, 497, 1, 1, 79, 1) == 9260
+    assert fuel_quote(499, 259, 1, 1, 80, 1) == 6306
+    assert fuel_quote(1417, 224, 0, 1, 114, 1) == 8753
+    assert fuel_quote(662, 17, 1, 1, 98, 1) == 3836
+    assert fuel_quote(999, 76, 1, 1, 116, 1) == 5811
+    assert fuel_quote(307, 13, 1, 1, 75, 1) == 2379
+    assert fuel_quote(500, 33, 1, 1, 154, 1) == 3364
+    assert fuel_quote(499, 402, 1, 0, 109, 1) == 7003
+    assert fuel_quote(1465, 416, 1, 1, 71, 1) == 11365
+    assert fuel_quote(1016, 38, 1, 1, 232, 1) == 5448
+    assert fuel_quote(117, 476, 0, 1, 250, 0) == 8171
+    assert fuel_quote(615, 115, 1, 0, 114, 1) == 4507
+    assert fuel_quote(597, 158, 1, 1, 226, 1) == 5486
+    assert fuel_quote(1008, 4, 1, 1, 154, 1) == 4835
+    assert fuel_quote(115, 12, 0, 0, 100, 0) == 903
+    assert fuel_quote(514, 20, 1, 1, 71, 1) == 3054
+    assert fuel_quote(155, 79, 1, 0, 98, 0) == 2480
+    assert fuel_quote(205, 390, 1, 1, 116, 0) == 7362
+    assert fuel_quote(32, 333, 1, 0, 116, 1) == 4851
+}
+
+test "fuel_quote cases 26 to 50" {
+    assert fuel_quote(18, 126, 1, 1, 116, 1) == 2934
+    assert fuel_quote(249, 32, 1, 0, 175, 1) == 2270
+    assert fuel_quote(1029, 81, 1, 0, 154, 0) == 5464
+    assert fuel_quote(1101, 79, 1, 1, 201, 1) == 6264
+    assert fuel_quote(48, 4, 1, 0, 274, 1) == 1210
+    assert fuel_quote(199, 21, 0, 1, 75, 1) == 1642
+    assert fuel_quote(81, 500, 1, 1, 95, 1) == 8030
+    assert fuel_quote(525, 377, 1, 1, 96, 1) == 7906
+    assert fuel_quote(99, 199, 1, 0, 199, 1) == 3718
+    assert fuel_quote(460, 99, 1, 1, 95, 1) == 4121
+    assert fuel_quote(499, 16, 1, 0, 75, 0) == 2523
+    assert fuel_quote(23, 48, 0, 0, 95, 1) == 986
+    assert fuel_quote(134, 51, 0, 0, 79, 1) == 1593
+    assert fuel_quote(8, 450, 1, 1, 114, 1) == 7181
+    assert fuel_quote(1134, 440, 1, 0, 107, 1) == 9325
+    assert fuel_quote(17, 250, 1, 0, 114, 1) == 3885
+    assert fuel_quote(368, 24, 1, 1, 120, 1) == 2795
+    assert fuel_quote(96, 50, 0, 0, 114, 1) == 1481
+    assert fuel_quote(11, 199, 0, 1, 157, 0) == 3340
+    assert fuel_quote(3, 16, 0, 1, 161, 1) == 687
+    assert fuel_quote(790, 99, 1, 1, 76, 1) == 5432
+    assert fuel_quote(752, 155, 1, 1, 200, 1) == 6301
+    assert fuel_quote(792, 260, 1, 1, 179, 0) == 8196
+    assert fuel_quote(1275, 223, 0, 0, 94, 1) == 7011
+    assert fuel_quote(50, 32, 1, 1, 144, 1) == 1749
+}
+
+test "fuel_quote cases 51 to 64" {
+    assert fuel_quote(296, 80, 1, 1, 224, 1) == 3585
+    assert fuel_quote(714, 115, 0, 0, 303, 1) == 4795
+    assert fuel_quote(38, 17, 1, 1, 315, 1) == 1468
+    assert fuel_quote(16, 7, 1, 1, 101, 1) == 1235
+    assert fuel_quote(499, 81, 0, 0, 95, 0) == 3263
+    assert fuel_quote(1008, 94, 1, 1, 206, 1) == 6219
+    assert fuel_quote(23, 74, 1, 0, 224, 1) == 1983
+    assert fuel_quote(176, 38, 1, 1, 189, 1) == 2502
+    assert fuel_quote(749, 278, 1, 1, 198, 1) == 7917
+    assert fuel_quote(224, 24, 1, 0, 155, 1) == 2059
+    assert fuel_quote(225, 103, 1, 1, 102, 0) == 3556
+    assert fuel_quote(251, 475, 0, 1, 80, 1) == 7879
+    assert fuel_quote(25, 6, 1, 0, 142, 1) == 1057
+    assert fuel_quote(8, 2, 1, 1, 200, 0) == 1337
+}
+
+test "labor cases 1 to 25" {
+    assert labor(1, 14, 1) == 1008
+    assert labor(827, 5, 1) == 20160
+    assert labor(450, 12, 1) == 25920
+    assert labor(807, 11, 0) == 30294
+    assert labor(4, 20, 1) == 1440
+    assert labor(24, 13, 1) == 1872
+    assert labor(74, 9, 1) == 3240
+    assert labor(3, 1, 1) == 72
+    assert labor(79, 20, 1) == 8640
+    assert labor(3152, 14, 1) == 212688
+    assert labor(7945, 1, 1) == 38160
+    assert labor(7, 12, 1) == 864
+    assert labor(23, 13, 1) == 1872
+    assert labor(99, 2, 1) == 1008
+    assert labor(7736, 2, 1) == 74304
+    assert labor(31, 8, 1) == 1728
+    assert labor(13, 19, 1) == 1368
+    assert labor(25, 20, 1) == 2880
+    assert labor(2906, 14, 1) == 195552
+    assert labor(3234, 13, 1) == 202176
+    assert labor(80, 19, 1) == 8208
+    assert labor(2, 8, 1) == 576
+    assert labor(254, 16, 1) == 19584
+    assert labor(4483, 6, 1) == 129168
+    assert labor(4000, 19, 0) == 258723
+}
+
+test "labor cases 26 to 50" {
+    assert labor(750, 7, 1) == 25200
+    assert labor(5094, 7, 1) == 171360
+    assert labor(74, 19, 0) == 4845
+    assert labor(750, 15, 1) == 54000
+    assert labor(33, 11, 0) == 1683
+    assert labor(155, 2, 1) == 1584
+    assert labor(5484, 16, 0) == 298656
+    assert labor(6456, 11, 1) == 341352
+    assert labor(224, 14, 1) == 15120
+    assert labor(599, 13, 1) == 37440
+    assert labor(51, 8, 1) == 2304
+    assert labor(50, 15, 1) == 4320
+    assert labor(101, 12, 0) == 4284
+    assert labor(7870, 13, 0) == 348075
+    assert labor(3874, 3, 1) == 55944
+    assert labor(2066, 3, 0) == 21114
+    assert labor(451, 11, 1) == 24552
+    assert labor(49, 5, 1) == 1440
+    assert labor(74, 20, 1) == 7200
+    assert labor(8, 12, 1) == 864
+    assert labor(224, 20, 1) == 21600
+    assert labor(7022, 7, 1) == 236376
+    assert labor(7475, 18, 1) == 646704
+    assert labor(241, 14, 0) == 12138
+    assert labor(19, 12, 0) == 1224
+}
+
+test "labor cases 51 to 64" {
+    assert labor(81, 12, 1) == 5184
+    assert labor(74, 2, 0) == 510
+    assert labor(5194, 7, 1) == 174888
+    assert labor(500, 2, 1) == 4896
+    assert labor(33, 12, 0) == 1836
+    assert labor(11, 4, 0) == 204
+    assert labor(251, 16, 1) == 19584
+    assert labor(601, 2, 0) == 4182
+    assert labor(50, 4, 1) == 1152
+    assert labor(3593, 12, 0) == 146880
+    assert labor(255, 9, 1) == 11016
+    assert labor(3170, 11, 1) == 167904
+    assert labor(188, 12, 1) == 11232
+    assert labor(3993, 10, 0) == 136170
+}
+
+test "handling cases 1 to 25" {
+    assert handling(29, 446, 0, 5) == 3123
+    assert handling(21, 172, 0, 20) == 1502
+    assert handling(26, 15, 1, 15) == 2075
+    assert handling(96, 226, 1, 12) == 6981
+    assert handling(4, 222, 0, 17) == 1085
+    assert handling(33, 38, 1, 7) == 2447
+    assert handling(6, 317, 1, 18) == 1995
+    assert handling(12, 254, 1, 0) == 2514
+    assert handling(100, 31, 0, 8) == 2956
+    assert handling(12, 169, 1, 1) == 2136
+    assert handling(8, 450, 1, 11) == 2554
+    assert handling(6, 499, 1, 13) == 2555
+    assert handling(26, 201, 1, 3) == 3392
+    assert handling(99, 15, 1, 21) == 6273
+    assert handling(12, 225, 1, 19) == 2080
+    assert handling(74, 1, 0, 2) == 2730
+    assert handling(99, 74, 1, 2) == 7445
+    assert handling(17, 4, 0, 14) == 866
+    assert handling(23, 321, 1, 11) == 3146
+    assert handling(22, 33, 1, 11) == 1880
+    assert handling(25, 51, 1, 14) == 2121
+    assert handling(19, 449, 1, 4) == 3983
+    assert handling(75, 5, 0, 23) == 2753
+    assert handling(96, 349, 1, 12) == 7384
+    assert handling(13, 156, 1, 2) == 2215
+}
+
+test "handling cases 26 to 50" {
+    assert handling(25, 451, 1, 22) == 4387
+    assert handling(42, 17, 1, 20) == 2988
+    assert handling(13, 5, 1, 12) == 1225
+    assert handling(94, 219, 0, 1) == 3971
+    assert handling(79, 332, 1, 22) == 7461
+    assert handling(7, 19, 0, 12) == 496
+    assert handling(74, 14, 1, 1) == 5619
+    assert handling(3, 81, 1, 3) == 974
+    assert handling(51, 314, 1, 2) == 5482
+    assert handling(62, 215, 1, 20) == 4997
+    assert handling(90, 4, 1, 8) == 5757
+    assert handling(47, 197, 1, 7) == 4102
+    assert handling(76, 24, 1, 1) == 5813
+    assert handling(4, 49, 0, 14) == 399
+    assert handling(81, 6, 1, 16) == 5241
+    assert handling(7, 367, 0, 2) == 1926
+    assert handling(49, 235, 0, 17) == 2471
+    assert handling(11, 50, 1, 12) == 1084
+    assert handling(17, 4, 0, 11) == 866
+    assert handling(12, 12, 1, 2) == 1278
+    assert handling(97, 15, 1, 12) == 6235
+    assert handling(50, 19, 1, 19) == 3510
+    assert handling(5, 390, 1, 17) == 2192
+    assert handling(32, 323, 1, 19) == 3738
+    assert handling(47, 311, 1, 21) == 4466
+}
+
+test "handling cases 51 to 64" {
+    assert handling(26, 301, 1, 12) == 3270
+    assert handling(16, 20, 1, 14) == 1417
+    assert handling(57, 500, 1, 19) == 5739
+    assert handling(32, 224, 1, 11) == 3286
+    assert handling(35, 99, 0, 18) == 1661
+    assert handling(18, 76, 1, 19) == 2021
+    assert handling(100, 391, 1, 16) == 7803
+    assert handling(33, 21, 0, 12) == 1326
+    assert handling(88, 194, 1, 6) == 6461
+    assert handling(38, 444, 0, 17) == 2938
+    assert handling(8, 7, 1, 17) == 903
+    assert handling(14, 458, 1, 14) == 3015
+    assert handling(77, 14, 1, 18) == 5109
+    assert handling(80, 95, 1, 16) == 5690
+}
+
+test "cold_chain cases 1 to 25" {
+    assert cold_chain(21, 86, 2, 1, 357) == 17999
+    assert cold_chain(2, 70, 0, 1, 287) == 1166
+    assert cold_chain(75, 24, 2, 1, 449) == 31854
+    assert cold_chain(53, 26, 0, 1, 16) == 24370
+    assert cold_chain(15, 100, 1, 1, 103) == 11732
+    assert cold_chain(62, 18, 2, 0, 277) == 10290
+    assert cold_chain(13, 99, 2, 1, 80) == 9806
+    assert cold_chain(18, 80, 2, 0, 362) == 5400
+    assert cold_chain(23, 6, 2, 1, 3) == 4443
+    assert cold_chain(38, 49, 0, 1, 94) == 26769
+    assert cold_chain(12, 89, 2, 1, 426) == 8149
+    assert cold_chain(11, 12, 2, 1, 415) == 2544
+    assert cold_chain(0, 38, 2, 0, 31) == 0
+    assert cold_chain(31, 88, 1, 1, 115) == 31319
+    assert cold_chain(20, 18, 2, 1, 76) == 5563
+    assert cold_chain(43, 22, 2, 1, 97) == 16869
+    assert cold_chain(5, 22, 0, 1, 31) == 1316
+    assert cold_chain(10, 16, 2, 1, 499) == 2683
+    assert cold_chain(14, 3, 1, 0, 102) == 220
+    assert cold_chain(48, 19, 1, 1, 16) == 17013
+    assert cold_chain(69, 3, 1, 1, 31) == 12131
+    assert cold_chain(35, 94, 2, 1, 372) == 39686
+    assert cold_chain(13, 25, 1, 1, 499) == 4351
+    assert cold_chain(20, 19, 0, 1, 116) == 6141
+    assert cold_chain(7, 39, 0, 1, 3) == 2568
+}
+
+test "cold_chain cases 26 to 50" {
+    assert cold_chain(62, 28, 2, 1, 138) == 28466
+    assert cold_chain(38, 75, 2, 1, 167) == 35855
+    assert cold_chain(50, 18, 0, 1, 76) == 18046
+    assert cold_chain(75, 92, 2, 1, 5) == 56050
+    assert cold_chain(11, 99, 1, 0, 12) == 3625
+    assert cold_chain(21, 91, 1, 1, 6) == 18841
+    assert cold_chain(38, 81, 1, 0, 81) == 24276
+    assert cold_chain(69, 87, 2, 1, 74) == 55875
+    assert cold_chain(30, 53, 1, 1, 47) == 20368
+    assert cold_chain(12, 46, 2, 1, 26) == 4939
+    assert cold_chain(38, 92, 2, 1, 450) == 42414
+    assert cold_chain(33, 16, 1, 1, 137) == 9650
+    assert cold_chain(19, 56, 0, 1, 7) == 11596
+    assert cold_chain(4, 82, 2, 1, 96) == 1918
+    assert cold_chain(78, 2, 2, 1, 156) == 13962
+    assert cold_chain(62, 47, 1, 1, 32) == 43181
+    assert cold_chain(43, 80, 2, 0, 16) == 25580
+    assert cold_chain(33, 43, 1, 1, 80) == 19084
+    assert cold_chain(21, 100, 2, 0, 226) == 9425
+    assert cold_chain(22, 28, 0, 1, 218) == 8498
+    assert cold_chain(33, 90, 1, 1, 213) == 35306
+    assert cold_chain(30, 79, 1, 1, 50) == 27670
+    assert cold_chain(7, 24, 0, 1, 96) == 1886
+    assert cold_chain(5, 25, 1, 1, 499) == 1655
+    assert cold_chain(82, 26, 2, 1, 75) == 38706
+}
+
+test "cold_chain cases 51 to 64" {
+    assert cold_chain(8, 62, 2, 1, 426) == 3503
+    assert cold_chain(65, 17, 0, 1, 114) == 24086
+    assert cold_chain(72, 13, 2, 1, 458) == 23572
+    assert cold_chain(6, 36, 2, 1, 214) == 1540
+    assert cold_chain(16, 15, 2, 1, 12) == 3559
+    assert cold_chain(76, 1, 1, 1, 261) == 13769
+    assert cold_chain(13, 72, 2, 1, 24) == 7403
+    assert cold_chain(47, 32, 1, 0, 6) == 12200
+    assert cold_chain(50, 31, 2, 0, 101) == 12528
+    assert cold_chain(43, 23, 0, 1, 238) == 17326
+    assert cold_chain(9, 80, 2, 1, 366) == 4981
+    assert cold_chain(29, 38, 1, 1, 451) == 15232
+    assert cold_chain(48, 37, 0, 1, 16) == 28577
+    assert cold_chain(54, 95, 2, 1, 51) == 56050
+}
+
+test "hub_quote cases 1 to 25" {
+    assert hub_quote(74, 154, 1, 19, 48, 1, 1) == 53118
+    assert hub_quote(22, 249, 1, 18, 20, 1, 0) == 5477
+    assert hub_quote(67, 367, 1, 11, 22, 2, 1) == 21349
+    assert hub_quote(22, 22, 1, 23, 17, 1, 1) == 7147
+    assert hub_quote(49, 245, 1, 16, 2, 1, 1) == 4902
+    assert hub_quote(94, 99, 1, 16, 43, 1, 0) == 39191
+    assert hub_quote(49, 79, 1, 23, 76, 1, 1) == 59990
+    assert hub_quote(82, 115, 1, 9, 21, 0, 1) == 24484
+    assert hub_quote(63, 67, 1, 1, 29, 2, 1) == 26874
+    assert hub_quote(56, 178, 1, 18, 51, 2, 0) == 27127
+    assert hub_quote(21, 131, 0, 14, 26, 2, 1) == 10466
+    assert hub_quote(24, 33, 1, 21, 81, 2, 1) == 36217
+    assert hub_quote(47, 215, 1, 23, 3, 2, 1) == 5732
+    assert hub_quote(24, 6, 1, 23, 38, 1, 0) == 9202
+    assert hub_quote(55, 48, 0, 16, 70, 2, 1) == 57649
+    assert hub_quote(22, 121, 1, 6, 25, 2, 1) == 11063
+    assert hub_quote(18, 324, 1, 1, 32, 1, 1) == 14036
+    assert hub_quote(11, 499, 1, 21, 81, 2, 0) == 11464
+    assert hub_quote(22, 207, 1, 17, 51, 2, 0) == 12417
+    assert hub_quote(25, 279, 1, 15, 12, 1, 1) == 6761
+    assert hub_quote(89, 400, 1, 6, 16, 2, 1) == 18876
+    assert hub_quote(74, 13, 1, 6, 11, 1, 1) == 11190
+    assert hub_quote(64, 19, 1, 14, 47, 0, 1) == 45241
+    assert hub_quote(21, 25, 1, 2, 34, 2, 1) == 14802
+    assert hub_quote(32, 449, 1, 19, 61, 2, 0) == 20290
+}
+
+test "hub_quote cases 26 to 50" {
+    assert hub_quote(80, 15, 1, 14, 38, 1, 1) == 42673
+    assert hub_quote(95, 101, 1, 2, 3, 2, 1) == 9254
+    assert hub_quote(32, 20, 1, 4, 79, 0, 1) == 44365
+    assert hub_quote(100, 18, 0, 20, 30, 2, 0) == 21606
+    assert hub_quote(55, 224, 1, 12, 5, 2, 1) == 6549
+    assert hub_quote(12, 241, 0, 16, 3, 0, 1) == 2317
+    assert hub_quote(23, 76, 1, 7, 56, 2, 1) == 25103
+    assert hub_quote(5, 18, 1, 2, 50, 1, 1) == 11558
+    assert hub_quote(18, 156, 1, 4, 4, 2, 1) == 3381
+    assert hub_quote(66, 47, 0, 6, 47, 1, 1) == 44174
+    assert hub_quote(96, 239, 1, 2, 73, 2, 1) == 64230
+    assert hub_quote(59, 114, 1, 7, 5, 1, 1) == 6462
+    assert hub_quote(50, 500, 1, 1, 51, 0, 0) == 29251
+    assert hub_quote(63, 189, 1, 12, 25, 2, 1) == 22829
+    assert hub_quote(100, 362, 1, 13, 79, 2, 1) == 63762
+    assert hub_quote(41, 74, 1, 19, 3, 2, 1) == 4048
+    assert hub_quote(31, 200, 0, 7, 52, 1, 1) == 27542
+    assert hub_quote(70, 99, 1, 22, 71, 2, 1) == 61657
+    assert hub_quote(55, 158, 1, 23, 58, 2, 1) == 50804
+    assert hub_quote(63, 6, 1, 6, 47, 2, 1) == 44137
+    assert hub_quote(17, 422, 1, 15, 40, 1, 1) == 17232
+    assert hub_quote(63, 22, 1, 10, 89, 2, 0) == 54849
+    assert hub_quote(15, 36, 1, 7, 90, 0, 1) == 30971
+    assert hub_quote(16, 154, 1, 16, 6, 1, 0) == 2299
+    assert hub_quote(56, 355, 1, 13, 5, 2, 0) == 5125
+}
+
+test "hub_quote cases 51 to 64" {
+    assert hub_quote(74, 226, 1, 3, 76, 1, 0) == 58262
+    assert hub_quote(5, 348, 1, 3, 0, 0, 0) == 2266
+    assert hub_quote(100, 370, 1, 20, 6, 2, 0) == 8088
+    assert hub_quote(100, 100, 1, 23, 6, 1, 1) == 11404
+    assert hub_quote(51, 6, 0, 8, 41, 1, 1) == 30219
+    assert hub_quote(96, 158, 1, 16, 84, 2, 0) == 61760
+    assert hub_quote(49, 316, 1, 18, 33, 2, 1) == 26403
+    assert hub_quote(76, 4, 1, 20, 28, 2, 1) == 29189
+    assert hub_quote(25, 274, 1, 20, 14, 1, 1) == 7473
+    assert hub_quote(92, 404, 1, 18, 35, 2, 1) == 45726
+    assert hub_quote(47, 31, 0, 11, 76, 1, 1) == 55870
+    assert hub_quote(63, 250, 1, 15, 3, 1, 1) == 6312
+    assert hub_quote(63, 117, 1, 7, 28, 1, 0) == 16691
+    assert hub_quote(19, 100, 1, 2, 47, 1, 1) == 19169
+}
+
+test "risk_quote cases 1 to 25" {
+    assert risk_quote(154, 81, 0, 0, 2) == 0
+    assert risk_quote(347113, 499, 1, 1, 1) == 3297
+    assert risk_quote(250, 1178, 1, 0, 2) == 0
+    assert risk_quote(184608, 11, 1, 1, 1) == 1676
+    assert risk_quote(15000, 72, 1, 1, 2) == 0
+    assert risk_quote(930811, 199, 0, 1, 1) == 7446
+    assert risk_quote(500, 1197, 0, 0, 1) == 0
+    assert risk_quote(352502, 35, 1, 1, 0) == 3526
+    assert risk_quote(15001, 1560, 1, 1, 1) == 156
+    assert risk_quote(94, 450, 1, 1, 0) == 0
+    assert risk_quote(75001, 94, 1, 1, 2) == 455
+    assert risk_quote(18, 437, 0, 0, 1) == 0
+    assert risk_quote(580961, 224, 0, 0, 1) == 3163
+    assert risk_quote(93737, 1091, 1, 1, 1) == 770
+    assert risk_quote(18, 1058, 1, 1, 1) == 0
+    assert risk_quote(213842, 1167, 0, 0, 0) == 1524
+    assert risk_quote(335644, 1, 1, 0, 2) == 2044
+    assert risk_quote(63276, 155, 0, 0, 1) == 245
+    assert risk_quote(777159, 599, 1, 1, 1) == 7587
+    assert risk_quote(14628, 32, 1, 0, 2) == 0
+    assert risk_quote(75001, 918, 1, 1, 1) == 591
+    assert risk_quote(90000, 18, 1, 1, 0) == 769
+    assert risk_quote(3999, 706, 0, 1, 1) == 0
+    assert risk_quote(74999, 24, 1, 1, 1) == 591
+    assert risk_quote(627385, 25, 1, 1, 2) == 5357
+}
+
+test "risk_quote cases 26 to 50" {
+    assert risk_quote(18, 491, 1, 1, 0) == 0
+    assert risk_quote(797362, 50, 1, 1, 2) == 6873
+    assert risk_quote(249, 324, 1, 1, 1) == 0
+    assert risk_quote(75, 31, 1, 0, 1) == 0
+    assert risk_quote(250, 450, 1, 1, 1) == 0
+    assert risk_quote(903581, 751, 1, 1, 1) == 8847
+    assert risk_quote(21, 888, 1, 1, 1) == 0
+    assert risk_quote(751, 499, 1, 1, 0) == 0
+    assert risk_quote(94, 95, 1, 0, 0) == 0
+    assert risk_quote(8, 114, 1, 1, 1) == 0
+    assert risk_quote(520569, 801, 0, 1, 1) == 5027
+    assert risk_quote(249, 1128, 1, 1, 1) == 0
+    assert risk_quote(499, 224, 1, 1, 2) == 0
+    assert risk_quote(114, 711, 0, 1, 1) == 0
+    assert risk_quote(750572, 1198, 0, 1, 1) == 7322
+    assert risk_quote(21, 23, 1, 1, 1) == 0
+    assert risk_quote(74999, 197, 1, 1, 0) == 621
+    assert risk_quote(95, 599, 1, 1, 1) == 0
+    assert risk_quote(116, 13, 1, 1, 1) == 0
+    assert risk_quote(99, 79, 1, 1, 1) == 0
+    assert risk_quote(478668, 394, 0, 1, 1) == 3753
+    assert risk_quote(1, 163, 1, 0, 2) == 0
+    assert risk_quote(15, 291, 1, 1, 1) == 0
+    assert risk_quote(76, 80, 0, 1, 2) == 0
+    assert risk_quote(500, 257, 0, 1, 1) == 0
+}
+
+test "risk_quote cases 51 to 64" {
+    assert risk_quote(321460, 262, 1, 1, 2) == 2626
+    assert risk_quote(6, 31, 1, 1, 1) == 0
+    assert risk_quote(12, 100, 1, 1, 1) == 0
+    assert risk_quote(95, 23, 1, 1, 1) == 0
+    assert risk_quote(12, 1415, 1, 1, 1) == 0
+    assert risk_quote(212142, 12, 1, 0, 2) == 1215
+    assert risk_quote(57830, 500, 0, 1, 1) == 455
+    assert risk_quote(155, 81, 1, 1, 0) == 0
+    assert risk_quote(100, 94, 1, 1, 1) == 0
+    assert risk_quote(500415, 499, 1, 0, 0) == 3788
+    assert risk_quote(47, 33, 1, 1, 0) == 0
+    assert risk_quote(15001, 1074, 1, 1, 1) == 156
+    assert risk_quote(51, 970, 1, 1, 1) == 0
+    assert risk_quote(8, 154, 1, 1, 1) == 0
+}
+
+test "retry_quote cases 1 to 25" {
+    assert retry_quote(6, 1546, 1, 0) == 3119
+    assert retry_quote(4, 1433, 0, 0) == 2659
+    assert retry_quote(5, 1459, 0, 1) == 1642
+    assert retry_quote(1, 14, 1, 1) == 0
+    assert retry_quote(2, 115, 1, 0) == 475
+    assert retry_quote(2, 14, 1, 0) == 356
+    assert retry_quote(7, 167, 0, 1) == 1215
+    assert retry_quote(5, 11, 1, 1) == 996
+    assert retry_quote(6, 1424, 1, 1) == 1689
+    assert retry_quote(7, 99, 0, 0) == 2070
+    assert retry_quote(1, 139, 1, 1) == 0
+    assert retry_quote(7, 4, 1, 1) == 1091
+    assert retry_quote(3, 24, 1, 1) == 462
+    assert retry_quote(6, 81, 0, 0) == 1908
+    assert retry_quote(5, 751, 1, 0) == 3119
+    assert retry_quote(4, 843, 1, 1) == 1339
+    assert retry_quote(5, 7, 1, 1) == 996
+    assert retry_quote(7, 155, 1, 0) == 2843
+    assert retry_quote(2, 6, 1, 1) == 188
+    assert retry_quote(7, 650, 1, 1) == 1737
+    assert retry_quote(6, 402, 1, 1) == 1689
+    assert retry_quote(5, 893, 1, 1) == 1642
+    assert retry_quote(7, 453, 0, 1) == 1737
+    assert retry_quote(3, 154, 1, 1) == 653
+    assert retry_quote(3, 1160, 1, 1) == 844
+}
+
+test "retry_quote cases 26 to 50" {
+    assert retry_quote(6, 20, 1, 1) == 1077
+    assert retry_quote(3, 2, 1, 1) == 441
+    assert retry_quote(2, 1250, 0, 1) == 349
+    assert retry_quote(2, 13, 1, 0) == 356
+    assert retry_quote(7, 6, 1, 1) == 1091
+    assert retry_quote(6, 249, 1, 1) == 1588
+    assert retry_quote(7, 80, 1, 1) == 1261
+    assert retry_quote(5, 838, 1, 1) == 1642
+    assert retry_quote(3, 95, 0, 1) == 412
+    assert retry_quote(5, 199, 1, 1) == 1438
+    assert retry_quote(2, 290, 1, 1) == 349
+    assert retry_quote(3, 551, 1, 1) == 844
+    assert retry_quote(4, 144, 0, 0) == 1480
+    assert retry_quote(5, 605, 1, 0) == 3119
+    assert retry_quote(7, 1207, 1, 0) == 3119
+    assert retry_quote(2, 26, 1, 1) == 196
+    assert retry_quote(2, 918, 1, 0) == 679
+    assert retry_quote(6, 17, 1, 1) == 1077
+    assert retry_quote(1, 250, 1, 1) == 0
+    assert retry_quote(1, 121, 1, 1) == 0
+    assert retry_quote(7, 663, 1, 0) == 3119
+    assert retry_quote(5, 55, 1, 1) == 1098
+    assert retry_quote(4, 75, 1, 1) == 830
+    assert retry_quote(5, 450, 1, 1) == 1642
+    assert retry_quote(2, 1106, 0, 0) == 679
+}
+
+test "retry_quote cases 51 to 64" {
+    assert retry_quote(2, 302, 1, 1) == 349
+    assert retry_quote(1, 1195, 0, 1) == 0
+    assert retry_quote(5, 101, 1, 1) == 1200
+    assert retry_quote(1, 1, 1, 1) == 0
+    assert retry_quote(6, 749, 1, 1) == 1689
+    assert retry_quote(1, 94, 1, 1) == 0
+    assert retry_quote(7, 223, 1, 1) == 1567
+    assert retry_quote(3, 855, 1, 1) == 844
+    assert retry_quote(3, 4, 1, 0) == 862
+    assert retry_quote(2, 1366, 0, 1) == 349
+    assert retry_quote(5, 873, 1, 1) == 1642
+    assert retry_quote(1, 1098, 1, 1) == 0
+    assert retry_quote(1, 86, 1, 1) == 0
+    assert retry_quote(2, 190, 1, 0) == 560
+}
+
+test "claim cases 1 to 25" {
+    assert claim(81, 421, 1, 0, 69) == 3873
+    assert claim(154, 300, 1, 1, 80) == 4432
+    assert claim(74, 14, 0, 1, 114) == 641
+    assert claim(16, 19, 1, 1, 142) == 1033
+    assert claim(3, 203, 1, 1, 142) == 3002
+    assert claim(436, 115, 1, 1, 1) == 0
+    assert claim(1, 5, 1, 1, 75) == 947
+    assert claim(12, 249, 1, 0, 101) == 2491
+    assert claim(883, 16, 1, 1, 115) == 3386
+    assert claim(2, 494, 1, 0, 31) == 1828
+    assert claim(1469, 47, 0, 1, 54) == 4500
+    assert claim(1189, 282, 1, 1, 100) == 4500
+    assert claim(101, 24, 0, 1, 117) == 958
+    assert claim(1255, 54, 1, 1, 19) == 2438
+    assert claim(99, 128, 1, 1, 139) == 2536
+    assert claim(689, 460, 1, 1, 19) == 3938
+    assert claim(750, 161, 1, 1, 16) == 2451
+    assert claim(450, 156, 0, 0, 29) == 1112
+    assert claim(449, 144, 0, 1, 26) == 2352
+    assert claim(449, 200, 1, 0, 77) == 2991
+    assert claim(601, 45, 1, 1, 20) == 1674
+    assert claim(273, 3, 1, 0, 133) == 1255
+    assert claim(76, 201, 1, 1, 7) == 1120
+    assert claim(162, 115, 1, 1, 85) == 2619
+    assert claim(47, 216, 1, 1, 71) == 3239
+}
+
+test "claim cases 26 to 50" {
+    assert claim(1013, 2, 1, 1, 80) == 3600
+    assert claim(594, 23, 1, 1, 33) == 1897
+    assert claim(75, 344, 0, 0, 13) == 667
+    assert claim(81, 250, 1, 1, 4) == 957
+    assert claim(1124, 431, 1, 1, 51) == 4500
+    assert claim(1212, 156, 1, 0, 2) == 0
+    assert claim(878, 184, 1, 1, 29) == 3864
+    assert claim(449, 114, 1, 0, 6) == 0
+    assert claim(155, 283, 1, 0, 116) == 3063
+    assert claim(26, 88, 0, 1, 49) == 1341
+    assert claim(738, 19, 0, 1, 77) == 3026
+    assert claim(99, 1, 1, 1, 79) == 1204
+    assert claim(1304, 226, 1, 0, 38) == 3266
+    assert claim(23, 3, 1, 1, 15) == 492
+    assert claim(100, 1, 1, 1, 81) == 1204
+    assert claim(114, 440, 0, 1, 38) == 3897
+    assert claim(225, 454, 1, 1, 6) == 2181
+    assert claim(15, 500, 1, 1, 88) == 4500
+    assert claim(142, 329, 0, 1, 24) == 2214
+    assert claim(950, 312, 1, 1, 1) == 0
+    assert claim(1452, 48, 1, 1, 8) == 1768
+    assert claim(20, 280, 1, 1, 31) == 2792
+    assert claim(606, 294, 1, 1, 84) == 4500
+    assert claim(96, 224, 0, 1, 116) == 3071
+    assert claim(599, 486, 1, 1, 81) == 4500
+}
+
+test "claim cases 51 to 64" {
+    assert claim(801, 152, 1, 0, 48) == 2382
+    assert claim(1028, 102, 1, 0, 77) == 3427
+    assert claim(95, 459, 1, 1, 25) == 4300
+    assert claim(426, 47, 1, 1, 75) == 2577
+    assert claim(624, 108, 1, 1, 41) == 2900
+    assert claim(224, 52, 1, 1, 4) == 572
+    assert claim(1480, 51, 1, 0, 88) == 3736
+    assert claim(23, 476, 0, 1, 47) == 3837
+    assert claim(451, 20, 0, 0, 21) == 349
+    assert claim(155, 249, 1, 1, 1) == 0
+    assert claim(1002, 226, 1, 1, 114) == 4500
+    assert claim(884, 94, 1, 1, 50) == 4320
+    assert claim(116, 209, 1, 1, 141) == 3416
+    assert claim(212, 451, 1, 0, 12) == 0
+}
+
+test "service_total cases 1 to 25" {
+    assert service_total(101, 372, 1, 1, 176, 1, 45) == 2971
+    assert service_total(5, 50, 0, 1, 111, 0, 86) == 307
+    assert service_total(52, 95, 1, 1, 154, 0, 22) == 1748
+    assert service_total(51, 18, 1, 1, 120, 1, 32) == 642
+    assert service_total(651, 7, 1, 1, 249, 1, 24) == 2393
+    assert service_total(19, 101, 0, 0, 226, 1, 133) == 617
+    assert service_total(801, 201, 1, 1, 95, 1, 50) == 2283
+    assert service_total(224, 4, 1, 0, 170, 1, 65) == 687
+    assert service_total(18, 341, 1, 1, 119, 1, 91) == 1381
+    assert service_total(95, 419, 1, 1, 251, 0, 62) == 3312
+    assert service_total(38, 81, 1, 1, 115, 0, 47) == 1103
+    assert service_total(156, 309, 1, 1, 229, 1, 88) == 1659
+    assert service_total(957, 4, 0, 0, 296, 1, 26) == 2973
+    assert service_total(33, 47, 1, 0, 267, 1, 127) == 651
+    assert service_total(1448, 80, 0, 0, 156, 1, 51) == 3412
+    assert service_total(731, 76, 1, 1, 100, 0, 23) == 3039
+    assert service_total(47, 15, 1, 1, 75, 1, 45) == 600
+    assert service_total(96, 407, 1, 1, 166, 1, 47) == 3166
+    assert service_total(500, 31, 1, 1, 191, 1, 24) == 2057
+    assert service_total(155, 416, 0, 1, 226, 1, 94) == 1811
+    assert service_total(32, 250, 0, 0, 245, 1, 6) == 3400
+    assert service_total(500, 403, 1, 1, 175, 1, 5) == 6219
+    assert service_total(23, 160, 1, 1, 128, 1, 126) == 822
+    assert service_total(1006, 100, 0, 1, 115, 1, 23) == 3646
+    assert service_total(132, 105, 1, 1, 201, 1, 117) == 831
+}
+
+test "service_total cases 26 to 50" {
+    assert service_total(31, 115, 0, 1, 218, 1, 22) == 1335
+    assert service_total(101, 100, 1, 0, 226, 1, 18) == 2229
+    assert service_total(225, 133, 1, 1, 115, 0, 75) == 1010
+    assert service_total(1238, 394, 1, 1, 156, 1, 77) == 6352
+    assert service_total(79, 346, 1, 1, 91, 0, 32) == 2593
+    assert service_total(249, 99, 1, 1, 246, 0, 116) == 1206
+    assert service_total(21, 114, 1, 1, 154, 1, 24) == 1716
+    assert service_total(1485, 38, 1, 1, 79, 1, 52) == 1942
+    assert service_total(962, 114, 0, 1, 274, 1, 68) == 1870
+    assert service_total(23, 263, 0, 1, 224, 0, 1) == 4357
+    assert service_total(1047, 203, 1, 0, 79, 1, 56) == 3536
+    assert service_total(499, 20, 1, 1, 251, 1, 113) == 841
+    assert service_total(190, 75, 1, 1, 155, 0, 94) == 889
+    assert service_total(798, 414, 0, 0, 131, 1, 25) == 5960
+    assert service_total(156, 450, 1, 1, 224, 1, 17) == 5003
+    assert service_total(542, 98, 1, 0, 108, 1, 105) == 1326
+    assert service_total(50, 307, 1, 1, 201, 1, 70) == 1427
+    assert service_total(639, 113, 1, 0, 231, 1, 48) == 2666
+    assert service_total(293, 19, 1, 1, 292, 1, 27) == 1187
+    assert service_total(19, 1, 0, 1, 224, 1, 100) == 163
+    assert service_total(201, 373, 0, 1, 282, 1, 94) == 1872
+    assert service_total(12, 13, 1, 1, 199, 1, 17) == 792
+    assert service_total(500, 217, 0, 1, 174, 1, 100) == 1466
+    assert service_total(17, 51, 1, 1, 250, 1, 75) == 529
+    assert service_total(450, 106, 1, 0, 79, 1, 104) == 1249
+}
+
+test "service_total cases 51 to 64" {
+    assert service_total(690, 56, 0, 1, 224, 1, 101) == 1210
+    assert service_total(31, 18, 1, 1, 136, 0, 18) == 884
+    assert service_total(136, 461, 1, 1, 116, 1, 18) == 4771
+    assert service_total(450, 383, 0, 1, 116, 0, 47) == 3526
+    assert service_total(101, 108, 1, 1, 230, 0, 105) == 1006
+    assert service_total(1235, 94, 1, 1, 81, 1, 136) == 2061
+    assert service_total(1591, 20, 0, 1, 224, 0, 75) == 2475
+    assert service_total(583, 76, 1, 1, 226, 1, 22) == 2663
+    assert service_total(49, 12, 1, 1, 199, 0, 2) == 1194
+    assert service_total(442, 238, 1, 1, 201, 1, 74) == 1585
+    assert service_total(1262, 51, 1, 0, 273, 1, 61) == 2172
+    assert service_total(32, 15, 1, 1, 259, 0, 88) == 456
+    assert service_total(630, 31, 1, 1, 108, 1, 9) == 2960
+    assert service_total(75, 199, 0, 1, 96, 0, 11) == 2462
+}
+
+test "clamp_amount cases 1 to 25" {
+    assert clamp_amount(69965) == 69965
+    assert clamp_amount(224) == 224
+    assert clamp_amount(19) == 19
+    assert clamp_amount(48) == 48
+    assert clamp_amount(269528) == 269528
+    assert clamp_amount(21) == 21
+    assert clamp_amount(285096) == 285096
+    assert clamp_amount(15001) == 15001
+    assert clamp_amount(74999) == 74999
+    assert clamp_amount(8) == 8
+    assert clamp_amount(294400) == 294400
+    assert clamp_amount(45958) == 45958
+    assert clamp_amount(124524) == 124524
+    assert clamp_amount(91657) == 91657
+    assert clamp_amount(89999) == 89999
+    assert clamp_amount(225) == 225
+    assert clamp_amount(25777) == 25777
+    assert clamp_amount(200) == 200
+    assert clamp_amount(154) == 154
+    assert clamp_amount(79483) == 79483
+    assert clamp_amount(79) == 79
+    assert clamp_amount(97212) == 97212
+    assert clamp_amount(95) == 95
+    assert clamp_amount(64059) == 64059
+    assert clamp_amount(600) == 600
+}
+
+test "clamp_amount cases 26 to 50" {
+    assert clamp_amount(99) == 99
+    assert clamp_amount(262322) == 262322
+    assert clamp_amount(10662) == 10662
+    assert clamp_amount(199410) == 199410
+    assert clamp_amount(101282) == 101282
+    assert clamp_amount(1) == 1
+    assert clamp_amount(51) == 51
+    assert clamp_amount(203942) == 203942
+    assert clamp_amount(22) == 22
+    assert clamp_amount(24) == 24
+    assert clamp_amount(259196) == 259196
+    assert clamp_amount(199) == 199
+    assert clamp_amount(156) == 156
+    assert clamp_amount(449) == 449
+    assert clamp_amount(20) == 20
+    assert clamp_amount(285488) == 285488
+    assert clamp_amount(115) == 115
+    assert clamp_amount(201) == 201
+    assert clamp_amount(139385) == 139385
+    assert clamp_amount(153191) == 153191
+    assert clamp_amount(75001) == 75001
+    assert clamp_amount(4001) == 4001
+    assert clamp_amount(17) == 17
+    assert clamp_amount(50) == 50
+    assert clamp_amount(500) == 500
+}
+
+test "clamp_amount cases 51 to 64" {
+    assert clamp_amount(749) == 749
+    assert clamp_amount(257507) == 257507
+    assert clamp_amount(241084) == 241084
+    assert clamp_amount(75) == 75
+    assert clamp_amount(49775) == 49775
+    assert clamp_amount(16) == 16
+    assert clamp_amount(266893) == 266893
+    assert clamp_amount(256376) == 256376
+    assert clamp_amount(38) == 38
+    assert clamp_amount(15000) == 15000
+    assert clamp_amount(188670) == 188670
+    assert clamp_amount(750) == 750
+    assert clamp_amount(76) == 76
+    assert clamp_amount(163041) == 163041
+}
+
+test "member_net cases 1 to 25" {
+    assert member_net(1, 1, 250, 0) == 1
+    assert member_net(48, 2, 446, 1) == 48
+    assert member_net(94, 2, 76, 1) == 94
+    assert member_net(196561, 1, 199, 1) == 194265
+    assert member_net(451, 1, 20, 0) == 451
+    assert member_net(50, 0, 201, 0) == 50
+    assert member_net(67169, 1, 16, 0) == 64819
+    assert member_net(31, 1, 240, 0) == 31
+    assert member_net(114, 1, 81, 1) == 114
+    assert member_net(292262, 1, 367, 0) == 285962
+    assert member_net(1, 1, 97, 1) == 1
+    assert member_net(6, 2, 6, 1) == 6
+    assert member_net(133377, 0, 39, 0) == 132177
+    assert member_net(228814, 0, 287, 1) == 226614
+    assert member_net(449, 2, 78, 0) == 449
+    assert member_net(499, 2, 26, 1) == 499
+    assert member_net(29757, 1, 302, 1) == 28642
+    assert member_net(2095, 0, 21, 1) == 2080
+    assert member_net(201, 1, 19, 0) == 201
+    assert member_net(166453, 0, 200, 1) == 164253
+    assert member_net(749, 2, 137, 1) == 719
+    assert member_net(213133, 0, 7, 0) == 213133
+    assert member_net(167512, 2, 431, 1) == 163512
+    assert member_net(90000, 2, 11, 0) == 86400
+    assert member_net(75, 1, 50, 0) == 75
+}
+
+test "member_net cases 26 to 50" {
+    assert member_net(5406, 1, 440, 1) == 5204
+    assert member_net(599, 2, 251, 1) == 570
+    assert member_net(217571, 2, 74, 0) == 210971
+    assert member_net(111718, 2, 49, 1) == 109318
+    assert member_net(200, 2, 12, 1) == 200
+    assert member_net(20, 2, 219, 1) == 20
+    assert member_net(65939, 2, 449, 1) == 62643
+    assert member_net(220645, 2, 201, 1) == 216645
+    assert member_net(101377, 1, 99, 1) == 99081
+    assert member_net(116, 1, 76, 1) == 116
+    assert member_net(199, 2, 100, 1) == 199
+    assert member_net(227220, 0, 295, 0) == 222820
+    assert member_net(92316, 2, 156, 0) == 85416
+    assert member_net(749, 2, 140, 1) == 719
+    assert member_net(157677, 1, 349, 1) == 154677
+    assert member_net(30581, 2, 2, 1) == 29893
+    assert member_net(144458, 2, 12, 1) == 142058
+    assert member_net(100087, 2, 399, 1) == 96087
+    assert member_net(35687, 1, 2, 0) == 34974
+    assert member_net(451, 2, 76, 1) == 451
+    assert member_net(108427, 1, 50, 1) == 106131
+    assert member_net(600, 2, 420, 1) == 570
+    assert member_net(79999, 0, 291, 1) == 77800
+    assert member_net(283299, 1, 116, 0) == 278399
+    assert member_net(90000, 1, 450, 1) == 87000
+}
+
+test "member_net cases 51 to 64" {
+    assert member_net(216510, 2, 435, 1) == 212510
+    assert member_net(67918, 2, 332, 0) == 60827
+    assert member_net(90000, 1, 22, 1) == 88600
+    assert member_net(146357, 2, 269, 1) == 142357
+    assert member_net(283741, 1, 89, 1) == 281445
+    assert member_net(600, 1, 165, 1) == 583
+    assert member_net(147959, 1, 94, 1) == 145663
+    assert member_net(751, 2, 28, 0) == 706
+    assert member_net(49433, 1, 351, 1) == 47580
+    assert member_net(250, 2, 13, 1) == 250
+    assert member_net(74, 0, 116, 0) == 74
+    assert member_net(26, 1, 116, 1) == 26
+    assert member_net(223708, 2, 22, 1) == 221308
+    assert member_net(79, 2, 3, 1) == 79
+}
+
+test "tax_due cases 1 to 25" {
+    assert tax_due(123051, 450) == 5537
+    assert tax_due(15, 115) == 0
+    assert tax_due(449, 14) == 1
+    assert tax_due(114, 47) == 1
+    assert tax_due(47, 532) == 3
+    assert tax_due(83100, 21) == 175
+    assert tax_due(80000, 116) == 928
+    assert tax_due(3, 2786) == 1
+    assert tax_due(95, 2302) == 22
+    assert tax_due(42732, 250) == 1068
+    assert tax_due(282326, 1156) == 32637
+    assert tax_due(3, 654) == 0
+    assert tax_due(128437, 220) == 2826
+    assert tax_due(192922, 600) == 11575
+    assert tax_due(262617, 5) == 131
+    assert tax_due(32453, 114) == 370
+    assert tax_due(286131, 19) == 544
+    assert tax_due(153093, 27) == 413
+    assert tax_due(287266, 336) == 9652
+    assert tax_due(5, 499) == 0
+    assert tax_due(26979, 2322) == 6265
+    assert tax_due(188413, 17) == 320
+    assert tax_due(75, 1559) == 12
+    assert tax_due(254271, 26) == 661
+    assert tax_due(4000, 21) == 8
+}
+
+test "tax_due cases 26 to 50" {
+    assert tax_due(15001, 22) == 33
+    assert tax_due(449, 731) == 33
+    assert tax_due(263816, 943) == 24878
+    assert tax_due(232916, 1667) == 38827
+    assert tax_due(155, 499) == 8
+    assert tax_due(449, 661) == 30
+    assert tax_due(74999, 74) == 555
+    assert tax_due(6, 1644) == 1
+    assert tax_due(164889, 101) == 1665
+    assert tax_due(231300, 125) == 2891
+    assert tax_due(226, 5) == 0
+    assert tax_due(599, 156) == 9
+    assert tax_due(7, 47) == 0
+    assert tax_due(101972, 2213) == 22566
+    assert tax_due(222820, 570) == 12701
+    assert tax_due(162179, 707) == 11466
+    assert tax_due(164029, 1829) == 30001
+    assert tax_due(24, 1876) == 5
+    assert tax_due(236451, 201) == 4753
+    assert tax_due(47890, 1140) == 5459
+    assert tax_due(193280, 1789) == 34578
+    assert tax_due(15000, 671) == 1007
+    assert tax_due(224, 38) == 1
+    assert tax_due(214187, 75) == 1606
+    assert tax_due(74999, 750) == 5625
+}
+
+test "tax_due cases 51 to 64" {
+    assert tax_due(12, 499) == 1
+    assert tax_due(276513, 726) == 20075
+    assert tax_due(134954, 131) == 1768
+    assert tax_due(501, 4) == 0
+    assert tax_due(156989, 194) == 3046
+    assert tax_due(31, 100) == 0
+    assert tax_due(157641, 2254) == 35532
+    assert tax_due(42715, 23) == 98
+    assert tax_due(601, 750) == 45
+    assert tax_due(116731, 5) == 58
+    assert tax_due(90000, 921) == 8289
+    assert tax_due(50, 2251) == 11
+    assert tax_due(501, 115) == 6
+    assert tax_due(192748, 14) == 270
+}
+
+test "invoiced cases 1 to 25" {
+    assert invoiced(249, 599, 1, 341, 0) == 264
+    assert invoiced(12, 4, 1, 376, 0) == 12
+    assert invoiced(295618, 2691, 1, 24, 1) == 373392
+    assert invoiced(52524, 12, 1, 80, 1) == 51078
+    assert invoiced(17, 472, 2, 15, 1) == 18
+    assert invoiced(191244, 1033, 1, 194, 1) == 208466
+    assert invoiced(8, 50, 0, 51, 1) == 8
+    assert invoiced(31017, 96, 1, 250, 0) == 28664
+    assert invoiced(249, 1145, 2, 36, 1) == 278
+    assert invoiced(155, 1278, 1, 311, 1) == 175
+    assert invoiced(14148, 201, 2, 64, 1) == 13839
+    assert invoiced(598, 2, 2, 251, 0) == 528
+    assert invoiced(79, 22, 2, 21, 1) == 79
+    assert invoiced(101, 501, 1, 198, 1) == 106
+    assert invoiced(63088, 499, 2, 114, 1) == 63507
+    assert invoiced(1, 845, 2, 199, 1) == 1
+    assert invoiced(297144, 651, 1, 71, 0) == 311589
+    assert invoiced(80000, 551, 1, 334, 1) == 81243
+    assert invoiced(282814, 3, 1, 81, 1) == 280602
+    assert invoiced(115902, 17, 2, 33, 0) == 111291
+    assert invoiced(185095, 4, 2, 31, 1) == 182768
+    assert invoiced(133861, 1765, 1, 92, 1) == 154786
+    assert invoiced(14999, 436, 1, 18, 0) == 15106
+    assert invoiced(190741, 727, 0, 397, 1) == 202248
+    assert invoiced(110547, 601, 2, 17, 1) == 114647
+}
+
+test "invoiced cases 26 to 50" {
+    assert invoiced(234652, 74, 1, 421, 1) == 233366
+    assert invoiced(83793, 23, 2, 17, 1) == 81580
+    assert invoiced(74, 719, 2, 25, 1) == 79
+    assert invoiced(165625, 2291, 0, 48, 1) == 202832
+    assert invoiced(206740, 657, 1, 212, 1) == 217126
+    assert invoiced(4000, 33, 2, 1, 1) == 3923
+    assert invoiced(7, 1423, 2, 13, 0) == 8
+    assert invoiced(96, 14, 1, 261, 1) == 96
+    assert invoiced(15, 450, 1, 399, 1) == 16
+    assert invoiced(91876, 48, 2, 76, 0) == 85685
+    assert invoiced(17, 1753, 0, 341, 0) == 20
+    assert invoiced(26, 167, 0, 41, 0) == 26
+    assert invoiced(101, 877, 2, 251, 1) == 110
+    assert invoiced(21, 751, 2, 242, 0) == 23
+    assert invoiced(20668, 226, 2, 228, 1) == 20079
+    assert invoiced(75000, 99, 1, 140, 1) == 73569
+    assert invoiced(59524, 451, 2, 377, 1) == 59098
+    assert invoiced(81624, 1502, 2, 48, 1) == 91123
+    assert invoiced(14, 1994, 2, 3, 1) == 17
+    assert invoiced(599, 1573, 1, 12, 1) == 682
+    assert invoiced(81, 99, 1, 49, 1) == 82
+    assert invoiced(199, 33, 2, 410, 0) == 200
+    assert invoiced(13, 345, 0, 8, 1) == 13
+    assert invoiced(2, 2226, 1, 70, 1) == 2
+    assert invoiced(150799, 2521, 2, 409, 1) == 183807
+}
+
+test "invoiced cases 51 to 64" {
+    assert invoiced(95, 224, 1, 28, 0) == 97
+    assert invoiced(119923, 652, 1, 149, 1) == 125296
+    assert invoiced(88661, 161, 2, 7, 1) == 88259
+    assert invoiced(17, 80, 0, 116, 1) == 17
+    assert invoiced(3, 49, 0, 5, 1) == 3
+    assert invoiced(89999, 2539, 2, 147, 0) == 104198
+    assert invoiced(76, 226, 1, 114, 1) == 78
+    assert invoiced(138292, 1672, 1, 304, 0) == 154061
+    assert invoiced(89999, 7, 0, 38, 1) == 89462
+    assert invoiced(53553, 12, 2, 272, 0) == 47955
+    assert invoiced(274966, 48, 1, 115, 1) == 273979
+    assert invoiced(154, 1413, 2, 25, 1) == 176
+    assert invoiced(4001, 14, 1, 251, 1) == 3856
+    assert invoiced(238399, 2703, 2, 18, 1) == 299790
+}
+
+test "route_invoice cases 1 to 25" {
+    assert route_invoice(36, 13, 0, 1, 118, 0, 1, 209) == 822
+    assert route_invoice(151, 80, 1, 1, 269, 1, 2, 12) == 3497
+    assert route_invoice(1593, 251, 1, 1, 226, 1, 1, 79) == 11766
+    assert route_invoice(750, 75, 1, 1, 155, 1, 0, 450) == 5971
+    assert route_invoice(587, 17, 0, 1, 181, 1, 2, 145) == 3607
+    assert route_invoice(1334, 35, 0, 1, 99, 1, 2, 114) == 6691
+    assert route_invoice(992, 23, 1, 1, 199, 0, 1, 449) == 6100
+    assert route_invoice(49, 423, 1, 1, 81, 1, 1, 13) == 8026
+    assert route_invoice(1426, 199, 1, 0, 200, 1, 2, 21) == 8445
+    assert route_invoice(47, 57, 1, 1, 326, 0, 1, 224) == 2799
+    assert route_invoice(15, 427, 1, 1, 200, 1, 1, 123) == 8107
+    assert route_invoice(142, 6, 1, 0, 287, 0, 2, 8) == 1923
+    assert route_invoice(8, 75, 1, 1, 296, 0, 1, 226) == 2897
+    assert route_invoice(96, 79, 1, 0, 95, 1, 0, 251) == 2547
+    assert route_invoice(642, 313, 1, 0, 319, 1, 1, 395) == 7809
+    assert route_invoice(76, 452, 1, 1, 79, 1, 1, 26) == 8624
+    assert route_invoice(335, 500, 1, 1, 101, 1, 1, 127) == 10375
+    assert route_invoice(250, 204, 1, 1, 296, 0, 1, 156) == 6443
+    assert route_invoice(1158, 126, 1, 1, 329, 0, 2, 245) == 8864
+    assert route_invoice(156, 119, 1, 1, 270, 1, 1, 225) == 4131
+    assert route_invoice(156, 117, 0, 0, 198, 1, 2, 190) == 2682
+    assert route_invoice(1503, 314, 1, 0, 249, 1, 2, 19) == 10409
+    assert route_invoice(250, 5, 1, 1, 62, 0, 2, 7) == 2547
+    assert route_invoice(316, 51, 1, 1, 199, 1, 2, 96) == 3676
+    assert route_invoice(750, 224, 1, 1, 96, 0, 1, 421) == 8051
+}
+
+test "route_invoice cases 26 to 50" {
+    assert route_invoice(249, 23, 1, 1, 94, 1, 1, 6) == 2821
+    assert route_invoice(750, 6, 0, 1, 199, 1, 2, 11) == 4632
+    assert route_invoice(471, 384, 0, 1, 146, 1, 1, 74) == 9075
+    assert route_invoice(1084, 362, 1, 0, 306, 1, 2, 322) == 9482
+    assert route_invoice(115, 17, 1, 1, 101, 1, 2, 195) == 1943
+    assert route_invoice(291, 251, 0, 1, 79, 1, 0, 360) == 5855
+    assert route_invoice(115, 49, 1, 1, 224, 1, 2, 94) == 2728
+    assert route_invoice(53, 94, 1, 0, 115, 1, 1, 426) == 2435
+    assert route_invoice(51, 117, 1, 1, 100, 0, 1, 154) == 3387
+    assert route_invoice(895, 259, 1, 1, 116, 1, 1, 7) == 9282
+    assert route_invoice(7, 8, 0, 1, 96, 1, 1, 427) == 692
+    assert route_invoice(33, 184, 0, 1, 251, 1, 2, 81) == 3547
+    assert route_invoice(18, 168, 1, 1, 116, 1, 0, 155) == 4053
+    assert route_invoice(13, 201, 0, 1, 75, 1, 0, 96) == 3677
+    assert route_invoice(151, 23, 1, 0, 249, 1, 1, 65) == 2005
+    assert route_invoice(1370, 251, 1, 1, 225, 1, 2, 47) == 10991
+    assert route_invoice(349, 187, 1, 1, 251, 1, 2, 200) == 5852
+    assert route_invoice(99, 321, 0, 1, 68, 0, 2, 249) == 5907
+    assert route_invoice(201, 18, 1, 0, 120, 0, 2, 25) == 2109
+    assert route_invoice(930, 159, 0, 1, 100, 1, 2, 389) == 7323
+    assert route_invoice(147, 90, 1, 1, 286, 0, 1, 449) == 3906
+    assert route_invoice(20, 173, 1, 1, 200, 1, 0, 139) == 4225
+    assert route_invoice(84, 31, 1, 0, 250, 0, 2, 96) == 1902
+    assert route_invoice(20, 499, 1, 1, 226, 1, 2, 328) == 9121
+    assert route_invoice(1555, 251, 1, 1, 327, 1, 0, 14) == 12389
+}
+
+test "route_invoice cases 51 to 64" {
+    assert route_invoice(1326, 24, 1, 1, 79, 1, 2, 94) == 6557
+    assert route_invoice(11, 33, 1, 1, 274, 1, 1, 16) == 1946
+    assert route_invoice(939, 19, 1, 1, 319, 1, 2, 245) == 5606
+    assert route_invoice(211, 101, 1, 1, 94, 0, 2, 19) == 3965
+    assert route_invoice(1547, 475, 1, 1, 79, 1, 1, 79) == 14244
+    assert route_invoice(1021, 1, 1, 0, 289, 1, 0, 71) == 4933
+    assert route_invoice(436, 80, 1, 1, 281, 0, 2, 154) == 4918
+    assert route_invoice(600, 469, 1, 1, 301, 0, 1, 19) == 12892
+    assert route_invoice(834, 138, 1, 0, 81, 1, 2, 80) == 5664
+    assert route_invoice(114, 95, 0, 1, 225, 1, 2, 19) == 2820
+    assert route_invoice(1358, 114, 1, 0, 78, 1, 1, 17) == 7050
+    assert route_invoice(15, 21, 1, 1, 95, 0, 1, 114) == 1582
+    assert route_invoice(1008, 42, 0, 1, 224, 0, 1, 49) == 6641
+    assert route_invoice(560, 477, 1, 1, 117, 0, 2, 16) == 11035
+}
+
+test "hub_invoice cases 1 to 25" {
+    assert hub_invoice(95, 206, 1, 3, 65, 2, 1, 391) == 64259
+    assert hub_invoice(5, 266, 1, 14, 12, 1, 1, 26) == 4324
+    assert hub_invoice(17, 236, 1, 21, 23, 0, 0, 169) == 5976
+    assert hub_invoice(69, 145, 1, 21, 55, 2, 0, 81) == 38074
+    assert hub_invoice(20, 156, 1, 13, 11, 2, 1, 226) == 4987
+    assert hub_invoice(72, 93, 0, 6, 75, 1, 1, 275) == 59938
+    assert hub_invoice(33, 17, 1, 16, 5, 1, 1, 94) == 3867
+    assert hub_invoice(33, 115, 1, 19, 23, 2, 1, 76) == 13441
+    assert hub_invoice(12, 301, 1, 5, 17, 2, 1, 235) == 6418
+    assert hub_invoice(80, 51, 1, 5, 80, 2, 1, 30) == 65280
+    assert hub_invoice(84, 341, 1, 20, 21, 1, 1, 32) == 25925
+    assert hub_invoice(23, 11, 0, 4, 74, 1, 1, 3) == 35461
+    assert hub_invoice(85, 5, 1, 3, 79, 2, 0, 87) == 63108
+    assert hub_invoice(94, 80, 1, 17, 13, 2, 1, 8) == 17168
+    assert hub_invoice(76, 290, 1, 7, 32, 0, 1, 3) == 40470
+    assert hub_invoice(4, 393, 1, 19, 22, 2, 1, 23) == 6503
+    assert hub_invoice(81, 134, 1, 3, 7, 2, 1, 357) == 10128
+    assert hub_invoice(100, 100, 0, 13, 23, 1, 1, 8) == 28915
+    assert hub_invoice(96, 180, 1, 22, 11, 0, 1, 19) == 18237
+    assert hub_invoice(4, 446, 1, 1, 12, 1, 1, 67) == 5191
+    assert hub_invoice(93, 296, 1, 23, 76, 2, 1, 187) == 65720
+    assert hub_invoice(4, 157, 1, 18, 48, 2, 0, 200) == 2794
+    assert hub_invoice(62, 65, 0, 17, 49, 0, 0, 22) == 32266
+    assert hub_invoice(76, 250, 1, 17, 81, 0, 1, 381) == 65558
+    assert hub_invoice(32, 38, 1, 11, 50, 0, 1, 5) == 30877
+}
+
+test "hub_invoice cases 26 to 50" {
+    assert hub_invoice(18, 89, 1, 17, 26, 2, 1, 56) == 10330
+    assert hub_invoice(99, 13, 1, 6, 12, 1, 1, 278) == 15326
+    assert hub_invoice(22, 26, 1, 8, 6, 2, 1, 155) == 3201
+    assert hub_invoice(71, 374, 1, 16, 1, 2, 1, 189) == 6769
+    assert hub_invoice(13, 176, 1, 17, 18, 2, 1, 6) == 6909
+    assert hub_invoice(86, 476, 1, 7, 41, 2, 1, 342) == 51970
+    assert hub_invoice(26, 362, 1, 18, 48, 0, 1, 226) == 27203
+    assert hub_invoice(24, 253, 1, 18, 40, 2, 1, 116) == 18872
+    assert hub_invoice(75, 357, 1, 11, 16, 1, 1, 155) == 16976
+    assert hub_invoice(6, 41, 1, 6, 11, 1, 0, 81) == 1004
+    assert hub_invoice(51, 100, 1, 3, 38, 1, 1, 375) == 31334
+    assert hub_invoice(43, 240, 0, 22, 33, 0, 0, 322) == 14812
+    assert hub_invoice(26, 7, 1, 21, 54, 1, 1, 398) == 27061
+    assert hub_invoice(65, 13, 1, 1, 6, 1, 0, 47) == 6199
+    assert hub_invoice(94, 451, 1, 15, 13, 1, 1, 5) == 18862
+    assert hub_invoice(89, 6, 1, 17, 21, 2, 1, 377) == 24289
+    assert hub_invoice(6, 365, 0, 17, 86, 2, 0, 311) == 7651
+    assert hub_invoice(8, 291, 1, 1, 86, 2, 1, 230) == 22000
+    assert hub_invoice(38, 407, 1, 20, 20, 2, 1, 324) == 13268
+    assert hub_invoice(48, 32, 1, 13, 24, 2, 0, 259) == 9182
+    assert hub_invoice(96, 180, 1, 5, 8, 1, 1, 316) == 12988
+    assert hub_invoice(11, 233, 1, 19, 26, 2, 1, 251) == 8224
+    assert hub_invoice(83, 1, 1, 17, 18, 1, 1, 156) == 19655
+    assert hub_invoice(13, 16, 1, 19, 76, 2, 0, 407) == 11660
+    assert hub_invoice(4, 163, 1, 12, 27, 0, 1, 249) == 6403
+}
+
+test "hub_invoice cases 51 to 64" {
+    assert hub_invoice(26, 197, 0, 6, 7, 0, 1, 20) == 4140
+    assert hub_invoice(33, 42, 1, 23, 28, 0, 1, 199) == 17938
+    assert hub_invoice(57, 495, 1, 22, 20, 0, 1, 116) == 21506
+    assert hub_invoice(95, 235, 1, 2, 73, 0, 1, 200) == 67940
+    assert hub_invoice(63, 94, 1, 21, 31, 1, 1, 7) == 31328
+    assert hub_invoice(38, 458, 1, 7, 81, 1, 0, 96) == 35544
+    assert hub_invoice(73, 5, 1, 6, 76, 1, 1, 38) == 65605
+    assert hub_invoice(48, 50, 1, 13, 26, 2, 0, 249) == 10216
+    assert hub_invoice(2, 64, 0, 3, 3, 0, 1, 357) == 886
+    assert hub_invoice(24, 451, 1, 15, 21, 1, 1, 31) == 11663
+    assert hub_invoice(16, 356, 0, 12, 8, 2, 1, 212) == 3688
+    assert hub_invoice(50, 2, 1, 1, 21, 1, 1, 17) == 16902
+    assert hub_invoice(94, 201, 0, 14, 48, 1, 0, 7) == 44930
+    assert hub_invoice(53, 114, 1, 16, 21, 1, 1, 7) == 18080
+}
+
+test "cod_deposit cases 1 to 25" {
+    assert cod_deposit(450, 1, 1) == 113
+    assert cod_deposit(337847, 2, 1) == 57434
+    assert cod_deposit(155, 1, 0) == 31
+    assert cod_deposit(236720, 2, 1) == 40243
+    assert cod_deposit(394063, 2, 1) == 66991
+    assert cod_deposit(38, 2, 1) == 7
+    assert cod_deposit(829776, 2, 1) == 141062
+    assert cod_deposit(101, 1, 1) == 26
+    assert cod_deposit(32, 1, 1) == 8
+    assert cod_deposit(110576, 1, 1) == 27644
+    assert cod_deposit(100, 1, 0) == 20
+    assert cod_deposit(193838, 1, 1) == 48460
+    assert cod_deposit(79999, 2, 1) == 13600
+    assert cod_deposit(155, 2, 0) == 19
+    assert cod_deposit(945697, 1, 1) == 150000
+    assert cod_deposit(481018, 0, 1) == 144306
+    assert cod_deposit(250, 2, 0) == 30
+    assert cod_deposit(500, 2, 1) == 85
+    assert cod_deposit(116, 2, 1) == 20
+    assert cod_deposit(777419, 0, 1) == 150000
+    assert cod_deposit(49, 1, 1) == 13
+    assert cod_deposit(39745, 1, 1) == 9937
+    assert cod_deposit(5, 2, 1) == 1
+    assert cod_deposit(122874, 2, 0) == 14745
+    assert cod_deposit(813778, 2, 0) == 97654
+}
+
+test "cod_deposit cases 26 to 50" {
+    assert cod_deposit(600, 1, 1) == 150
+    assert cod_deposit(2, 0, 1) == 1
+    assert cod_deposit(32, 2, 1) == 6
+    assert cod_deposit(89999, 0, 0) == 22500
+    assert cod_deposit(464064, 2, 1) == 78891
+    assert cod_deposit(975176, 2, 1) == 150000
+    assert cod_deposit(74153, 1, 1) == 18539
+    assert cod_deposit(20, 0, 0) == 5
+    assert cod_deposit(89999, 2, 1) == 15300
+    assert cod_deposit(645955, 1, 0) == 129191
+    assert cod_deposit(101, 2, 0) == 13
+    assert cod_deposit(226, 0, 1) == 68
+    assert cod_deposit(155, 1, 1) == 39
+    assert cod_deposit(751, 1, 1) == 188
+    assert cod_deposit(81, 2, 1) == 14
+    assert cod_deposit(26, 0, 1) == 8
+    assert cod_deposit(96, 2, 1) == 17
+    assert cod_deposit(974622, 0, 1) == 150000
+    assert cod_deposit(442208, 1, 1) == 110552
+    assert cod_deposit(200, 2, 1) == 34
+    assert cod_deposit(6, 0, 1) == 2
+    assert cod_deposit(116, 1, 1) == 29
+    assert cod_deposit(89999, 1, 0) == 18000
+    assert cod_deposit(226, 1, 1) == 57
+    assert cod_deposit(11, 1, 1) == 3
+}
+
+test "cod_deposit cases 51 to 64" {
+    assert cod_deposit(731002, 1, 1) == 150000
+    assert cod_deposit(986686, 1, 1) == 150000
+    assert cod_deposit(749, 1, 1) == 188
+    assert cod_deposit(870503, 2, 1) == 147986
+    assert cod_deposit(262435, 2, 1) == 44614
+    assert cod_deposit(461292, 1, 1) == 115323
+    assert cod_deposit(500, 1, 1) == 125
+    assert cod_deposit(6, 1, 1) == 2
+    assert cod_deposit(155, 2, 1) == 27
+    assert cod_deposit(122406, 1, 0) == 24482
+    assert cod_deposit(47481, 2, 1) == 8072
+    assert cod_deposit(80000, 2, 1) == 13600
+    assert cod_deposit(51, 2, 0) == 7
+    assert cod_deposit(845632, 2, 1) == 143758
+}
+
+test "open_amount cases 1 to 25" {
+    assert open_amount(225, 115, 166139) == 0
+    assert open_amount(112885, 14999, 4) == 97882
+    assert open_amount(111186, 79999, 225289) == 0
+    assert open_amount(114565, 749, 30028) == 83788
+    assert open_amount(50, 114, 80) == 0
+    assert open_amount(79, 182660, 182806) == 0
+    assert open_amount(80001, 62206, 14999) == 2796
+    assert open_amount(118532, 51, 108930) == 9551
+    assert open_amount(192921, 259473, 751) == 0
+    assert open_amount(50, 208144, 100) == 0
+    assert open_amount(212591, 291210, 37868) == 0
+    assert open_amount(11, 162235, 74769) == 0
+    assert open_amount(200982, 74, 26) == 200882
+    assert open_amount(74152, 15001, 6) == 59145
+    assert open_amount(211825, 79, 89999) == 121747
+    assert open_amount(270962, 23, 500) == 270439
+    assert open_amount(128558, 99, 241) == 128218
+    assert open_amount(13, 144738, 4000) == 0
+    assert open_amount(38, 191765, 11) == 0
+    assert open_amount(265557, 61387, 2) == 204168
+    assert open_amount(154369, 82733, 75000) == 0
+    assert open_amount(15, 97277, 599) == 0
+    assert open_amount(751, 76, 50) == 625
+    assert open_amount(101, 233529, 7) == 0
+    assert open_amount(79, 257469, 50) == 0
+}
+
+test "open_amount cases 26 to 50" {
+    assert open_amount(44429, 293570, 74999) == 0
+    assert open_amount(104757, 249, 266941) == 0
+    assert open_amount(251, 49, 222327) == 0
+    assert open_amount(69083, 241430, 501) == 0
+    assert open_amount(100, 499, 171953) == 0
+    assert open_amount(23, 22, 209473) == 0
+    assert open_amount(133129, 449, 128521) == 4159
+    assert open_amount(109674, 450, 225) == 108999
+    assert open_amount(15000, 110952, 162949) == 0
+    assert open_amount(144765, 26, 84311) == 60428
+    assert open_amount(89999, 209731, 500) == 0
+    assert open_amount(80000, 115, 297252) == 0
+    assert open_amount(50, 449, 64678) == 0
+    assert open_amount(111506, 99, 32) == 111375
+    assert open_amount(13, 3999, 8) == 0
+    assert open_amount(14999, 60911, 74) == 0
+    assert open_amount(47006, 299837, 240627) == 0
+    assert open_amount(252980, 249, 249) == 252482
+    assert open_amount(208890, 116, 151066) == 57708
+    assert open_amount(99324, 84472, 27543) == 0
+    assert open_amount(27832, 115, 152330) == 0
+    assert open_amount(196217, 14, 3148) == 193055
+    assert open_amount(171069, 284282, 120307) == 0
+    assert open_amount(450, 200, 74999) == 0
+    assert open_amount(103868, 22, 201) == 103645
+}
+
+test "open_amount cases 51 to 64" {
+    assert open_amount(23, 209527, 4) == 0
+    assert open_amount(158790, 2, 599) == 158189
+    assert open_amount(282238, 144081, 501) == 137656
+    assert open_amount(90701, 79, 15895) == 74727
+    assert open_amount(3907, 80000, 74999) == 0
+    assert open_amount(238185, 4372, 38) == 233775
+    assert open_amount(501, 90001, 155) == 0
+    assert open_amount(47, 225704, 38748) == 0
+    assert open_amount(90001, 208600, 12) == 0
+    assert open_amount(247718, 110577, 5) == 137136
+    assert open_amount(199793, 265315, 151969) == 0
+    assert open_amount(197463, 19713, 15000) == 162750
+    assert open_amount(25, 23966, 92415) == 0
+    assert open_amount(291010, 184079, 750) == 106181
+}
+
+test "cashback cases 1 to 25" {
+    assert cashback(76, 13, 67509) == 67446
+    assert cashback(79, 50738, 20) == 50679
+    assert cashback(115, 100, 31) == 16
+    assert cashback(502, 180781, 48) == 180327
+    assert cashback(114, 4, 22323) == 22213
+    assert cashback(95, 5499, 4001) == 9405
+    assert cashback(98146, 11094, 25) == 0
+    assert cashback(99, 64713, 241398) == 306012
+    assert cashback(23, 243428, 61990) == 305395
+    assert cashback(93699, 19178, 22755) == 0
+    assert cashback(101, 108974, 14999) == 123872
+    assert cashback(122692, 200, 255408) == 132916
+    assert cashback(1, 158338, 12) == 158349
+    assert cashback(116795, 80495, 215633) == 179333
+    assert cashback(298744, 208036, 292847) == 202139
+    assert cashback(22865, 217660, 202611) == 397406
+    assert cashback(43135, 160521, 50) == 117436
+    assert cashback(219036, 50, 114887) == 0
+    assert cashback(225, 251601, 80000) == 331376
+    assert cashback(32, 52523, 14999) == 67490
+    assert cashback(215795, 210173, 287342) == 281720
+    assert cashback(184125, 190442, 224) == 6541
+    assert cashback(26, 104148, 114606) == 218728
+    assert cashback(149341, 17498, 124548) == 0
+    assert cashback(12, 200, 80001) == 80189
+}
+
+test "cashback cases 26 to 50" {
+    assert cashback(450, 249, 158861) == 158660
+    assert cashback(18, 74999, 96) == 75077
+    assert cashback(8, 46889, 7) == 46888
+    assert cashback(600, 33, 228151) == 227584
+    assert cashback(232614, 131322, 114) == 0
+    assert cashback(28598, 19, 7) == 0
+    assert cashback(288062, 43186, 750) == 0
+    assert cashback(31009, 142282, 164634) == 275907
+    assert cashback(198372, 250, 226) == 0
+    assert cashback(168501, 247474, 224) == 79197
+    assert cashback(288400, 225, 49) == 0
+    assert cashback(200, 80000, 161069) == 240869
+    assert cashback(255080, 160290, 104808) == 10018
+    assert cashback(79999, 298521, 200) == 218722
+    assert cashback(13, 90001, 101) == 90089
+    assert cashback(267318, 155, 224) == 0
+    assert cashback(15001, 255265, 54480) == 294744
+    assert cashback(251, 41633, 95) == 41477
+    assert cashback(80000, 75000, 252881) == 247881
+    assert cashback(25, 4, 499) == 478
+    assert cashback(241630, 266238, 15000) == 39608
+    assert cashback(8, 167606, 90000) == 257598
+    assert cashback(258135, 155, 24058) == 0
+    assert cashback(267027, 156, 97379) == 0
+    assert cashback(7, 14227, 12) == 14232
+}
+
+test "cashback cases 51 to 64" {
+    assert cashback(191554, 200801, 76) == 9323
+    assert cashback(4, 51760, 222270) == 274026
+    assert cashback(269567, 155, 287656) == 18244
+    assert cashback(42953, 91372, 80) == 48499
+    assert cashback(4, 49500, 2) == 49498
+    assert cashback(13, 160905, 226) == 161118
+    assert cashback(299221, 45992, 14785) == 0
+    assert cashback(126894, 230238, 4001) == 107345
+    assert cashback(155, 222492, 176796) == 399133
+    assert cashback(234977, 13, 148986) == 0
+    assert cashback(48369, 229203, 50478) == 231312
+    assert cashback(26, 201430, 138570) == 339974
+    assert cashback(2, 25, 154) == 177
+    assert cashback(89999, 260032, 24883) == 194916
+}
+
+test "return_credit cases 1 to 25" {
+    assert return_credit(84924, 12, 23) == 84849
+    assert return_credit(15001, 5, 5) == 14926
+    assert return_credit(75, 47, 16) == 0
+    assert return_credit(158705, 6, 18) == 158630
+    assert return_credit(47384, 50, 82) == 47309
+    assert return_credit(68348, 24, 81) == 68273
+    assert return_credit(75649, 24, 31) == 75574
+    assert return_credit(449, 33, 1) == 0
+    assert return_credit(450, 21, 49) == 375
+    assert return_credit(15, 17, 40) == 0
+    assert return_credit(8150, 33, 48) == 8075
+    assert return_credit(99, 90, 12) == 0
+    assert return_credit(14, 81, 64) == 0
+    assert return_credit(81649, 98, 31) == 25752
+    assert return_credit(200, 46, 53) == 125
+    assert return_credit(221704, 89, 38) == 94585
+    assert return_credit(130242, 8, 13) == 130167
+    assert return_credit(14999, 99, 8) == 1137
+    assert return_credit(95, 16, 37) == 20
+    assert return_credit(224, 44, 66) == 149
+    assert return_credit(25, 41, 51) == 0
+    assert return_credit(132344, 11, 13) == 132269
+    assert return_credit(205843, 52, 13) == 51385
+    assert return_credit(199, 21, 100) == 124
+    assert return_credit(3999, 3, 2) == 2591
+}
+
+test "return_credit cases 26 to 50" {
+    assert return_credit(19, 15, 61) == 0
+    assert return_credit(298377, 94, 19) == 60235
+    assert return_credit(1, 75, 8) == 0
+    assert return_credit(4001, 15, 31) == 3926
+    assert return_credit(500, 36, 95) == 425
+    assert return_credit(90001, 6, 14) == 89926
+    assert return_credit(206654, 47, 50) == 206579
+    assert return_credit(13547, 80, 66) == 11101
+    assert return_credit(6, 38, 25) == 0
+    assert return_credit(145490, 38, 47) == 145415
+    assert return_credit(137284, 12, 11) == 125768
+    assert return_credit(266087, 63, 15) == 63279
+    assert return_credit(14, 99, 44) == 0
+    assert return_credit(272528, 14, 19) == 272453
+    assert return_credit(259581, 12, 86) == 259506
+    assert return_credit(116, 88, 3) == 0
+    assert return_credit(261051, 41, 36) == 229140
+    assert return_credit(234982, 47, 15) == 74919
+    assert return_credit(26, 76, 94) == 0
+    assert return_credit(751, 94, 20) == 84
+    assert return_credit(35057, 78, 49) == 21947
+    assert return_credit(5, 85, 40) == 0
+    assert return_credit(79802, 5, 2) == 31845
+    assert return_credit(15, 17, 100) == 0
+    assert return_credit(26, 76, 13) == 0
+}
+
+test "return_credit cases 51 to 64" {
+    assert return_credit(67135, 52, 17) == 21872
+    assert return_credit(80634, 74, 76) == 80559
+    assert return_credit(25, 49, 14) == 0
+    assert return_credit(278191, 86, 63) == 203716
+    assert return_credit(80045, 48, 23) == 38279
+    assert return_credit(99, 94, 6) == 0
+    assert return_credit(114, 79, 42) == 0
+    assert return_credit(141755, 36, 3) == 11737
+    assert return_credit(206685, 21, 47) == 206610
+    assert return_credit(92465, 13, 81) == 92390
+    assert return_credit(230494, 79, 5) == 14513
+    assert return_credit(237116, 26, 33) == 237041
+    assert return_credit(17, 99, 1) == 0
+    assert return_credit(91779, 20, 72) == 91704
+}
+
+test "residual cases 1 to 25" {
+    assert residual(599, 49, 12, 200) == 328
+    assert residual(241525, 5, 96, 45268) == -45193
+    assert residual(226, 96, 99, 123473) == -123398
+    assert residual(250, 59, 50, 200) == -86
+    assert residual(163243, 25, 75, 12) == 63
+    assert residual(145421, 18, 72, 199249) == -199174
+    assert residual(206653, 80, 11, 21) == 178293
+    assert residual(289320, 86, 82, 200166) == -186634
+    assert residual(90001, 26, 67, 124182) == -124107
+    assert residual(3, 12, 20, 254789) == -254786
+    assert residual(206973, 2, 81, 299300) == -299225
+    assert residual(93406, 18, 39, 249) == -174
+    assert residual(101, 13, 35, 70300) == -70225
+    assert residual(23, 65, 63, 7) == 16
+    assert residual(90000, 7, 2, 80) == 64281
+    assert residual(72693, 6, 18, 23) == 52
+    assert residual(251873, 97, 49, 271428) == -146714
+    assert residual(21, 84, 76, 48041) == -48020
+    assert residual(21, 50, 81, 90001) == -89980
+    assert residual(17, 6, 8, 199) == -182
+    assert residual(451, 90, 13, 50) == 401
+    assert residual(66390, 33, 75, 7320) == -7245
+    assert residual(13327, 100, 19, 74999) == -64129
+    assert residual(100, 79, 97, 132615) == -132540
+    assert residual(75000, 49, 9, 74999) == -13699
+}
+
+test "residual cases 26 to 50" {
+    assert residual(599, 14, 49, 128995) == -128920
+    assert residual(6, 81, 8, 153357) == -153351
+    assert residual(145124, 48, 38, 182774) == -152464
+    assert residual(186093, 73, 100, 90001) == -89926
+    assert residual(245863, 80, 88, 293480) == -293405
+    assert residual(201, 82, 99, 60030) == -59955
+    assert residual(60878, 3, 2, 155) == 20213
+    assert residual(750, 9, 67, 115608) == -115533
+    assert residual(22937, 45, 71, 749) == -674
+    assert residual(116, 58, 16, 214991) == -214875
+    assert residual(27404, 3, 75, 75001) == -74926
+    assert residual(279506, 36, 16, 17) == 155340
+    assert residual(94647, 19, 11, 33392) == 6535
+    assert residual(33, 98, 59, 228368) == -228335
+    assert residual(53345, 97, 48, 80) == 26943
+    assert residual(293633, 18, 8, 143810) == 19395
+    assert residual(137539, 21, 26, 78956) == -78881
+    assert residual(217202, 99, 91, 89354) == -71727
+    assert residual(155, 20, 13, 214722) == -214592
+    assert residual(75001, 89, 11, 57247) == 8560
+    assert residual(21, 12, 35, 251) == -230
+    assert residual(271552, 51, 19, 95) == 170366
+    assert residual(167758, 14, 49, 48505) == -48430
+    assert residual(75001, 1, 19, 116) == -41
+    assert residual(261460, 47, 18, 99) == 161303
+}
+
+test "residual cases 51 to 64" {
+    assert residual(252497, 75, 3, 217831) == 24642
+    assert residual(749, 23, 81, 209984) == -209909
+    assert residual(451, 28, 18, 25224) == -24987
+    assert residual(601, 11, 15, 251) == -176
+    assert residual(15000, 89, 32, 25312) == -15630
+    assert residual(22863, 49, 4, 42450) == -21378
+    assert residual(5, 4, 14, 44699) == -44694
+    assert residual(6399, 45, 81, 230939) == -230864
+    assert residual(74, 75, 25, 199) == -125
+    assert residual(750, 51, 22, 64718) == -64216
+    assert residual(24, 34, 79, 12) == 12
+    assert residual(15001, 53, 33, 167698) == -161962
+    assert residual(94, 2, 18, 93610) == -93535
+    assert residual(499, 76, 92, 50) == 25
+}
+
+test "split_bill cases 1 to 25" {
+    assert split_bill(68389, 18, 19) == 0
+    assert split_bill(243651, 7, 5) == 34807
+    assert split_bill(599, 12, 2) == 50
+    assert split_bill(26, 5, 19) == 0
+    assert split_bill(119738, 15, 8) == 7982
+    assert split_bill(15, 16, 15) == 0
+    assert split_bill(601, 3, 19) == 0
+    assert split_bill(8, 16, 12) == 0
+    assert split_bill(57763, 15, 9) == 3851
+    assert split_bill(23, 1, 1) == 0
+    assert split_bill(198120, 13, 12) == 15240
+    assert split_bill(176526, 12, 5) == 14711
+    assert split_bill(19, 15, 0) == 2
+    assert split_bill(599, 10, 16) == 0
+    assert split_bill(749, 4, 3) == 187
+    assert split_bill(103833, 18, 17) == 5768
+    assert split_bill(79999, 12, 18) == 0
+    assert split_bill(76, 20, 18) == 3
+    assert split_bill(288519, 18, 17) == 16028
+    assert split_bill(48, 16, 17) == 0
+    assert split_bill(154, 8, 6) == 19
+    assert split_bill(31110, 1, 11) == 0
+    assert split_bill(75, 6, 11) == 0
+    assert split_bill(46493, 11, 2) == 4227
+    assert split_bill(214714, 1, 18) == 0
+}
+
+test "split_bill cases 26 to 50" {
+    assert split_bill(599, 1, 10) == 0
+    assert split_bill(15001, 1, 4) == 0
+    assert split_bill(225, 19, 16) == 11
+    assert split_bill(207483, 20, 1) == 10375
+    assert split_bill(19, 9, 12) == 0
+    assert split_bill(64775, 7, 4) == 9253
+    assert split_bill(25181, 18, 10) == 1399
+    assert split_bill(80001, 15, 18) == 0
+    assert split_bill(86296, 4, 17) == 0
+    assert split_bill(129602, 13, 4) == 9970
+    assert split_bill(4000, 19, 2) == 211
+    assert split_bill(12, 11, 4) == 1
+    assert split_bill(243766, 5, 3) == 48753
+    assert split_bill(3198, 11, 14) == 0
+    assert split_bill(189226, 2, 14) == 0
+    assert split_bill(195483, 8, 18) == 0
+    assert split_bill(195388, 15, 7) == 13026
+    assert split_bill(86629, 6, 15) == 0
+    assert split_bill(58410, 7, 14) == 0
+    assert split_bill(15000, 4, 11) == 0
+    assert split_bill(38, 2, 2) == 0
+    assert split_bill(21, 17, 9) == 1
+    assert split_bill(75, 20, 1) == 4
+    assert split_bill(276934, 20, 6) == 13847
+    assert split_bill(47, 8, 18) == 0
+}
+
+test "split_bill cases 51 to 64" {
+    assert split_bill(154, 18, 10) == 8
+    assert split_bill(226, 17, 17) == 0
+    assert split_bill(95, 17, 10) == 5
+    assert split_bill(201801, 3, 12) == 0
+    assert split_bill(196684, 19, 7) == 10352
+    assert split_bill(256349, 13, 15) == 0
+    assert split_bill(59639, 20, 14) == 2982
+    assert split_bill(200, 17, 17) == 0
+    assert split_bill(250, 12, 9) == 21
+    assert split_bill(88304, 5, 15) == 0
+    assert split_bill(50, 3, 2) == 16
+    assert split_bill(155, 8, 11) == 0
+    assert split_bill(501, 10, 11) == 0
+    assert split_bill(128349, 3, 3) == 0
+}
+
+test "commission cases 1 to 25" {
+    assert commission(2, 68) == 1
+    assert commission(154, 100) == 154
+    assert commission(25, 96) == 24
+    assert commission(212652, 99) == 30000
+    assert commission(159319, 49) == 30000
+    assert commission(117661, 90) == 15000
+    assert commission(751, 40) == 300
+    assert commission(4, 13) == 1
+    assert commission(225468, 21) == 30000
+    assert commission(296608, 4) == 11864
+    assert commission(751, 96) == 721
+    assert commission(599, 65) == 389
+    assert commission(4, 2) == 0
+    assert commission(67300, 1) == 673
+    assert commission(268619, 43) == 30000
+    assert commission(49, 0) == 0
+    assert commission(51, 96) == 49
+    assert commission(289301, 15) == 30000
+    assert commission(259714, 67) == 30000
+    assert commission(11, 8) == 1
+    assert commission(147837, 38) == 15000
+    assert commission(80001, 96) == 15000
+    assert commission(4000, 13) == 520
+    assert commission(20, 26) == 5
+    assert commission(81222, 25) == 15000
+}
+
+test "commission cases 26 to 50" {
+    assert commission(7, 23) == 2
+    assert commission(205729, 41) == 30000
+    assert commission(165680, 79) == 30000
+    assert commission(100266, 49) == 15000
+    assert commission(189503, 32) == 30000
+    assert commission(45751, 4) == 1830
+    assert commission(74999, 93) == 15000
+    assert commission(144159, 35) == 15000
+    assert commission(218664, 38) == 30000
+    assert commission(221850, 3) == 6656
+    assert commission(80000, 81) == 15000
+    assert commission(749, 55) == 412
+    assert commission(450, 33) == 149
+    assert commission(47, 80) == 38
+    assert commission(81566, 14) == 11419
+    assert commission(451, 15) == 68
+    assert commission(49, 49) == 24
+    assert commission(238341, 11) == 26218
+    assert commission(131206, 29) == 15000
+    assert commission(209908, 88) == 30000
+    assert commission(86083, 38) == 15000
+    assert commission(207444, 95) == 30000
+    assert commission(6, 45) == 3
+    assert commission(226, 43) == 97
+    assert commission(12, 17) == 2
+}
+
+test "commission cases 51 to 64" {
+    assert commission(90001, 22) == 15000
+    assert commission(263569, 75) == 30000
+    assert commission(226, 84) == 190
+    assert commission(251, 84) == 211
+    assert commission(2, 12) == 0
+    assert commission(296873, 48) == 30000
+    assert commission(278445, 93) == 30000
+    assert commission(600, 21) == 126
+    assert commission(4000, 17) == 680
+    assert commission(6, 52) == 3
+    assert commission(102855, 33) == 15000
+    assert commission(93824, 80) == 15000
+    assert commission(601, 8) == 48
+    assert commission(90001, 47) == 15000
+}
+
+test "driver_pay cases 1 to 25" {
+    assert driver_pay(587, 13, 1, 0, 155, 1, 25) == 2070
+    assert driver_pay(1163, 437, 1, 1, 101, 1, 13) == 9484
+    assert driver_pay(33, 156, 1, 1, 259, 0, 14) == 3201
+    assert driver_pay(100, 20, 0, 1, 249, 1, 23) == 949
+    assert driver_pay(907, 166, 1, 1, 200, 1, 12) == 6070
+    assert driver_pay(1193, 200, 1, 1, 79, 1, 19) == 6341
+    assert driver_pay(406, 261, 1, 1, 282, 1, 76) == 1554
+    assert driver_pay(19, 313, 0, 0, 105, 1, 38) == 2438
+    assert driver_pay(262, 304, 0, 1, 133, 1, 74) == 1507
+    assert driver_pay(47, 227, 0, 0, 221, 1, 43) == 1825
+    assert driver_pay(14, 7, 0, 0, 76, 0, 35) == 266
+    assert driver_pay(751, 201, 1, 1, 127, 0, 18) == 5747
+    assert driver_pay(750, 498, 1, 1, 96, 1, 73) == 2848
+    assert driver_pay(135, 74, 1, 0, 96, 1, 16) == 1964
+    assert driver_pay(831, 32, 1, 1, 203, 1, 95) == 238
+    assert driver_pay(848, 475, 1, 0, 79, 0, 22) == 6990
+    assert driver_pay(1101, 38, 0, 1, 80, 1, 19) == 4265
+    assert driver_pay(81, 60, 1, 0, 276, 1, 61) == 814
+    assert driver_pay(38, 224, 1, 0, 108, 0, 22) == 2888
+    assert driver_pay(429, 125, 1, 1, 290, 1, 18) == 3786
+    assert driver_pay(81, 268, 1, 1, 267, 1, 79) == 1105
+    assert driver_pay(16, 296, 1, 1, 225, 1, 84) == 849
+    assert driver_pay(16, 92, 1, 1, 292, 1, 69) == 803
+    assert driver_pay(97, 28, 1, 0, 232, 0, 96) == 71
+    assert driver_pay(81, 425, 1, 1, 150, 0, 11) == 6655
+}
+
+test "driver_pay cases 26 to 50" {
+    assert driver_pay(876, 17, 1, 0, 80, 1, 32) == 2603
+    assert driver_pay(950, 47, 1, 1, 100, 0, 49) == 2710
+    assert driver_pay(22, 499, 0, 1, 199, 1, 70) == 2182
+    assert driver_pay(48, 167, 1, 1, 267, 0, 41) == 2359
+    assert driver_pay(599, 99, 0, 1, 114, 0, 100) == 0
+    assert driver_pay(6, 243, 1, 1, 99, 1, 55) == 1993
+    assert driver_pay(256, 23, 0, 1, 81, 1, 25) == 1410
+    assert driver_pay(998, 476, 0, 1, 119, 0, 1) == 11081
+    assert driver_pay(115, 8, 1, 0, 116, 1, 18) == 1150
+    assert driver_pay(1263, 21, 1, 1, 101, 1, 20) == 4467
+    assert driver_pay(32, 51, 1, 0, 95, 1, 3) == 1642
+    assert driver_pay(14, 500, 1, 1, 140, 1, 41) == 4667
+    assert driver_pay(1026, 440, 1, 0, 114, 1, 15) == 7760
+    assert driver_pay(501, 202, 1, 0, 63, 1, 20) == 3791
+    assert driver_pay(22, 175, 1, 0, 92, 1, 76) == 724
+    assert driver_pay(451, 26, 1, 1, 199, 1, 33) == 2089
+    assert driver_pay(501, 1, 1, 1, 76, 1, 74) == 748
+    assert driver_pay(678, 76, 1, 1, 175, 0, 100) == 0
+    assert driver_pay(1311, 456, 1, 1, 233, 1, 6) == 11612
+    assert driver_pay(415, 12, 0, 0, 251, 1, 49) == 943
+    assert driver_pay(636, 312, 1, 1, 154, 1, 66) == 2718
+    assert driver_pay(601, 288, 1, 1, 197, 1, 20) == 6103
+    assert driver_pay(1260, 49, 0, 0, 114, 1, 80) == 1033
+    assert driver_pay(115, 49, 1, 0, 236, 1, 49) == 1051
+    assert driver_pay(31, 48, 1, 1, 200, 1, 32) == 1352
+}
+
+test "driver_pay cases 51 to 64" {
+    assert driver_pay(21, 23, 1, 1, 81, 1, 14) == 1209
+    assert driver_pay(826, 7, 1, 0, 76, 1, 75) == 908
+    assert driver_pay(844, 466, 0, 1, 225, 0, 27) == 8248
+    assert driver_pay(384, 212, 1, 1, 200, 0, 90) == 586
+    assert driver_pay(33, 297, 1, 0, 303, 1, 51) == 2275
+    assert driver_pay(1399, 138, 1, 0, 229, 0, 44) == 4078
+    assert driver_pay(249, 115, 1, 1, 127, 1, 13) == 3322
+    assert driver_pay(1501, 95, 1, 0, 98, 1, 25) == 4747
+    assert driver_pay(970, 32, 0, 1, 249, 1, 18) == 4144
+    assert driver_pay(268, 71, 1, 1, 251, 0, 48) == 1887
+    assert driver_pay(1410, 80, 1, 1, 312, 1, 24) == 5730
+    assert driver_pay(990, 250, 1, 1, 317, 0, 22) == 7167
+    assert driver_pay(18, 339, 1, 1, 74, 1, 50) == 2832
+    assert driver_pay(1408, 81, 1, 1, 101, 1, 14) == 5974
+}
+
+test "crew_pay cases 1 to 25" {
+    assert crew_pay(49, 249, 1, 0, 115, 1, 5, 11) == 0
+    assert crew_pay(13, 451, 1, 0, 225, 1, 17, 12) == 318
+    assert crew_pay(121, 201, 1, 1, 204, 1, 18, 7) == 214
+    assert crew_pay(8, 484, 1, 0, 76, 1, 11, 19) == 0
+    assert crew_pay(74, 33, 1, 1, 327, 1, 12, 8) == 138
+    assert crew_pay(794, 480, 1, 0, 79, 1, 16, 5) == 477
+    assert crew_pay(100, 482, 0, 1, 251, 1, 13, 4) == 513
+    assert crew_pay(12, 101, 1, 1, 99, 0, 12, 7) == 185
+    assert crew_pay(12, 12, 1, 1, 136, 1, 6, 13) == 0
+    assert crew_pay(806, 24, 1, 1, 173, 0, 1, 19) == 0
+    assert crew_pay(16, 404, 1, 1, 155, 1, 5, 15) == 0
+    assert crew_pay(155, 1, 0, 1, 96, 0, 16, 19) == 0
+    assert crew_pay(2, 149, 0, 1, 114, 1, 1, 10) == 0
+    assert crew_pay(50, 38, 0, 0, 226, 1, 18, 12) == 47
+    assert crew_pay(19, 1, 1, 1, 80, 1, 18, 18) == 0
+    assert crew_pay(654, 15, 1, 1, 200, 1, 5, 5) == 0
+    assert crew_pay(22, 38, 1, 1, 225, 1, 16, 16) == 0
+    assert crew_pay(749, 8, 1, 1, 272, 1, 2, 3) == 0
+    assert crew_pay(94, 33, 1, 1, 200, 0, 15, 8) == 119
+    assert crew_pay(24, 23, 1, 1, 168, 1, 11, 7) == 113
+    assert crew_pay(164, 479, 1, 1, 296, 1, 15, 8) == 505
+    assert crew_pay(1283, 13, 1, 1, 156, 0, 19, 7) == 266
+    assert crew_pay(38, 336, 1, 1, 114, 1, 14, 13) == 355
+    assert crew_pay(1145, 96, 1, 1, 151, 0, 7, 13) == 0
+    assert crew_pay(13, 79, 0, 1, 81, 1, 7, 15) == 0
+}
+
+test "crew_pay cases 26 to 50" {
+    assert crew_pay(1591, 21, 1, 1, 76, 1, 4, 19) == 0
+    assert crew_pay(1486, 80, 1, 1, 165, 1, 19, 8) == 331
+    assert crew_pay(111, 18, 1, 1, 313, 1, 2, 10) == 0
+    assert crew_pay(122, 483, 1, 0, 99, 1, 6, 16) == 0
+    assert crew_pay(33, 15, 1, 1, 64, 0, 5, 8) == 0
+    assert crew_pay(18, 249, 1, 1, 102, 1, 2, 13) == 0
+    assert crew_pay(1278, 19, 0, 1, 76, 0, 18, 4) == 258
+    assert crew_pay(509, 1, 1, 1, 116, 1, 16, 3) == 159
+    assert crew_pay(1142, 233, 1, 0, 75, 1, 4, 8) == 0
+    assert crew_pay(1470, 131, 0, 1, 177, 1, 17, 4) == 396
+    assert crew_pay(632, 101, 0, 1, 152, 1, 6, 7) == 0
+    assert crew_pay(290, 201, 1, 1, 76, 0, 6, 15) == 0
+    assert crew_pay(201, 460, 1, 1, 98, 1, 17, 2) == 409
+    assert crew_pay(96, 201, 1, 1, 174, 1, 19, 12) == 197
+    assert crew_pay(32, 21, 0, 1, 295, 0, 5, 0) == 154
+    assert crew_pay(18, 31, 0, 0, 314, 1, 4, 12) == 0
+    assert crew_pay(438, 31, 1, 1, 160, 1, 6, 14) == 0
+    assert crew_pay(18, 156, 0, 1, 81, 1, 8, 5) == 277
+    assert crew_pay(51, 96, 0, 0, 199, 0, 12, 4) == 128
+    assert crew_pay(214, 397, 1, 1, 276, 1, 5, 8) == 0
+    assert crew_pay(601, 271, 1, 1, 113, 1, 20, 18) == 310
+    assert crew_pay(200, 474, 1, 1, 155, 1, 8, 16) == 0
+    assert crew_pay(1303, 49, 1, 1, 101, 0, 12, 0) == 453
+    assert crew_pay(22, 200, 1, 1, 96, 0, 16, 2) == 208
+    assert crew_pay(21, 51, 1, 1, 81, 1, 17, 19) == 0
+}
+
+test "crew_pay cases 51 to 64" {
+    assert crew_pay(225, 125, 0, 0, 154, 1, 14, 17) == 0
+    assert crew_pay(1286, 500, 1, 1, 207, 1, 18, 19) == 0
+    assert crew_pay(1229, 490, 1, 1, 251, 1, 7, 5) == 1561
+    assert crew_pay(601, 225, 0, 1, 250, 1, 7, 2) == 827
+    assert crew_pay(115, 209, 0, 1, 271, 1, 6, 11) == 0
+    assert crew_pay(917, 25, 1, 0, 253, 1, 12, 4) == 306
+    assert crew_pay(32, 100, 1, 1, 79, 1, 16, 7) == 140
+    assert crew_pay(14, 79, 1, 1, 201, 1, 20, 6) == 102
+    assert crew_pay(16, 392, 0, 1, 116, 1, 3, 5) == 0
+    assert crew_pay(7, 299, 1, 1, 225, 1, 15, 12) == 306
+    assert crew_pay(750, 48, 1, 1, 117, 0, 15, 14) == 280
+    assert crew_pay(38, 226, 0, 1, 80, 1, 12, 2) == 257
+    assert crew_pay(24, 116, 0, 1, 210, 1, 1, 1) == 0
+    assert crew_pay(285, 169, 0, 1, 99, 1, 20, 4) == 173
+}
+
+test "emissions cases 1 to 25" {
+    assert emissions(1474, 156, 0) == 330176
+    assert emissions(19, 47, 1) == 1311
+    assert emissions(1545, 172, 1) == 196215
+    assert emissions(268, 449, 1) == 68072
+    assert emissions(1315, 194, 0) == 318230
+    assert emissions(95, 64, 1) == 7315
+    assert emissions(251, 132, 1) == 27108
+    assert emissions(116, 32, 1) == 7192
+    assert emissions(101, 1, 0) == 15453
+    assert emissions(16, 201, 1) == 2240
+    assert emissions(647, 500, 1) == 179219
+    assert emissions(1371, 55, 0) == 244038
+    assert emissions(7, 201, 0) == 1715
+    assert emissions(450, 451, 1) == 114750
+    assert emissions(750, 13, 1) == 39750
+    assert emissions(20, 449, 1) == 5080
+    assert emissions(1434, 1, 0) == 219402
+    assert emissions(51, 99, 1) == 4743
+    assert emissions(51, 199, 1) == 7089
+    assert emissions(751, 12, 1) == 39803
+    assert emissions(21, 114, 0) == 4305
+    assert emissions(556, 499, 1) == 154012
+    assert emissions(209, 54, 0) == 36993
+    assert emissions(24, 38, 1) == 1560
+    assert emissions(79, 17, 1) == 4345
+}
+
+test "emissions cases 26 to 50" {
+    assert emissions(649, 213, 1) == 94105
+    assert emissions(500, 96, 1) == 46000
+    assert emissions(114, 58, 1) == 8436
+    assert emissions(1449, 11, 1) == 76797
+    assert emissions(251, 451, 1) == 64005
+    assert emissions(14, 33, 1) == 882
+    assert emissions(1242, 6, 1) == 62100
+    assert emissions(1150, 96, 1) == 105800
+    assert emissions(1164, 156, 1) == 138516
+    assert emissions(99, 499, 1) == 27423
+    assert emissions(604, 116, 1) == 61004
+    assert emissions(751, 100, 1) == 69843
+    assert emissions(6, 319, 0) == 1794
+    assert emissions(80, 133, 1) == 8720
+    assert emissions(274, 3, 1) == 13426
+    assert emissions(977, 30, 0) == 162182
+    assert emissions(15, 317, 1) == 2895
+    assert emissions(156, 468, 1) == 41028
+    assert emissions(1415, 6, 1) == 70750
+    assert emissions(20, 20, 1) == 1140
+    assert emissions(368, 1, 0) == 56304
+    assert emissions(249, 33, 1) == 15687
+    assert emissions(18, 199, 1) == 2502
+    assert emissions(3, 26, 1) == 177
+    assert emissions(366, 116, 1) == 36966
+}
+
+test "emissions cases 51 to 64" {
+    assert emissions(1459, 304, 1) == 272833
+    assert emissions(888, 40, 1) == 58608
+    assert emissions(100, 321, 1) == 19500
+    assert emissions(14, 394, 1) == 3206
+    assert emissions(79, 475, 0) == 29309
+    assert emissions(1507, 200, 1) == 209473
+    assert emissions(1588, 11, 1) == 84164
+    assert emissions(6, 94, 1) == 546
+    assert emissions(159, 248, 0) == 42453
+    assert emissions(1, 79, 1) == 84
+    assert emissions(49, 8, 1) == 2499
+    assert emissions(1230, 141, 1) == 137760
+    assert emissions(96, 212, 1) == 13920
+    assert emissions(971, 18, 0) == 156331
+}
+
+test "carbon_fee cases 1 to 25" {
+    assert carbon_fee(154742, 1) == 2
+    assert carbon_fee(451, 12) == 1
+    assert carbon_fee(23, 499) == 5
+    assert carbon_fee(159028, 249) == 399
+    assert carbon_fee(15000, 31) == 5
+    assert carbon_fee(657936, 38) == 251
+    assert carbon_fee(702873, 48) == 338
+    assert carbon_fee(3999, 509) == 21
+    assert carbon_fee(225, 1712) == 18
+    assert carbon_fee(11, 17) == 1
+    assert carbon_fee(13, 825) == 9
+    assert carbon_fee(451, 499) == 5
+    assert carbon_fee(8, 21) == 1
+    assert carbon_fee(678666, 16) == 109
+    assert carbon_fee(250, 200) == 2
+    assert carbon_fee(599, 758) == 8
+    assert carbon_fee(76, 114) == 2
+    assert carbon_fee(154, 19) == 1
+    assert carbon_fee(24, 112) == 2
+    assert carbon_fee(448312, 75) == 337
+    assert carbon_fee(234160, 861) == 2024
+    assert carbon_fee(11, 16) == 1
+    assert carbon_fee(76, 713) == 8
+    assert carbon_fee(477864, 21) == 101
+    assert carbon_fee(4001, 82) == 5
+}
+
+test "carbon_fee cases 26 to 50" {
+    assert carbon_fee(354711, 450) == 1598
+    assert carbon_fee(685805, 1538) == 10551
+    assert carbon_fee(15, 51) == 1
+    assert carbon_fee(187559, 1633) == 3071
+    assert carbon_fee(1, 1718) == 18
+    assert carbon_fee(352281, 38) == 135
+    assert carbon_fee(3, 825) == 9
+    assert carbon_fee(499, 154) == 2
+    assert carbon_fee(487707, 499) == 2436
+    assert carbon_fee(723068, 400) == 2896
+    assert carbon_fee(5, 115) == 2
+    assert carbon_fee(3, 1645) == 17
+    assert carbon_fee(79, 819) == 9
+    assert carbon_fee(80732, 48) == 39
+    assert carbon_fee(625965, 32) == 201
+    assert carbon_fee(186996, 327) == 612
+    assert carbon_fee(537593, 11) == 60
+    assert carbon_fee(95271, 1747) == 1678
+    assert carbon_fee(101, 1704) == 18
+    assert carbon_fee(250, 7) == 1
+    assert carbon_fee(6, 1349) == 14
+    assert carbon_fee(115, 563) == 6
+    assert carbon_fee(75000, 451) == 339
+    assert carbon_fee(165633, 1556) == 2583
+    assert carbon_fee(15802, 8) == 2
+}
+
+test "carbon_fee cases 51 to 64" {
+    assert carbon_fee(514051, 95) == 490
+    assert carbon_fee(200, 1760) == 18
+    assert carbon_fee(26326, 74) == 20
+    assert carbon_fee(486338, 1658) == 8075
+    assert carbon_fee(88254, 19) == 17
+    assert carbon_fee(599350, 472) == 2832
+    assert carbon_fee(249, 12) == 1
+    assert carbon_fee(11, 414) == 5
+    assert carbon_fee(15001, 16) == 3
+    assert carbon_fee(574018, 99) == 570
+    assert carbon_fee(486163, 6) == 30
+    assert carbon_fee(26, 601) == 7
+    assert carbon_fee(302586, 750) == 2273
+    assert carbon_fee(499, 48) == 1
+}
+
+test "eco_quote cases 1 to 25" {
+    assert eco_quote(33, 257, 0, 1, 115, 0, 373) == 4080
+    assert eco_quote(1531, 20, 1, 1, 200, 1, 32) == 6524
+    assert eco_quote(12, 251, 1, 1, 260, 1, 48) == 4734
+    assert eco_quote(249, 101, 1, 1, 99, 0, 450) == 3823
+    assert eco_quote(236, 464, 0, 1, 142, 0, 109) == 8208
+    assert eco_quote(1047, 21, 1, 1, 179, 0, 499) == 6283
+    assert eco_quote(101, 79, 1, 1, 249, 1, 1293) == 2894
+    assert eco_quote(96, 96, 1, 1, 147, 1, 155) == 2958
+    assert eco_quote(47, 409, 1, 0, 253, 1, 1048) == 6094
+    assert eco_quote(915, 219, 1, 1, 135, 1, 1321) == 9288
+    assert eco_quote(1381, 1, 0, 1, 81, 0, 499) == 6592
+    assert eco_quote(449, 500, 1, 1, 321, 1, 750) == 11198
+    assert eco_quote(31, 13, 1, 1, 94, 1, 1783) == 1321
+    assert eco_quote(26, 349, 1, 1, 239, 1, 1006) == 6149
+    assert eco_quote(23, 154, 1, 1, 129, 1, 1669) == 3368
+    assert eco_quote(601, 486, 1, 0, 225, 1, 47) == 9040
+    assert eco_quote(112, 87, 1, 1, 80, 1, 11) == 2810
+    assert eco_quote(79, 216, 1, 1, 80, 1, 96) == 4356
+    assert eco_quote(25, 241, 1, 0, 199, 1, 447) == 3891
+    assert eco_quote(49, 155, 0, 1, 154, 1, 717) == 2816
+    assert eco_quote(1329, 414, 1, 0, 199, 1, 4) == 9909
+    assert eco_quote(251, 80, 1, 1, 249, 1, 12) == 3463
+    assert eco_quote(24, 81, 1, 0, 200, 1, 500) == 2068
+    assert eco_quote(700, 449, 0, 1, 80, 1, 3) == 9591
+    assert eco_quote(4, 94, 1, 1, 134, 0, 203) == 2600
+}
+
+test "eco_quote cases 26 to 50" {
+    assert eco_quote(697, 409, 1, 0, 226, 1, 302) == 8788
+    assert eco_quote(156, 338, 1, 0, 214, 1, 1571) == 6061
+    assert eco_quote(230, 323, 1, 1, 75, 1, 19) == 6413
+    assert eco_quote(643, 169, 1, 1, 199, 1, 1623) == 7462
+    assert eco_quote(122, 17, 1, 0, 156, 0, 1096) == 1823
+    assert eco_quote(1570, 32, 0, 1, 74, 1, 487) == 6906
+    assert eco_quote(81, 280, 1, 1, 116, 1, 48) == 5243
+    assert eco_quote(562, 351, 1, 1, 94, 1, 95) == 7776
+    assert eco_quote(23, 298, 0, 1, 94, 1, 1332) == 4488
+    assert eco_quote(500, 157, 1, 0, 250, 1, 781) == 4912
+    assert eco_quote(1272, 170, 0, 0, 330, 1, 760) == 8278
+    assert eco_quote(48, 464, 1, 0, 224, 1, 555) == 6636
+    assert eco_quote(166, 127, 1, 1, 316, 1, 199) == 3848
+    assert eco_quote(76, 451, 1, 1, 143, 1, 659) == 7684
+    assert eco_quote(13, 23, 1, 1, 134, 1, 1412) == 1447
+    assert eco_quote(80, 7, 1, 1, 168, 1, 1483) == 1589
+    assert eco_quote(1533, 353, 1, 1, 243, 1, 250) == 12395
+    assert eco_quote(5, 21, 1, 1, 188, 1, 931) == 1429
+    assert eco_quote(74, 7, 1, 1, 190, 1, 6) == 1474
+    assert eco_quote(808, 47, 1, 0, 314, 1, 38) == 4458
+    assert eco_quote(433, 25, 0, 1, 260, 1, 864) == 2724
+    assert eco_quote(1302, 224, 1, 1, 116, 1, 250) == 9070
+    assert eco_quote(8, 24, 1, 0, 101, 1, 50) == 1233
+    assert eco_quote(713, 213, 1, 1, 90, 1, 1632) == 8392
+    assert eco_quote(4, 33, 1, 1, 76, 1, 49) == 1593
+}
+
+test "eco_quote cases 51 to 64" {
+    assert eco_quote(1277, 21, 1, 1, 296, 1, 17) == 6035
+    assert eco_quote(362, 340, 1, 1, 221, 1, 14) == 7278
+    assert eco_quote(352, 424, 1, 0, 94, 1, 114) == 6935
+    assert eco_quote(996, 201, 0, 1, 201, 0, 751) == 9748
+    assert eco_quote(226, 173, 1, 1, 80, 1, 736) == 4671
+    assert eco_quote(1351, 316, 0, 0, 79, 0, 599) == 10632
+    assert eco_quote(155, 21, 1, 1, 122, 1, 5) == 1993
+    assert eco_quote(18, 33, 1, 0, 75, 0, 239) == 1381
+    assert eco_quote(1023, 75, 1, 1, 283, 0, 30) == 6641
+    assert eco_quote(602, 85, 1, 1, 103, 1, 690) == 5131
+    assert eco_quote(864, 246, 1, 1, 75, 1, 416) == 8113
+    assert eco_quote(3, 11, 1, 1, 201, 1, 1147) == 1286
+    assert eco_quote(234, 2, 1, 0, 75, 1, 19) == 1841
+    assert eco_quote(1320, 100, 1, 1, 231, 1, 1) == 7281
+}
+
+test "green_saving cases 1 to 25" {
+    assert green_saving(81, 199, 0, 1, 256, 11) == 246
+    assert green_saving(100, 32, 0, 1, 225, 751) == 157
+    assert green_saving(601, 51, 1, 1, 300, 1619) == 1384
+    assert green_saving(937, 249, 1, 0, 273, 1733) == 2125
+    assert green_saving(717, 383, 1, 1, 101, 22) == 74
+    assert green_saving(552, 152, 0, 0, 251, 116) == 359
+    assert green_saving(1076, 298, 1, 1, 201, 781) == 1293
+    assert green_saving(75, 451, 1, 1, 94, 21) == 1
+    assert green_saving(81, 113, 1, 1, 249, 153) == 213
+    assert green_saving(18, 25, 1, 1, 286, 133) == 113
+    assert green_saving(4, 99, 1, 1, 99, 48) == 9
+    assert green_saving(584, 38, 0, 1, 295, 520) == 611
+    assert green_saving(1578, 49, 1, 1, 254, 3) == 415
+    assert green_saving(12, 226, 1, 1, 225, 688) == 263
+    assert green_saving(17, 7, 1, 1, 160, 13) == 49
+    assert green_saving(13, 74, 1, 1, 156, 1488) == 101
+    assert green_saving(879, 156, 1, 1, 100, 18) == 105
+    assert green_saving(3, 451, 1, 0, 114, 322) == 100
+    assert green_saving(155, 205, 1, 1, 199, 367) == 292
+    assert green_saving(949, 24, 1, 1, 201, 1029) == 1338
+    assert green_saving(854, 17, 0, 1, 79, 96) == 86
+    assert green_saving(224, 311, 1, 1, 79, 2) == 1
+    assert green_saving(14, 239, 1, 1, 230, 1673) == 282
+    assert green_saving(33, 79, 1, 0, 80, 1759) == 71
+    assert green_saving(500, 21, 0, 1, 80, 61) == 32
+}
+
+test "green_saving cases 26 to 50" {
+    assert green_saving(22, 182, 0, 0, 318, 75) == 217
+    assert green_saving(287, 49, 1, 0, 76, 1332) == 400
+    assert green_saving(837, 455, 0, 1, 156, 4) == 414
+    assert green_saving(225, 279, 1, 1, 154, 897) == 436
+    assert green_saving(251, 227, 1, 1, 154, 100) == 236
+    assert green_saving(437, 326, 1, 1, 213, 51) == 428
+    assert green_saving(172, 349, 1, 1, 116, 1796) == 435
+    assert green_saving(154, 417, 1, 1, 156, 48) == 290
+    assert green_saving(201, 126, 0, 1, 208, 1197) == 423
+    assert green_saving(48, 246, 1, 1, 100, 94) == 24
+    assert green_saving(139, 381, 1, 1, 159, 251) == 306
+    assert green_saving(501, 449, 1, 1, 88, 19) == 10
+    assert green_saving(600, 93, 0, 1, 275, 750) == 835
+    assert green_saving(1159, 16, 0, 1, 155, 1410) == 1974
+    assert green_saving(1486, 5, 1, 1, 156, 76) == 412
+    assert green_saving(450, 253, 1, 1, 156, 23) == 260
+    assert green_saving(450, 236, 0, 1, 99, 1578) == 775
+    assert green_saving(304, 201, 0, 1, 150, 515) == 337
+    assert green_saving(4, 223, 1, 0, 264, 363) == 256
+    assert green_saving(12, 198, 1, 0, 330, 156) == 286
+    assert green_saving(751, 250, 0, 0, 69, 223) == 176
+    assert green_saving(224, 395, 1, 1, 185, 96) == 368
+    assert green_saving(830, 4, 0, 1, 99, 751) == 729
+    assert green_saving(51, 31, 1, 0, 251, 81) == 102
+    assert green_saving(1223, 24, 1, 1, 322, 1547) == 2390
+}
+
+test "green_saving cases 51 to 64" {
+    assert green_saving(249, 283, 1, 1, 193, 224) == 354
+    assert green_saving(8, 12, 1, 1, 281, 597) == 100
+    assert green_saving(224, 315, 1, 1, 263, 112) == 436
+    assert green_saving(1, 323, 1, 1, 223, 1388) == 321
+    assert green_saving(251, 499, 1, 1, 99, 772) == 243
+    assert green_saving(866, 117, 1, 1, 76, 501) == 456
+    assert green_saving(1387, 200, 0, 1, 79, 1422) == 2076
+    assert green_saving(95, 6, 1, 0, 309, 23) == 113
+    assert green_saving(450, 160, 1, 0, 96, 1542) == 740
+    assert green_saving(1451, 80, 1, 1, 115, 15) == 202
+    assert green_saving(1291, 431, 1, 1, 79, 95) == 129
+    assert green_saving(251, 199, 0, 1, 75, 18) == 5
+    assert green_saving(1263, 436, 0, 1, 328, 1654) == 2593
+    assert green_saving(810, 397, 0, 1, 208, 200) == 580
+}
+
+test "settlement cases 1 to 25" {
+    assert settlement(601, 32, 1, 1, 1, 254, 5, 1) == 3715
+    assert settlement(100, 233, 1, 1, 1, 449, 47, 5) == 5346
+    assert settlement(18, 428, 0, 1, 1, 95, 1, 7) == 8867
+    assert settlement(95, 95, 1, 1, 1, 38, 38, 1) == 1865
+    assert settlement(16, 156, 0, 0, 1, 171, 109, 6) == 2443
+    assert settlement(1262, 4, 1, 1, 2, 6, 57, 6) == 5676
+    assert settlement(1275, 124, 1, 1, 2, 11, 8, 1) == 6863
+    assert settlement(941, 31, 1, 1, 1, 15, 5, 3) == 6447
+    assert settlement(74, 274, 1, 1, 2, 409, 5, 6) == 6991
+    assert settlement(1029, 129, 1, 0, 1, 22, 57, 1) == 4349
+    assert settlement(1505, 172, 1, 1, 1, 49, 52, 7) == 8969
+    assert settlement(47, 47, 1, 1, 1, 421, 25, 7) == 3637
+    assert settlement(431, 79, 1, 1, 1, 217, 79, 7) == 4795
+    assert settlement(94, 24, 0, 1, 2, 12, 48, 7) == 2849
+    assert settlement(1344, 8, 1, 1, 2, 22, 59, 4) == 5262
+    assert settlement(226, 79, 1, 0, 1, 74, 14, 4) == 5433
+    assert settlement(7, 26, 0, 1, 1, 203, 20, 3) == 1031
+    assert settlement(155, 1, 1, 0, 2, 411, 17, 6) == 4219
+    assert settlement(828, 329, 1, 1, 2, 15, 119, 7) == 9103
+    assert settlement(841, 403, 1, 1, 0, 20, 51, 7) == 10574
+    assert settlement(6, 476, 1, 1, 2, 138, 23, 2) == 6325
+    assert settlement(1282, 8, 1, 1, 1, 79, 80, 7) == 5659
+    assert settlement(20, 251, 1, 0, 0, 2, 11, 2) == 5204
+    assert settlement(18, 12, 1, 1, 0, 24, 126, 6) == 2719
+    assert settlement(359, 156, 1, 0, 2, 224, 82, 2) == 2475
+}
+
+test "settlement cases 26 to 50" {
+    assert settlement(867, 200, 1, 1, 2, 244, 12, 5) == 9644
+    assert settlement(1169, 4, 0, 1, 2, 96, 4, 5) == 8210
+    assert settlement(25, 182, 1, 1, 2, 21, 23, 1) == 2959
+    assert settlement(17, 384, 0, 1, 2, 251, 74, 4) == 2967
+    assert settlement(49, 197, 1, 1, 2, 38, 101, 7) == 4133
+    assert settlement(22, 250, 0, 1, 2, 94, 121, 6) == 2977
+    assert settlement(224, 2, 1, 0, 1, 415, 77, 6) == 3900
+    assert settlement(49, 7, 0, 1, 2, 359, 123, 5) == 1680
+    assert settlement(1547, 218, 1, 1, 1, 406, 5, 4) == 11241
+    assert settlement(291, 93, 0, 1, 2, 246, 51, 7) == 4255
+    assert settlement(23, 78, 1, 0, 2, 74, 112, 7) == 3206
+    assert settlement(80, 335, 1, 1, 1, 152, 85, 2) == 3111
+    assert settlement(449, 51, 1, 1, 2, 294, 80, 4) == 4145
+    assert settlement(708, 449, 1, 1, 1, 296, 55, 1) == 7297
+    assert settlement(99, 200, 1, 1, 2, 50, 106, 4) == 3601
+    assert settlement(13, 388, 0, 1, 2, 5, 37, 1) == 3662
+    assert settlement(600, 426, 1, 1, 2, 290, 85, 5) == 9552
+    assert settlement(1269, 359, 1, 1, 0, 79, 99, 5) == 11174
+    assert settlement(1, 263, 0, 1, 0, 116, 8, 3) == 4170
+    assert settlement(950, 13, 1, 1, 2, 332, 33, 3) == 4599
+    assert settlement(115, 273, 1, 0, 2, 349, 55, 2) == 3380
+    assert settlement(408, 6, 1, 1, 1, 201, 95, 2) == 1853
+    assert settlement(143, 6, 0, 1, 0, 333, 114, 1) == 543
+    assert settlement(47, 201, 1, 1, 2, 38, 32, 3) == 3580
+    assert settlement(1349, 3, 1, 1, 1, 423, 32, 1) == 3682
+}
+
+test "settlement cases 51 to 64" {
+    assert settlement(94, 5, 1, 1, 2, 19, 101, 2) == 1135
+    assert settlement(144, 201, 1, 1, 1, 449, 6, 1) == 4145
+    assert settlement(75, 421, 0, 0, 2, 426, 16, 1) == 5046
+    assert settlement(80, 199, 0, 1, 1, 22, 114, 3) == 2411
+    assert settlement(22, 110, 1, 1, 1, 4, 104, 6) == 3404
+    assert settlement(200, 79, 1, 1, 1, 96, 81, 1) == 1396
+    assert settlement(14, 203, 1, 0, 1, 116, 15, 1) == 3581
+    assert settlement(1512, 85, 1, 1, 2, 154, 4, 6) == 10453
+    assert settlement(499, 22, 1, 1, 2, 103, 13, 4) == 5142
+    assert settlement(4, 215, 1, 1, 1, 38, 49, 1) == 1872
+    assert settlement(904, 145, 1, 0, 2, 251, 3, 2) == 6796
+    assert settlement(1171, 200, 1, 1, 1, 408, 38, 5) == 8185
+    assert settlement(32, 19, 1, 1, 0, 14, 101, 5) == 2765
+    assert settlement(155, 73, 0, 1, 2, 155, 84, 3) == 1950
+}

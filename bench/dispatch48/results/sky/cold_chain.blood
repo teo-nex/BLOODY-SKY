@@ -1,0 +1,26 @@
+namespace ported
+
+priv fn bsky_cold_chain(days: i64, pieces: i64, tier: i64, cold: i64, kg: i64) -> i64 {
+    let rent = storage(days, pieces, tier, cold)
+    let containers = pallets(kg, pieces)
+    let coolant = (if cold == 1 { (containers * 175) } else { 0 })
+    (rent + coolant)
+}
+
+
+pub fn cold_chain(days: i64, pieces: i64, tier: i64, cold: i64, kg: i64) -> i64 {
+    assert days >= 0
+    assert days <= 90
+    assert pieces >= 1
+    assert pieces <= 100
+    assert tier >= 0
+    assert tier <= 2
+    assert cold >= 0
+    assert cold <= 1
+    assert kg >= 1
+    assert kg <= 500
+    let bsky_result = bsky_cold_chain(days, pieces, tier, cold, kg)
+    assert bsky_result >= 0
+    assert bsky_result <= 56050
+    bsky_result
+}

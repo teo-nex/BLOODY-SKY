@@ -1,0 +1,21 @@
+namespace ported
+
+priv fn bsky_shipping(net: i64, units: i64) -> i64 {
+    if units == 0 || net >= 10000 {
+        0
+    } else {
+        let capped_units = if units - 1 > 5 { 5 } else { units - 1 }
+        350 + capped_units * 80
+    }
+}
+
+pub fn shipping(net: i64, units: i64) -> i64 {
+    assert net >= 0
+    assert net <= 200000
+    assert units >= 0
+    assert units <= 10
+    let bsky_result = bsky_shipping(net, units)
+    assert bsky_result >= 0
+    assert bsky_result <= 750
+    bsky_result
+}

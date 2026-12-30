@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-30",
+  "model": "command-code/deepseek/deepseek-v4.1-flash",
+  "sky_version": "0.1.0-beta.6.0.0",
+  "trial_worker_rows_relative_seconds": {
+    "shipping": {
+      "submitted": true,
+      "model": "command-code/deepseek/deepseek-v4.1-flash",
+      "usage": {
+        "cache_write_12h_tokens": null,
+        "cache_write_30m_tokens": null,
+        "cache_write_tokens": null,
+        "cached_input_tokens": 3072,
+        "estimated_attempts": 0,
+        "input_tokens": 6755,
+        "known_tokens": {
+          "cached_input_tokens": 3072,
+          "input_tokens": 6755,
+          "output_tokens": 1267,
+          "reasoning_tokens": 851
+        },
+        "observed_attempts": 2,
+        "output_tokens": 1267,
+        "reasoning_tokens": 851,
+        "reported_attempts": 2,
+        "state": "complete",
+        "unknown_usage_attempts": 0,
+        "usage_counts": {
+          "cache_write_12h_tokens": 0,
+          "cache_write_30m_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 2,
+          "input_tokens": 2,
+          "output_tokens": 2,
+          "reasoning_tokens": 2
+        },
+        "usage_evidence": "reported"
+      },
+      "started": 0.0,
+      "finished": 16.539
+    },
+    "discount": {
+      "submitted": true,
+      "model": "command-code/deepseek/deepseek-v4.1-flash",
+      "usage": {
+        "cache_write_12h_tokens": null,
+        "cache_write_30m_tokens": null,
+        "cache_write_tokens": null,
+        "cached_input_tokens": 6656,
+        "estimated_attempts": 0,
+        "input_tokens": 10590,
+        "known_tokens": {
+          "cached_input_tokens": 6656,
+          "input_tokens": 10590,
+          "output_tokens": 1283,
+          "reasoning_tokens": 854
+        },
+        "observed_attempts": 3,
+        "output_tokens": 1283,
+        "reasoning_tokens": 854,
+        "reported_attempts": 3,
+        "state": "complete",
+        "unknown_usage_attempts": 0,
+        "usage_counts": {
+          "cache_write_12h_tokens": 0,
+          "cache_write_30m_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 3,
+          "input_tokens": 3,
+          "output_tokens": 3,
+          "reasoning_tokens": 3
+        },
+        "usage_evidence": "reported"
+      },
+      "started": 0.0,
+      "finished": 18.624
+    }
+  },
+  "overlap_s": 16.539,
+  "worker_span_s": 18.624,
+  "trial_port_workers": {
+    "new_delegations": 2,
+    "complete": true,
+    "input_tokens": 17345,
+    "cached_input_tokens": 9728,
+    "output_tokens": 2550,
+    "observed_attempts": 5,
+    "worker_api_equivalent_usd": {
+      "off_peak": 0.002701734,
+      "peak": 0.005403468
+    }
+  },
+  "repeat": {
+    "integrated": true,
+    "compiler": "blood 0.0.28 (#43475fb3, store vintage #b6a0044a)",
+    "budget": 0,
+    "slots": 2,
+    "model": null,
+    "verification": {
+      "check": {
+        "exit_code": 0,
+        "seconds": 0.235
+      },
+      "vm": {
+        "exit_code": 0,
+        "seconds": 0.997,
+        "passed": 13,
+        "executed": 13
+      },
+      "native": {
+        "exit_code": 0,
+        "seconds": 1.567,
+        "passed": 13,
+        "executed": 13
+      },
+      "lint": {
+        "exit_code": 0,
+        "seconds": 0.06
+      }
+    },
+    "comparisons": 239,
+    "usage": {
+      "new_delegations": 0,
+      "complete": true,
+      "input_tokens": 0,
+      "cached_input_tokens": 0,
+      "output_tokens": 0,
+      "observed_attempts": 0,
+      "worker_api_equivalent_usd": {
+        "off_peak": 0.0,
+        "peak": 0.0
+      }
+    },
+    "seconds": 2.901,
+    "routes": {
+      "subtotal": "local",
+      "total": "local",
+      "discount": "cache",
+      "shipping": "cache",
+      "checkout": "local"
+    }
+  },
+  "shipping_change": {
+    "integrated": true,
+    "compiler": "blood 0.0.28 (#43475fb3, store vintage #b6a0044a)",
+    "budget": 1,
+    "slots": 2,
+    "model": "command-code/deepseek/deepseek-v4.1-flash",
+    "verification": {
+      "check": {
+        "exit_code": 0,
+        "seconds": 0.21
+      },
+      "vm": {
+        "exit_code": 0,
+        "seconds": 0.896,
+        "passed": 13,
+        "executed": 13
+      },
+      "native": {
+        "exit_code": 0,
+        "seconds": 1.575,
+        "passed": 13,
+        "executed": 13
+      },
+      "lint": {
+        "exit_code": 0,
+        "seconds": 0.06
+      }
+    },
+    "comparisons": 239,
+    "usage": {
+      "new_delegations": 1,
+      "complete": true,
+      "input_tokens": 3160,
+      "cached_input_tokens": 0,
+      "output_tokens": 962,
+      "observed_attempts": 1,
+      "worker_api_equivalent_usd": {
+        "off_peak": 0.0010512,
+        "peak": 0.0021024
+      }
+    },
+    "seconds": 14.343,
+    "routes": {
+      "subtotal": "local",
+      "total": "local",
+      "discount": "cache",
+      "shipping": "sky",
+      "checkout": "local"
+    }
+  },
+  "oracle_development_only": {
+    "new_delegations": 1,
+    "complete": true,
+    "input_tokens": 5276,
+    "cached_input_tokens": 2304,
+    "output_tokens": 10455,
+    "observed_attempts": 2,
+    "worker_api_equivalent_usd": {
+      "off_peak": 0.006725712,
+      "peak": 0.013451424
+    }
+  },
+  "parent_usage": null
+}

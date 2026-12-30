@@ -1,0 +1,9 @@
+{
+  "jobs": [
+    {"id":"subtotal", "file":"subtotal.py", "args":{"price":[0,20000], "units":[0,10]}},
+    {"id":"total", "file":"total.py", "args":{"subtotal":[0,200000], "saved":[0,24000], "fee":[0,750]}},
+    {"id":"discount", "file":"discount.js", "returns":[0,24000], "args":{"subtotal":[0,200000], "member":[0,1]}},
+    {"id":"shipping", "file":"shipping.js", "returns":[0,750], "args":{"net":[0,200000], "units":[0,10]}},
+    {"id":"checkout", "file":"checkout.py", "args":{"price":[0,20000], "units":[0,10], "member":[0,1]}, "deps":["subtotal","discount","shipping","total"]}
+  ]
+}

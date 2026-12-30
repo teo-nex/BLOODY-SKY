@@ -1,0 +1,16 @@
+namespace ported
+
+priv fn bsky_subtotal(price: i64, units: i64) -> i64 {
+    (price * units)
+}
+
+pub fn subtotal(price: i64, units: i64) -> i64 {
+    assert price >= 0
+    assert price <= 20000
+    assert units >= 0
+    assert units <= 10
+    let bsky_result = bsky_subtotal(price, units)
+    assert bsky_result >= 0
+    assert bsky_result <= 200000
+    bsky_result
+}

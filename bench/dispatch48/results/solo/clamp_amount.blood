@@ -1,0 +1,16 @@
+namespace ported
+
+priv fn bsky_clamp_amount(amount: i64) -> i64 {
+if amount < 0 { return 0 }
+if amount > 300000 { 300000 } else { amount }
+}
+
+
+pub fn clamp_amount(amount: i64) -> i64 {
+    assert amount >= 0
+    assert amount <= 300000
+    let bsky_result = bsky_clamp_amount(amount)
+    assert bsky_result >= 0
+    assert bsky_result <= 300000
+    bsky_result
+}

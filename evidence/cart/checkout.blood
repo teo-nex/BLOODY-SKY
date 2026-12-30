@@ -1,0 +1,21 @@
+namespace ported
+
+priv fn bsky_checkout(price: i64, units: i64, member: i64) -> i64 {
+    let gross = subtotal(price, units)
+    let saved = discount(gross, member)
+    let fee = shipping((gross - saved), units)
+    total(gross, saved, fee)
+}
+
+pub fn checkout(price: i64, units: i64, member: i64) -> i64 {
+    assert price >= 0
+    assert price <= 20000
+    assert units >= 0
+    assert units <= 10
+    assert member >= 0
+    assert member <= 1
+    let bsky_result = bsky_checkout(price, units, member)
+    assert bsky_result >= -24000
+    assert bsky_result <= 200750
+    bsky_result
+}

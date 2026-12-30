@@ -1,0 +1,30 @@
+namespace ported
+
+priv fn bsky_service_total(km: i64, kg: i64, remote: i64, rush: i64, index: i64, green: i64, hours: i64) -> i64 {
+    let quoted = fuel_quote(km, kg, remote, rush, index, green)
+    let compensation = claim(km, kg, remote, rush, hours)
+    let net = (quoted - compensation)
+    (if net < 0 { 0 } else { net })
+}
+
+
+pub fn service_total(km: i64, kg: i64, remote: i64, rush: i64, index: i64, green: i64, hours: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert remote >= 0
+    assert remote <= 1
+    assert rush >= 0
+    assert rush <= 1
+    assert index >= 60
+    assert index <= 330
+    assert green >= 0
+    assert green <= 1
+    assert hours >= 0
+    assert hours <= 144
+    let bsky_result = bsky_service_total(km, kg, remote, rush, index, green, hours)
+    assert bsky_result >= -8000
+    assert bsky_result <= 40145
+    bsky_result
+}

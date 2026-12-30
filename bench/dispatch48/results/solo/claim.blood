@@ -1,0 +1,25 @@
+namespace ported
+
+priv fn bsky_claim(km: i64, kg: i64, remote: i64, rush: i64, hours: i64) -> i64 {
+let area = zone_for(km, remote)
+let cost = base_quote(km, kg, remote, rush)
+delay_credit(cost, hours, rush, area)
+}
+
+
+pub fn claim(km: i64, kg: i64, remote: i64, rush: i64, hours: i64) -> i64 {
+    assert km >= 0
+    assert km <= 1600
+    assert kg >= 1
+    assert kg <= 500
+    assert remote >= 0
+    assert remote <= 1
+    assert rush >= 0
+    assert rush <= 1
+    assert hours >= 0
+    assert hours <= 144
+    let bsky_result = bsky_claim(km, kg, remote, rush, hours)
+    assert bsky_result >= 0
+    assert bsky_result <= 8000
+    bsky_result
+}
