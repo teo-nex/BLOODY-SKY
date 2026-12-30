@@ -3,16 +3,31 @@
 import hashlib
 import json
 import os
-import select
+import queue
 import subprocess
+import sys
+import threading
 import time
 import uuid
 from pathlib import Path
 
+from . import __version__
 from .guard import validate
 
-LAUNCHER = Path.home() / ".local/bin/sky"
-BASE = (Path.home() / ".codex/sky/current").resolve()
+
+def sky_paths():
+    legacy = Path.home() / ".codex/sky/current"
+    wrapper = Path.home() / ".local/bin/sky"
+    use_wrapper = os.name != "nt" and wrapper.is_file() and legacy.is_dir()
+    default = legacy if use_wrapper else Path.home() / ".sky-native-6.0.0"
+    base = Path(os.environ.get("BLOODY_SKY_BASE", default)).expanduser().resolve()
+    native = base / "bin" / ("sky-rs.exe" if os.name == "nt" else "sky-rs")
+    launch = wrapper if use_wrapper and base == legacy.resolve() else native
+    return Path(os.environ.get("BLOODY_SKY_BIN", launch)).expanduser().absolute(), base
+
+
+LAUNCHER, BASE = sky_paths()
+CHECK_BACKEND = "macos-seatbelt" if sys.platform == "darwin" else "oci"
 MODEL = "command-code/deepseek/deepseek-v4.1-flash"
 VERSION = "0.1.0-beta.6.0.0"
 
@@ -28,7 +43,7 @@ def digest(data):
 
 def dump(path, obj):
     tmp = path.with_suffix("." + uuid.uuid4().hex)
-    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -40,15 +55,40 @@ class Session:
             stdout=subprocess.PIPE,
         )
         self.seq = 0
-        self.buf = b""
+        self.frames = queue.Queue(maxsize=2)
+        self.closed = threading.Event()
+        self.reader = None
+
+    def _read_frames(self):
+        # Windows select() can only wait on sockets. Read a bounded line in a
+        # background thread so the caller still owns the RPC deadline.
+        while not self.closed.is_set():
+            try:
+                line = self.proc.stdout.readline(8388609)
+            except OSError:
+                line = b""
+            while not self.closed.is_set():
+                try:
+                    self.frames.put(line, timeout=0.1)
+                    break
+                except queue.Full:
+                    continue
+            if not line.endswith(b"\n"):
+                return
 
     def close(self):
-        self.proc.stdin.close()
+        self.closed.set()
+        try:
+            self.proc.stdin.close()
+        except BrokenPipeError:
+            pass
         try:
             self.proc.wait(timeout=3)
         except subprocess.TimeoutExpired:
             self.proc.kill()
             self.proc.wait()
+        if self.reader is not None:
+            self.reader.join(timeout=1)
         self.proc.stdout.close()
 
     def rpc(self, method, params):
@@ -61,15 +101,15 @@ class Session:
         if "id" not in msg:
             return
         end = time.monotonic() + (750 if method == "tools/call" else 30)
+        if self.reader is None:
+            self.reader = threading.Thread(target=self._read_frames, daemon=True)
+            self.reader.start()
         while time.monotonic() < end:
-            if b"\n" not in self.buf:
-                if not select.select([self.proc.stdout], [], [], max(0, end - time.monotonic()))[0]:
-                    break
-                data = os.read(self.proc.stdout.fileno(), 65536)
-                require(data and len(self.buf) < 8388608, "Sky closed or oversized frame")
-                self.buf += data
-                continue
-            line, self.buf = self.buf.split(b"\n", 1)
+            try:
+                line = self.frames.get(timeout=max(0, end - time.monotonic()))
+            except queue.Empty:
+                break
+            require(line.endswith(b"\n") and len(line) <= 8388608, "Sky closed or oversized frame")
             reply = json.loads(line)
             if reply.get("id") == self.seq:
                 require("result" in reply, str(reply.get("error"))[:240])
@@ -82,7 +122,7 @@ class Session:
             {
                 "protocolVersion": "2025-03-26",
                 "capabilities": {},
-                "clientInfo": {"name": "bloody-sky", "version": "0.1.0"},
+                "clientInfo": {"name": "bloody-sky", "version": __version__},
             },
         )["serverInfo"]
         require(info["name"] == "sky" and info["version"] == VERSION, "expected pinned Sky 6")
@@ -111,7 +151,7 @@ class Session:
 def inputs(job):
     return {
         "source.txt": job["source"],
-        "guard.py": Path(__file__).with_name("guard.py").read_text(),
+        "guard.py": Path(__file__).with_name("guard.py").read_text(encoding="utf-8"),
     }
 
 
@@ -174,7 +214,7 @@ def accept(req, reply, files, job, row):
         and not result["applied"]
         and not result["source_changed_without_apply"]
         and result["changed_file_count"] == 1
-        and result["check_backend"] == "macos-seatbelt"
+        and result["check_backend"] == CHECK_BACKEND
         and result["checks_scope"] == "verified_candidate"
         and len(result["checks"]) == 1
         and result["checks"][0]["passed"],
@@ -225,7 +265,7 @@ def delegate(job, folder, row, recover=False):
     else:
         project.mkdir(parents=True)
         for name, data in files.items():
-            (project / name).write_text(data)
+            (project / name).write_bytes(data.encode("utf-8"))
         req = {
             "project": str(project),
             "request_id": "blood-" + uuid.uuid4().hex,

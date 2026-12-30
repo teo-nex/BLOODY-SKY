@@ -23,12 +23,33 @@ RUNS = ROOT / ".runs"
 VERSION = "0.0.28"
 
 
+def blood_command(exe):
+    # The upstream Linux compiler requires x86-64-v3. Emulation is opt-in.
+    emulator = os.getenv("BLOODY_SKY_QEMU")
+    if emulator and sys.platform == "linux":
+        require(
+            Path(emulator).is_absolute() and Path(emulator).is_file(),
+            "BLOODY_SKY_QEMU must be the absolute path to qemu-x86_64",
+        )
+        return [emulator, "-cpu", "max", exe]
+    return [exe]
+
+
 def compiler():
-    exe = ROOT / ".tools/blood"
+    exe = ROOT / ".tools" / ("bin/blood.exe" if os.name == "nt" else "blood")
     if not exe.is_file():
         exe = shutil.which("blood")
     require(exe, "install Anomaly Blood 0.0.28 (see README)")
-    version = subprocess.check_output([exe, "--version"], text=True, timeout=10)
+    probe = subprocess.run(
+        [*blood_command(exe), "--version"], capture_output=True, timeout=15, check=False
+    )
+    if b"CPU ISA level" in probe.stderr:
+        raise ValueError("Blood requires x86-64-v3. See BLOODY_SKY_QEMU in the README")
+    require(
+        probe.returncode == 0,
+        "could not launch Blood: " + probe.stderr.decode(errors="replace")[:200],
+    )
+    version = probe.stdout.decode()
     require(version.startswith("blood " + VERSION + " "), "unexpected Blood version")
     return exe, version.strip()
 
@@ -87,7 +108,35 @@ def check(exe, folder, jobs, codes, report):
             if i % 25 == 24 or i == len(job["cases"]) - 1:
                 tests.extend(["}", ""])
     (stage / "holdout.blood").write_text("\n".join(tests))
-    env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "LANG") if k in os.environ}
+    keep = ["PATH", "HOME", "TMPDIR", "LANG", "BLOOD_CC"]
+    if os.name == "nt":
+        keep.extend(
+            [
+                "SYSTEMROOT",
+                "WINDIR",
+                "TEMP",
+                "TMP",
+                "USERPROFILE",
+                "LOCALAPPDATA",
+                "ProgramFiles",
+                "ProgramFiles(x86)",
+                "ProgramData",
+                "COMSPEC",
+                "INCLUDE",
+                "LIB",
+                "LIBPATH",
+                "VCToolsInstallDir",
+                "WindowsSdkDir",
+                "WindowsSDKVersion",
+                "VCINSTALLDIR",
+                "VSINSTALLDIR",
+            ]
+        )
+    env = {k: os.environ[k] for k in keep if k in os.environ}
+    if "BLOOD_CC" in env:
+        cc = Path(env["BLOOD_CC"])
+        require(cc.is_absolute() and cc.is_file(), "BLOOD_CC must be an absolute Clang path")
+        env["PATH"] = str(cc.parent) + os.pathsep + env.get("PATH", "")
     env.update(BLOOD_NO_VERDICT_CACHE="1", BLOOD_JOBS="2")
     commands = {
         "check": ["check", "--offline"],
@@ -99,11 +148,19 @@ def check(exe, folder, jobs, codes, report):
     for step, args in commands.items():
         start = time.monotonic()
         result = subprocess.run(
-            [exe, *args], cwd=stage, env=env, capture_output=True, timeout=90, check=False
+            [*blood_command(exe), *args],
+            cwd=stage,
+            env=env,
+            capture_output=True,
+            timeout=180 if os.getenv("BLOODY_SKY_QEMU") else 90,
+            check=False,
         )
         (folder / (step + ".log")).write_bytes(result.stdout + b"\n" + result.stderr)
         row = {"exit_code": result.returncode, "seconds": round(time.monotonic() - start, 3)}
         report["verification"][step] = row
+        if step == "native" and result.returncode:
+            hint = "Clang 16+ and Windows SDK / MSVC" if os.name == "nt" else "Clang 16+"
+            raise ValueError(f"blood native failed, see native.log and check for {hint}")
         require(result.returncode == 0, f"blood {step} failed, see {step}.log")
         if step in ("vm", "native"):
             data = json.loads(result.stdout)

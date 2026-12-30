@@ -1,14 +1,18 @@
 """Regression cases for the initial distribution and the Sky 6 integration."""
 
+import contextlib
+import io
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from bloodsky import engine, plan, sky
+from bloodsky.__main__ import main
 
 ROOT = engine.ROOT
 
@@ -29,35 +33,63 @@ class Release(unittest.TestCase):
                 session.close()
 
     def test_telemetry_is_read_only(self):
-        with tempfile.TemporaryDirectory() as home:
-            launcher = Path(home) / ".local/bin/sky"
-            launcher.parent.mkdir(parents=True)
-            launcher.write_text('#!/bin/sh\nprintf "%s\\n" "$@" "$SKY_TELEMETRY"\n')
-            launcher.chmod(0o700)
-            for verb in ("status", "preview", "local", "diagnose", "on", "off"):
-                proc = subprocess.run(
-                    [ROOT / "bloody-sky", "telemetry", verb],
-                    check=False,
-                    env=dict(os.environ, HOME=home, SKY_TELEMETRY="off"),
-                    capture_output=True,
-                    text=True,
-                    timeout=10,
-                )
+        for verb in ("status", "preview", "local", "diagnose", "on", "off"):
+            with (
+                patch.object(sys, "argv", ["bloody-sky", "telemetry", verb]),
+                patch.object(subprocess, "run") as run,
+            ):
                 if verb in ("on", "off"):
-                    self.assertNotEqual(proc.returncode, 0)
-                    self.assertFalse(proc.stdout)
+                    with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                        main()
+                    run.assert_not_called()
                 else:
-                    self.assertEqual(proc.returncode, 0, proc.stderr)
+                    run.return_value.returncode = 0
+                    self.assertEqual(main(), 0)
                     self.assertEqual(
-                        proc.stdout.splitlines(),
-                        [
-                            "telemetry",
-                            verb,
-                            "--base",
-                            str(Path(home).resolve() / ".codex/sky/current"),
-                            "off",
-                        ],
+                        run.call_args.args[0], [sky.LAUNCHER, "telemetry", verb, "--base", sky.BASE]
                     )
+
+    def test_rpc_pipe(self):
+        # Exercise an actual OS pipe without a provider, including a notification.
+        code = (
+            "import sys, json\nfor line in sys.stdin:\n"
+            " msg=json.loads(line)\n"
+            " if 'id' in msg:\n"
+            "  print('{}')\n"
+            "  print(json.dumps(dict(id=msg['id'],result=msg['params'])),flush=True)"
+        )
+        launch = subprocess.Popen
+        with patch.object(
+            sky.subprocess,
+            "Popen",
+            side_effect=lambda args, **kw: launch([sys.executable, "-c", code], **kw),
+        ):
+            session = sky.Session()
+            try:
+                session.rpc("notifications/initialized", {})
+                for size in (1, 96000, 4):
+                    params = {"data": "x" * size}
+                    self.assertEqual(session.rpc("ping", params), params)
+            finally:
+                session.close()
+            self.assertFalse(session.reader.is_alive())
+
+    def test_paths_and_hashes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp).resolve()
+            with patch.dict(
+                os.environ, {"BLOODY_SKY_BASE": str(path), "BLOODY_SKY_BIN": str(path / "test-sky")}
+            ):
+                self.assertEqual(sky.sky_paths(), (path / "test-sky", path))
+            job = plan.parse(ROOT / "examples/cart")["discount"]
+            with (
+                patch.object(sky.Session, "initialize", side_effect=ValueError("test")),
+                patch.object(sky.subprocess, "Popen"),
+                self.assertRaisesRegex(ValueError, "test"),
+            ):
+                sky.delegate(job, path, {})
+            for name, data in sky.inputs(job).items():
+                self.assertEqual((path / "project" / name).read_bytes(), data.encode("utf-8"))
 
     def test_worker_i64_only(self):
         src = """let points = 0

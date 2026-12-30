@@ -1,6 +1,7 @@
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,7 +57,12 @@ class Ports(unittest.TestCase):
     def test_hidden_input(self):
         p = self.root / "shift.py"
         p.rename(self.root / "original")
-        p.symlink_to(self.root / "original")
+        try:
+            p.symlink_to(self.root / "original")
+        except OSError as exc:
+            if getattr(exc, "winerror", None) != 1314:
+                raise
+            self.skipTest("Windows user cannot create symbolic links")
         with self.assertRaisesRegex(ValueError, "linked"):
             plan.parse(self.root)
 
@@ -136,7 +142,7 @@ class Ports(unittest.TestCase):
             for i, (method, p) in enumerate(requests)
         )
         out = subprocess.check_output(
-            [ROOT / "blood-it-sky", "mcp", self.root], input=payload, text=True
+            [sys.executable, ROOT / "blood-it-sky", "mcp", self.root], input=payload, text=True
         )
         replies = [json.loads(line) for line in out.splitlines()]
         self.assertEqual(len(replies[1]["result"]["tools"]), 2)

@@ -1,34 +1,68 @@
 # BLOODY SKY
 
-Перенос небольших вычислительных модулей на [Blood от Anomaly](https://github.com/anomalyco/blood) через CLI и MCP. Python разбирается локально. Для независимых функций, требующих модели, можно подключить [Sky](https://github.com/teo-nex/Sky). Оригиналы остаются на месте.
+BLOODY SKY переносит вычислительные функции на [Blood от Anomaly](https://github.com/anomalyco/blood) через CLI и MCP. Укажите функции в `bloodsky.json` и добавьте тесты в `cases.json`. Исходники остаются на месте. Автоматического переноса всего репозитория пока нет.
+
+- Без модели работает подмножество Python с целочисленной арифметикой.
+- Через [Sky](https://github.com/teo-nex/Sky) можно передавать независимые функции из Python, JavaScript, TypeScript, Rust, Go и C. В примере ниже проверены Python и JavaScript.
 
 **Пример результата** — [корзина из пяти функций на Blood](evidence/cart/checkout.blood). Три функции перешли через AST, две через Sky. [239 примеров](evidence/cart/holdout.blood) прошли в VM и нативно. [Расходы и границы измерения](evidence/README.md).
 
 ## Быстрый старт
 
-[Скачать для macOS на Apple Silicon](https://github.com/teo-nex/BLOODY-SKY/releases/download/v0.1.0/BLOODY-SKY-0.1.0-macos-arm64.tar.gz) · [SHA256SUMS](https://github.com/teo-nex/BLOODY-SKY/releases/download/v0.1.0/SHA256SUMS) · [Бенчмарк Dispatch48](bench/dispatch48/README.md)
+Скачайте архив для своей системы и [SHA256SUMS](https://github.com/teo-nex/BLOODY-SKY/releases/download/v0.1.1/SHA256SUMS) в одну папку. Все три архива включают Python, Blood 0.0.28 и два примера. Первый пример работает без модели, Sky и API-ключей.
 
-Для версии 0.1.0 нужны macOS 15+ и Apple Command Line Tools. Проверено на macOS 26.3. Внутри архива есть Python, компилятор Blood и два примера. Первый пример работает без модели, Sky и API-ключей. Скачайте оба файла в одну папку и выполните в ней
+| Сборка 0.1.1 | Что нужно для нативных тестов |
+|---|---|
+| [Windows x64 · ZIP](https://github.com/teo-nex/BLOODY-SKY/releases/download/v0.1.1/BLOODY-SKY-0.1.1-windows-x86_64.zip) | Windows 10/11, Clang 16+, MSVC Build Tools с C++ и Windows SDK |
+| [Linux x86-64 · tar.gz](https://github.com/teo-nex/BLOODY-SKY/releases/download/v0.1.1/BLOODY-SKY-0.1.1-linux-x86_64.tar.gz) | Ubuntu 24.04 или совместимая система, CPU x86-64-v3 для Blood, Clang 16+ и системный линкер |
+| [macOS arm64 · tar.gz](https://github.com/teo-nex/BLOODY-SKY/releases/download/v0.1.1/BLOODY-SKY-0.1.1-macos-arm64.tar.gz) | Apple Silicon, macOS 15+ и Apple Command Line Tools |
+
+Если Clang отсутствует в PATH, задайте абсолютный путь к нему в `BLOOD_CC`. На Linux со старым CPU можно отдельно установить QEMU и указать `BLOODY_SKY_QEMU=/usr/bin/qemu-x86_64-static`. В этом режиме BLOODY SKY запускает компилятор Blood через эмулятор.
+
+### Windows PowerShell
+
+```powershell
+$file = 'BLOODY-SKY-0.1.1-windows-x86_64.zip'
+$hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+if ((Get-Content SHA256SUMS) -notcontains "$hash  $file") { throw 'SHA-256 mismatch' }
+Expand-Archive $file -DestinationPath .
+Set-Location BLOODY-SKY-0.1.1-windows-x86_64
+.\bloody-sky.exe plan examples\offline
+.\bloody-sky.exe run examples\offline
+```
+
+### Linux или macOS
 
 ```sh
-shasum -a 256 -c SHA256SUMS
-tar -xzf BLOODY-SKY-0.1.0-macos-arm64.tar.gz
-cd BLOODY-SKY-0.1.0-macos-arm64
+set -e
+case "$(uname -sm)" in
+  'Linux x86_64') target=linux-x86_64 ;;
+  'Darwin arm64') target=macos-arm64 ;;
+  *) echo "Unsupported platform" >&2; exit 1 ;;
+esac
+pkg="BLOODY-SKY-0.1.1-$target"
+if [ "$target" = linux-x86_64 ]; then
+  grep -F "  $pkg.tar.gz" SHA256SUMS | sha256sum -c -
+else
+  grep -F "  $pkg.tar.gz" SHA256SUMS | shasum -a 256 -c -
+fi
+tar -xzf "$pkg.tar.gz"
+cd "$pkg"
 ./bloody-sky plan examples/offline
 ./bloody-sky run examples/offline
 ```
 
-Ожидаемый результат — 15 сравнений и 0 делегирований. Сохраните распакованный каталог целиком в доступном для записи месте. Сборка с локальной подписью ad hoc не проходила нотариализацию Apple. Если macOS блокирует скачанный файл, можно запустить проект из исходников.
+Ожидаемый результат — 15 сравнений и 0 делегирований. Оставьте распакованный каталог целиком в доступном для записи месте. Windows-сборка без цифровой подписи. У сборки macOS локальная подпись ad hoc без нотариализации Apple. Если система блокирует файл, можно запустить проект из исходников.
 
 ## Из исходников
 
-Нужны также Git и Python 3.11+. Скрипт установки загружает Blood 0.0.28 в локальную папку `.tools` и сверяет SHA-256 архива. Подойдёт и эта версия в PATH.
+В корне репозитория выполните команды ниже с Python 3.11.4+ и curl. На macOS и Linux команда Python может называться `python3`. Установка сверяет SHA-256 дистрибутива Blood 0.0.28 для текущей системы и распаковывает его в `.tools`.
 
 ```sh
-./setup-blood.sh
-./bloody-sky plan examples/offline
-./bloody-sky run examples/offline --budget 0
-python3 -m unittest discover -s tests -v
+python scripts/build.py --setup
+python -m bloodsky plan examples/offline
+python -m bloodsky run examples/offline --budget 0
+python -m unittest discover -s tests -v
 ```
 
 Команда `plan` работает без обращения к модели. При успехе `run` печатает `integrated: true` и путь `directory`. В нём находятся библиотека `candidate/`, отчёт `report.json`, логи компилятора и тестов. При ошибке проверки код остаётся в `staging/`. Движок ничего не применяет к исходникам.
@@ -41,7 +75,9 @@ python3 -m unittest discover -s tests -v
 
 ## Перенос со Sky
 
-Проверенная конфигурация — Sky 0.1.0-beta.6.0.0, локальный запускатель `~/.local/bin/sky`, установка `~/.codex/sky/current` и маршрут OmniRoute `command-code/deepseek/deepseek-v4.1-flash`. Авторизация остаётся у запускателя. Другой провайдер автоматически не выбирается.
+Для внешних заданий нужны Sky 0.1.0-beta.6.0.0 и настроенный маршрут OmniRoute `command-code/deepseek/deepseek-v4.1-flash`. Авторизация остаётся у запускателя. Другой провайдер автоматически не выбирается.
+
+По умолчанию используется `~/.sky-native-6.0.0/bin/sky-rs` (в Windows — `sky-rs.exe`). В macOS и Linux при наличии пары `~/.local/bin/sky` и `~/.codex/sky/current` используется эта установка. Переопределить каталог и запускатель можно через `BLOODY_SKY_BASE` и `BLOODY_SKY_BIN`. Для проверок воркера нужен настроенный в Sky механизм изоляции — Seatbelt на macOS или OCI на Linux и Windows. В примерах ниже для Windows замените `./bloody-sky` на `.\bloody-sky.exe`.
 
 ```sh
 ./bloody-sky plan examples/cart
@@ -93,14 +129,11 @@ BLOODY SKY использует штатную [телеметрию Sky 6.0.0](
 
 ## Сборка архива
 
-В чистой копии репозитория на Apple Silicon с CPython 3.11.15 выполните
+Сборка выполняется на целевой ОС. В чистой копии репозитория создайте окружение через `python -m venv .tools/build`. Активируйте его командой `. .tools/build/bin/activate` в bash или `.\.tools\build\Scripts\Activate.ps1` в PowerShell.
 
 ```sh
-python3.11 -m venv .tools/build
-. .tools/build/bin/activate
 python -m pip install -r scripts/build-requirements.txt
-./setup-blood.sh
-./scripts/build-macos.sh
+python scripts/build.py
 ```
 
-Сценарий собирает CLI с PyInstaller, сверяет хеш дистрибутива Blood, распаковывает готовый архив и проверяет CLI и MCP во временной папке. Архив и SHA-256 находятся в `dist/`. Минимальная версия macOS зависит также от сборки CPython. Старое имя команды `./blood-it-sky` сохранено в исходниках.
+Сценарий сверяет хеш дистрибутива Blood, собирает CLI с PyInstaller, распаковывает архив и проверяет CLI и MCP во временной папке. Архив и SHA-256 находятся в `dist/`. Для повторной сборки с уже скачанным дистрибутивом Blood можно указать `--compiler-archive ПУТЬ`. На Apple Silicon доступна обёртка `./scripts/build-macos.sh`. Минимальная версия macOS зависит также от сборки CPython. Старое имя команды `./blood-it-sky` сохранено в исходниках.

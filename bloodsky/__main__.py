@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import engine, plan, sky
+from . import __version__, engine, plan, sky
 from .sky import require
 
 
@@ -49,7 +49,7 @@ def serve(root, opts):
                 result = {
                     "protocolVersion": protocol,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "bloody-sky", "version": "0.1.0"},
+                    "serverInfo": {"name": "bloody-sky", "version": __version__},
                 }
             elif method == "ping":
                 result = {}
@@ -117,7 +117,7 @@ def serve(root, opts):
 
 def main():
     parser = argparse.ArgumentParser(prog="bloody-sky")
-    parser.add_argument("--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     commands = parser.add_subparsers(dest="command", required=True)
     stats = commands.add_parser("telemetry", help="read Sky 6 telemetry without uploading")
     stats.add_argument(

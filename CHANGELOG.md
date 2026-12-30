@@ -1,3 +1,7 @@
+# BLOODY SKY 0.1.1
+
+Доступны сборки для Windows x64, Linux x86-64 и macOS arm64. Blood на Linux требует x86-64-v3. Для старых CPU явно задайте `BLOODY_SKY_QEMU`. Clang выбирается через `BLOOD_CC`. В Windows исправлено чтение ответов Sky через стандартные потоки. CLI и MCP проверяются из распакованного архива без обращений к модели.
+
 # BLOODY SKY 0.1.0
 
 Первый публичный выпуск CLI и MCP для macOS на Apple Silicon.
